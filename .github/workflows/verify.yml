@@ -76,7 +76,7 @@ jobs:
       - name: Install LaTeX
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-science texlive-fonts-recommended poppler-utils
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-science texlive-fonts-recommended poppler-utils
       - name: Validate catalogue, source hashes, citations, and committed PDFs
         run: python3 scripts/check_collection.py
       - name: Compile all notes

@@ -99,7 +99,7 @@ layout, audit logs, and GitHub Actions workflow.
 
 ## Build the PDFs
 
-Install `latexmk` and TeX Live with the `latex-extra`, `science`, and
+Install `latexmk`, Latin Modern (`lmodern` on Debian/Ubuntu), and TeX Live with the `latex-extra`, `science`, and
 `fonts-recommended` collections, then run:
 
 ```sh

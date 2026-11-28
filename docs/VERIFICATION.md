@@ -78,7 +78,7 @@ formal derivations; they do not establish historical priority.
 
 ## Building the mathematical notes
 
-Install `latexmk` and a TeX Live distribution with the `latex-extra`, `science`,
+Install `latexmk`, Latin Modern (`lmodern` on Debian/Ubuntu), and a TeX Live distribution with the `latex-extra`, `science`,
 and `fonts-recommended` collections. Then run:
 
 ```sh
