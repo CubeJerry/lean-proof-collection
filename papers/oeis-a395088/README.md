@@ -10,7 +10,8 @@ The PDF states the precise result, hypotheses, and argument.
 
 - [Mathematical note (PDF)](main.pdf)
 - [LaTeX source](main.tex)
-- [Accepted Lean proof](../../upstream/proofs/oeis-a395088.lean)
+- [Upstream snapshot Lean proof](../../upstream/proofs/oeis-a395088.lean)
+- [Original accepted PR proof (including auxiliary lemmas)](accepted-submission.lean)
 - [Registered Lean statement](../../upstream/statements/oeis-a395088.lean)
 - [Source and pull-request metadata](../../metadata/oeis-a395088.json)
 - [BibTeX citation for this note](citation.bib)
@@ -27,6 +28,8 @@ python3 scripts/build_pdfs.py oeis-a395088
 ## Sources and contributions
 
 The original problem is [OEIS A395088](https://oeis.org/A395088); its [Left to Solve record](https://lefttosolve.com/p/oeis-a395088) links the statement and accepted proof. [Pull request #26146](https://github.com/lefttosolve2/open-math-agents/pull/26146) was merged on 2026-11-28.
+
+The pinned upstream snapshot contains the shortened proof from [commit a0936df](https://github.com/lefttosolve2/open-math-agents/commit/a0936df12f525a396c7e52469b3cfd72252027b8). Its only change relative to the original accepted submission is removal of the auxiliary declarations from `stage_prefix` through `all_runs`; the proof of the registered target is unchanged. The original PR file is preserved separately, byte for byte. The upstream shortening commit credits Claude Opus 5.5; it is not attributed to the original submitter.
 
 A. H. M. Smeets supplied the morphic sequence and run-length conjecture. The note derives the run description from a finite-word identity and prefix extension.
 

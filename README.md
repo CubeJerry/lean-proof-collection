@@ -8,8 +8,9 @@ Maintained by [Jerry Chen (CubeJerry)](https://github.com/CubeJerry).
 
 The collection contains **19 results: 16 proofs and 3 refutations**. Each entry
 has its original Lean statement, the accepted proof, a referenced exposition in
-LaTeX and PDF, and the upstream submission record. The source files are preserved
-byte for byte. The notes explain the arguments and identify earlier constructions,
+LaTeX and PDF, and the upstream submission record. The source files from the pinned upstream snapshot are preserved
+byte for byte. The original accepted A395088 submission is also preserved
+separately because upstream later shortened its proof. The notes explain the arguments and identify earlier constructions,
 reused formal work, and AI assistance.
 
 ## Read the notes
@@ -63,6 +64,15 @@ A site's statement review is evidence about the match between a formal target
 and its source question. The Lean checks below establish the formal derivation.
 The notes and submission records document attribution; inclusion in this
 collection does not by itself establish historical priority.
+
+## Upstream verification
+
+All 19 original submissions were merged after their `check-proof` workflow
+passed. The [upstream CI audit](docs/validation/upstream-ci-audit.json) links
+those exact workflow runs and records proof blob comparisons. Eighteen archived
+proofs match their original PR files byte for byte; A395088 uses the shortened
+upstream snapshot, with the original submission retained in its result folder.
+The collection's own Lean workflow is a separate reproducibility check.
 
 ## Reproduce the Lean proofs
 

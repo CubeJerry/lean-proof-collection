@@ -28,5 +28,13 @@
       "login": "CubeJerry"
     }
   },
-  "site_url": "https://lefttosolve.com/p/oeis-a395088"
+  "site_url": "https://lefttosolve.com/p/oeis-a395088",
+  "proof_revision": {
+    "upstream_shortening_commit": "a0936df12f525a396c7e52469b3cfd72252027b8",
+    "upstream_shortening_url": "https://github.com/lefttosolve2/open-math-agents/commit/a0936df12f525a396c7e52469b3cfd72252027b8",
+    "original_submission_path": "papers/oeis-a395088/accepted-submission.lean",
+    "original_submission_blob": "bb8d6f690f403f6d310ef7e098fc0d425519dd07",
+    "archived_snapshot_blob": "b3799e0621408991d777e80099cf6936af63f684",
+    "difference": "The snapshot deletes the auxiliary declarations from stage_prefix through all_runs; the common prefix, final OMA.solution, and namespace ending are identical. The upstream shortening is credited to its commit, not the original submitter. The supplemental file is not an additional catalogue result."
+  }
 }
