@@ -1,0 +1,66 @@
+name: Verify notes and catalogue
+
+on:
+  push:
+    paths:
+      - 'papers/**'
+      - 'metadata/**'
+      - 'upstream/**'
+      - 'scripts/**'
+      - 'catalogue.json'
+      - 'CITATION.cff'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'docs/**/*.md'
+      - 'docs/validation/status-audit.json'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'Makefile'
+      - '.github/workflows/papers.yml'
+  pull_request:
+    paths:
+      - 'papers/**'
+      - 'metadata/**'
+      - 'upstream/**'
+      - 'scripts/**'
+      - 'catalogue.json'
+      - 'CITATION.cff'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'docs/**/*.md'
+      - 'docs/validation/status-audit.json'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'Makefile'
+      - '.github/workflows/papers.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: papers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  papers:
+    name: Build mathematical notes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX and PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-science texlive-fonts-recommended poppler-utils
+      - name: Validate catalogue, source hashes, citations, and committed PDFs
+        run: python3 scripts/check_collection.py
+      - name: Compile all notes
+        run: python3 scripts/build_pdfs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathematical-notes
+          path: papers/*/main.pdf
+          if-no-files-found: error

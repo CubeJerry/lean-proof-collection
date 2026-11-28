@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Denominators of Euler polynomials at one tenth\\\large The recurrence conjecture for OEIS A156276}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a_n$ be the reduced denominator of the Euler polynomial value
+$E_n(1/10)$. We prove that, for $n\geq2$, this denominator is $10^n$
+when $n$ is even and $10^n/4$ when $n$ is odd. Hence
+$a_{n+2}=100a_n$ for every $n\geq2$, proving the recurrence conjectured
+by Harvey P. Dale in OEIS A156276 with its necessary starting index.
+The proof scales the Euler values to integers, computes their residues
+modulo $5$ and $8$, and determines the cancellation in the denominator.
+\end{abstract}
+
+\section{The sequence and the starting index}
+
+We use the usual Euler polynomials, defined by the exponential generating
+function~\cite{dlmf}
+\begin{equation}\label{eq:gf}
+ \frac{2e^{xt}}{e^t+1}
+ =\sum_{n\geq0}E_n(x)\frac{t^n}{n!}.
+\end{equation}
+For a rational number, its reduced denominator is positive; in particular,
+the denominator of $0$ is $1$. Put
+\[
+ a_n=\operatorname{den}\bigl(E_n(1/10)\bigr).
+\]
+This is OEIS A156276, entered by N. J. A. Sloane in 2009. Dale's
+comment of 17 April 2024 conjectures a linear recurrence with signature
+$(0,100)$~\cite{oeis}. The first values are
+\[
+ a_0,a_1,a_2,a_3,a_4,a_5
+ =1,5,100,250,10000,25000.
+\]
+The identity $a_n=100a_{n-2}$ fails at $n=3$, since $250\neq100\cdot5$.
+The registered conjecture therefore starts at $n=4$.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\geq2$,
+\begin{equation}\label{eq:denominator}
+ a_n=
+ \begin{cases}
+ 10^n,&n\text{ even},\\
+ 10^n/4,&n\text{ odd}.
+ \end{cases}
+\end{equation}
+Consequently $a_{n+2}=100a_n$ for every $n\geq2$, equivalently
+$a_n=100a_{n-2}$ for every $n\geq4$.
+\end{theorem}
+
+\section{Scaling the Euler recurrence}
+
+Multiply \eqref{eq:gf} by $e^t+1$, compare coefficients of $t^n/n!$,
+and separate the term $k=n$. This gives
+\begin{equation}\label{eq:eulerrec}
+ E_n(x)=x^n-\frac12\sum_{k=0}^{n-1}\binom nk E_k(x).
+\end{equation}
+This recurrence, including the empty sum at $n=0$, is the definition
+used by the formal statement.
+
+Set $B_n=10^nE_n(1/10)$. Multiplying \eqref{eq:eulerrec} by $10^n$ yields
+\begin{equation}\label{eq:brec}
+ B_n=1-5\sum_{k=0}^{n-1}\binom nk10^{n-k-1}B_k.
+\end{equation}
+Every exponent in the sum is nonnegative. Starting with $B_0=1$,
+induction proves that every $B_n$ is an integer. The first four values are
+\[
+ B_0=1,\qquad B_1=-4,\qquad B_2=-9,\qquad B_3=236.
+\]
+The same recurrence immediately gives
+\begin{equation}\label{eq:five}
+ B_n\equiv1\pmod5\qquad(n\geq0).
+\end{equation}
+Thus no factor $5$ cancels when $B_n/10^n$ is reduced. It remains to
+determine the power of $2$ dividing $B_n$.
+
+\section{The residue modulo eight}
+
+\begin{lemma}\label{lem:residue}
+For every $n\geq0$,
+\begin{equation}\label{eq:eight}
+ B_n\equiv
+ \begin{cases}
+ 1-n,&n\text{ even},\\
+ 4,&n\text{ odd}
+ \end{cases}
+ \pmod8.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $n\geq3$, every term of \eqref{eq:brec} with $k\leq n-4$
+contains a factor $10^3$, and hence vanishes modulo $8$. The final
+three terms give
+\begin{align*}
+ B_n\equiv{}&1-5nB_{n-1}
+ -50\binom n2 B_{n-2}
+ -500\binom n3 B_{n-3}\pmod8.
+\end{align*}
+Multiplying by $3$ and using the integer identities
+$2\binom n2=n(n-1)$ and $6\binom n3=n(n-1)(n-2)$ gives
+\begin{equation}\label{eq:modrec}
+ \begin{split}
+ 3B_n\equiv{}&3-15nB_{n-1}-75n(n-1)B_{n-2}\\
+ &-250n(n-1)(n-2)B_{n-3}\pmod8.
+ \end{split}
+\end{equation}
+Multiplication by $3$ is invertible modulo $8$, since $3\cdot3\equiv1$.
+
+Let $r_n$ denote the residue prescribed on the right of \eqref{eq:eight}.
+It is periodic modulo $8$. To check that it satisfies
+\eqref{eq:modrec}, write
+\[
+ T_n=3-15nr_{n-1}-75n(n-1)r_{n-2}
+       -250n(n-1)(n-2)r_{n-3}.
+\]
+The coefficients and the residues depend only on $n\bmod8$.
+The eight substitutions are:
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+\toprule
+$n\bmod8$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\
+\midrule
+$r_n$ & $1$ & $4$ & $7$ & $4$ & $5$ & $4$ & $3$ & $4$\\
+$3r_n\bmod8$ & $3$ & $4$ & $5$ & $4$ & $7$ & $4$ & $1$ & $4$\\
+$T_n\bmod8$ & $3$ & $4$ & $5$ & $4$ & $7$ & $4$ & $1$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $3r_n\equiv T_n\pmod8$ for all $n\geq3$.
+The starting values $B_0=1$, $B_1=-4$, and $B_2=-9$ have residues
+$1,4,7$, respectively. Inductively substitute the three preceding
+residues into \eqref{eq:modrec} and cancel $3$. This proves
+$B_n\equiv r_n\pmod8$ at each subsequent index.
+\end{proof}
+
+\section{Reduction of the denominator}
+
+For an integer $B$ and a positive integer $D$,
+\[
+ \operatorname{den}(B/D)=\frac{D}{\gcd(|B|,D)}.
+\]
+Apply this with $B=B_n$ and $D=10^n=2^n5^n$.
+If $n$ is even, Lemma~\ref{lem:residue} makes $B_n$ odd, while
+\eqref{eq:five} excludes divisibility by $5$. Hence the greatest
+common divisor is $1$ and $a_n=10^n$.
+
+If $n\geq2$ is odd, then $n\geq3$ and
+$B_n\equiv4\pmod8$. Thus $B_n=4u$ for an odd integer $u$.
+Equation \eqref{eq:five} also implies $5\nmid u$.
+The greatest common divisor of $|B_n|$ and $10^n$ is exactly $4$,
+so $a_n=10^n/4$. This proves \eqref{eq:denominator}.
+
+The integers $n$ and $n+2$ have the same parity, and
+$10^{n+2}=100\cdot10^n$. Applying the same case of
+\eqref{eq:denominator} at these two indices proves the recurrence in
+Theorem~\ref{thm:main}. At the excluded odd index $n=1$,
+$B_1=-4$ and $10^1=10$ have greatest common divisor $2$, giving
+$a_1=5$. This explains the initial exception directly.
+
+\section{Formal proof and provenance}
+
+The unchanged accepted proof is archived at
+\path{upstream/proofs/oeis-a156276.lean}.
+In namespace \texttt{OMA.A156276Proof}, \texttt{B} defines the integer
+recurrence and \texttt{B\_scale} identifies it with the scaled Euler
+values. Namespace \texttt{OMA.A156276Residues} proves
+\texttt{residue\_five}, \texttt{recurrence\_eight}, and
+\texttt{residue\_eight}; its eight residue cases correspond to the
+table above. The lemmas \texttt{denominator\_from\_residues} and
+\texttt{a\_formula} establish the exact reduced denominators.
+The final theorem \texttt{OMA.solution} proves the registered
+recurrence with $n\geq2$.
+
+Sloane supplied the sequence entry and Dale the recurrence conjecture
+and accompanying computation~\cite{oeis}. The Euler-polynomial
+generating function is classical~\cite{dlmf}. The formal statement
+credits \texttt{sntntHb}; the accepted proof was submitted by
+\texttt{CubeJerry} in pull request 31514, whose disclosure names
+Codex and GPT-6 Astra Pro~\cite{pr}. This exposition was prepared
+with AI assistance and checked against that proof. The contribution
+presented here is the residue argument and its formal verification
+for the exact denominator recurrence.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{oeis}
+N. J. A. Sloane and the OEIS contributors,
+\emph{A156276: Denominator of Euler(n, 1/10)},
+entry dated 7 November 2009; conjecture by Harvey P. Dale,
+17 April 2024.
+\url{https://oeis.org/A156276}.
+
+\bibitem{dlmf}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions},
+Section 24.2(ii), Equation 24.2.8: Euler polynomials.
+\url{https://dlmf.nist.gov/24.2.E8}.
+
+\bibitem{pr}
+CubeJerry, \emph{Lean proof of the A156276 denominator recurrence},
+Left to Solve pull request 31514, 28 November 2026.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/31514}.
+\end{thebibliography}
+\end{document}

@@ -1,11 +1,12 @@
 # Lean Proof Collection
 
-[![Verify collection](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/verify.yml/badge.svg)](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/verify.yml)
+[![Lean proofs](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/verify.yml/badge.svg)](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/verify.yml)
+[![Notes and catalogue](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/papers.yml/badge.svg)](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/papers.yml)
 
 Accepted Lean proofs and refutations, with a mathematical note for each result.
 Maintained by [Jerry Chen (CubeJerry)](https://github.com/CubeJerry).
 
-The collection contains **17 results: 14 proofs and 3 refutations**. Each entry
+The collection contains **19 results: 16 proofs and 3 refutations**. Each entry
 has its original Lean statement, the accepted proof, a referenced exposition in
 LaTeX and PDF, and the upstream submission record. The source files are preserved
 byte for byte. The notes explain the arguments and identify earlier constructions,
@@ -22,6 +23,7 @@ establish positive results, as explained in their notes.
 | [A092925](https://oeis.org/A092925) | A zero in the falling-product prime sequence | refuted | [PDF](papers/oeis-a092925/main.pdf) · [Lean](upstream/proofs/oeis-a092925.lean) · [Record](papers/oeis-a092925/README.md) |
 | [A105871](https://oeis.org/A105871) | An order-six recurrence for a binomial sum | proved | [PDF](papers/oeis-a105871/main.pdf) · [Lean](upstream/proofs/oeis-a105871.lean) · [Record](papers/oeis-a105871/README.md) |
 | [A107587](https://oeis.org/A107587) | Two recurrences for even Motzkin paths | proved | [PDF](papers/oeis-a107587/main.pdf) · [Lean](upstream/proofs/oeis-a107587.lean) · [Record](papers/oeis-a107587/README.md) |
+| [A156276](https://oeis.org/A156276) | Denominators of Euler polynomials at one tenth | proved | [PDF](papers/oeis-a156276/main.pdf) · [Lean](upstream/proofs/oeis-a156276.lean) · [Record](papers/oeis-a156276/README.md) |
 | [A219197](https://oeis.org/A219197) | A square root of a binomial diagonal with no coefficient equal to three modulo four | proved | [PDF](papers/oeis-a219197/main.pdf) · [Lean](upstream/proofs/oeis-a219197.lean) · [Record](papers/oeis-a219197/README.md) |
 | [A250271](https://oeis.org/A250271) | Ternary words with a zero signed sum of squared differences | proved | [PDF](papers/oeis-a250271/main.pdf) · [Lean](upstream/proofs/oeis-a250271.lean) · [Record](papers/oeis-a250271/README.md) |
 | [A263660](https://oeis.org/A263660) | Alternating permutations with displacement at most two | proved | [PDF](papers/oeis-a263660/main.pdf) · [Lean](upstream/proofs/oeis-a263660.lean) · [Record](papers/oeis-a263660/README.md) |
@@ -30,6 +32,7 @@ establish positive results, as explained in their notes.
 | [A345680](https://oeis.org/A345680) | Consecutive integers reaching zero under an alternating digit map | proved | [PDF](papers/oeis-a345680/main.pdf) · [Lean](upstream/proofs/oeis-a345680.lean) · [Record](papers/oeis-a345680/README.md) |
 | [A356992](https://oeis.org/A356992) | Lucas plateaus in the nested sequence A356992 | proved | [PDF](papers/oeis-a356992/main.pdf) · [Lean](upstream/proofs/oeis-a356992.lean) · [Record](papers/oeis-a356992/README.md) |
 | [A356995](https://oeis.org/A356995) | Fibonacci blocks and exact zero runs in A356995 | proved | [PDF](papers/oeis-a356995/main.pdf) · [Lean](upstream/proofs/oeis-a356995.lean) · [Record](papers/oeis-a356995/README.md) |
+| [A362743](https://oeis.org/A362743) | The six exceptions to distinct sums of 4^a+5^b | proved | [PDF](papers/oeis-a362743/main.pdf) · [Lean](upstream/proofs/oeis-a362743.lean) · [Record](papers/oeis-a362743/README.md) |
 | [A368207](https://oeis.org/A368207) | A lattice-counting proof of the Bacher-number conjectures | proved | [PDF](papers/oeis-a368207/main.pdf) · [Lean](upstream/proofs/oeis-a368207.lean) · [Record](papers/oeis-a368207/README.md) |
 | [A389425](https://oeis.org/A389425) | Unit gaps have density one in A389425 | proved | [PDF](papers/oeis-a389425/main.pdf) · [Lean](upstream/proofs/oeis-a389425.lean) · [Record](papers/oeis-a389425/README.md) |
 | [A395088](https://oeis.org/A395088) | Zero runs in the fixed point of 0 -> 011, 1 -> 0 | proved | [PDF](papers/oeis-a395088/main.pdf) · [Lean](upstream/proofs/oeis-a395088.lean) · [Record](papers/oeis-a395088/README.md) |
@@ -43,16 +46,18 @@ collection's source provenance.
 
 ## Scope and status
 
-The selection uses the individual [Left to Solve](https://lefttosolve.com/a/CubeJerry)
-problem pages' confirmed statement reviews. At the 29 November 2026 check,
-18 individual pages were confirmed open-problem results associated with CubeJerry.
-The collection contains 17 of them. MO394327 is omitted at the maintainer's
-request because its complete proof was supplied by another contributor.
+The selection uses [Left to Solve](https://lefttosolve.com/a/CubeJerry)'s
+confirmed statement reviews. At the final 29 November 2026 check, its profile
+and authoritative review record agreed on **20 confirmed results among 59 proof
+records** associated with CubeJerry. The collection contains 19 of those results.
+MO394327 is omitted at the maintainer's request because its complete proof was
+supplied by another contributor.
 
-The profile displayed 17 confirmed results at that check; A107587's individual
-review page had already become confirmed. The [status audit](docs/validation/status-audit.json)
-records this discrepancy. Accepted submissions still awaiting statement review
-are outside this snapshot.
+The final refresh added A107587, A156276, and A362743. Some individual problem
+pages still displayed older review statuses; the
+[status audit](docs/validation/status-audit.json) records the discrepancies,
+the authoritative review source, and the exact check time. Accepted submissions
+still awaiting statement review are outside this snapshot.
 
 A site's statement review is evidence about the match between a formal target
 and its source question. The Lean checks below establish the formal derivation.
@@ -69,7 +74,7 @@ The environment is pinned to:
 | Mathlib | `0df444a360eaa60ab8c11dca51a86af692955474` |
 | Archived upstream snapshot | `25c70e1ba4000351536f93e1ef91cb33d2f65c68` |
 
-Install [Elan](https://github.com/leanprover/elan), Git, and Python 3.10 or newer.
+Install [Elan](https://github.com/leanprover/elan), Git, and Python 3.11 or newer.
 From the repository root:
 
 ```sh

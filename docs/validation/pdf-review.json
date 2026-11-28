@@ -1,8 +1,8 @@
 {
   "checked_on": "2026-11-29",
   "method": "Compiled from LaTeX with latexmk; every page rendered and visually inspected. Titles, mathematical layout, tables and references checked.",
-  "document_count": 17,
-  "total_pages": 67,
+  "document_count": 19,
+  "total_pages": 75,
   "documents": [
     {
       "id": "oeis-a092925",
@@ -38,6 +38,18 @@
       "source_sha256": {
         "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
         "papers/oeis-a107587/main.tex": "38c0256d6dbc7148f73f545c033007ff2c0c2f16c9e6b4b21236f7ad4923788b"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a156276",
+      "pdf": "papers/oeis-a156276/main.pdf",
+      "pages": 3,
+      "title": "Denominators of Euler polynomials at one tenth The recurrence conjecture for OEIS A156276",
+      "pdf_sha256": "9a3f67294967be7814e3e67c3aae18e84abac7bf57810a2021e654fbf2c26e21",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a156276/main.tex": "17108409678872775e949e8f62db87f9ea05d3fcb531d1ca29b48cfd8c523641"
       },
       "rendered_and_visually_reviewed": true
     },
@@ -136,6 +148,19 @@
       "source_sha256": {
         "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
         "papers/oeis-a356995/main.tex": "8719e013c2a5d0cad8cf2ea818cf39a9981fe3f49b02c098a1f0215d1da7624c"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a362743",
+      "pdf": "papers/oeis-a362743/main.pdf",
+      "pages": 5,
+      "title": "The six exceptions to distinct sums of powers of four and five",
+      "pdf_sha256": "3f57543596d39d831258a8f80993f3626cceac8d09c89c1783f6eeafef0674f0",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a362743/main.tex": "e8104ee725f60255368203e84c1c82eb84973fd8c680f6edd1e7ceb5ce6b4c99",
+        "papers/oeis-a362743/subset-table.tex": "88136e512952fdde14414e5516606fd4c869c36565d4f6b7911450b4b38d66ba"
       },
       "rendered_and_visually_reviewed": true
     },

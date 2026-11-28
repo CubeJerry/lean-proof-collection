@@ -5,7 +5,7 @@ The collection uses Lean 4.33.1 and Mathlib commit
 the upstream submissions were accepted. `lean-toolchain` selects the compiler;
 `lake-manifest.json` fixes Mathlib and its transitive dependencies.
 
-Install [Elan](https://github.com/leanprover/elan), Python 3.10 or newer, and Git.
+Install [Elan](https://github.com/leanprover/elan), Python 3.11 or newer, and Git.
 From the repository root, run:
 
 ```sh
@@ -92,3 +92,16 @@ while preserving the PDFs.
 
 GitHub Actions rebuilds the notes and uploads the PDFs as a separate artifact.
 The checked-in PDFs allow readers to open a note without installing LaTeX.
+
+## Continuous integration
+
+The Lean and document checks have separate workflows. Proof or environment
+changes trigger `verify.yml`; manuscript, citation, catalogue, and documentation
+changes trigger `papers.yml`. Both workflows can also be started manually.
+This keeps a correction to an exposition from restarting a long proof build.
+
+The Lean workflow caches its pinned dependencies and successfully audited
+compilation outputs. Lake checks the build dependencies before reuse, and the
+exact-target and axiom audit still runs for every included proof. To force a
+fresh local compilation of the collection, run `lake clean` before the build
+and audit command above.

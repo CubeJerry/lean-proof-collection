@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{The six exceptions to distinct sums of $4^a+5^b$\\[0.4em]\large The first sentence of Conjecture 1 in OEIS A362743}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\hypersetup{pdftitle={The six exceptions to distinct sums of powers of four and five},pdfauthor={Jerry Chen},pdfsubject={The first sentence of Sun's Conjecture 1 in OEIS A362743},pdfkeywords={Lean 4, formal proof, OEIS A362743, subset sums}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The positive integers that cannot be expressed as a sum of distinct numbers of the form $4^a+5^b$, with $a,b\geq0$, are exactly $1,3,4,10,12,18$. We prove this assertion of Zhi-Wei Sun by exhibiting subset sums for every integer from $19$ to $84$, then extending the covered interval indefinitely with three new summands at each stage. A separate check of the $32$ subsets of $\{2,5,6,9,17\}$ settles all smaller integers. The result concerns distinct summands; it does not assert the stronger condition that no summand divides another.
+\end{abstract}
+
+\section{The statement and its scope}
+Put
+\[
+ \mathcal A=\{4^a+5^b:a,b\in\mathbb N_0\}.
+\]
+An integer is \emph{representable} if it is the sum of a finite subset of $\mathcal A$. Distinctness refers to the values of the summands, rather than to the exponent pairs that describe them. The empty subset represents zero.
+
+\begin{theorem}\label{thm:main}
+For a positive integer $n$, a finite set $T\subseteq\mathcal A$ with $\sum_{t\in T}t=n$ exists if and only if
+\[
+ n\notin\{1,3,4,10,12,18\}.
+\]
+\end{theorem}
+
+This is the first sentence of Sun's Conjecture 1 in OEIS A362743, dated 1 May 2023 \cite{sun}. The same OEIS comment also proposes a stronger classification under a nondivisibility condition, followed by two conjectures for general bases. Those assertions are separate from Theorem~\ref{thm:main} and from the registered Lean target.
+
+\section{Extending an interval of subset sums}
+For a finite set $S$ of positive integers, say that $S$ \emph{covers} $[L,U]$ if every integer in this interval is a sum of a subset of $S$.
+
+\begin{lemma}\label{lem:extend}
+Suppose $S$ covers $[L,U]$, $x$ is a positive integer outside $S$, and
+\[
+ L+x\leq U+1.
+\]
+Then $S\cup\{x\}$ covers $[L,U+x]$.
+\end{lemma}
+\begin{proof}
+Subsets that omit $x$ represent all integers in $[L,U]$. Subsets that contain $x$ represent all integers in $[L+x,U+x]$: add $x$ to a representing subset of $S$. These are still sets of distinct numbers because $x\notin S$. The displayed inequality ensures that the two integer intervals overlap or are consecutive. Their union therefore contains every integer from $L$ through $U+x$.
+\end{proof}
+
+We begin with
+\begin{equation}\label{eq:seed}
+ S_2=\{2,5,6,9,17,21,26,29,41\}
+     =\{4^a+5^b:0\leq a,b\leq2\}.
+\end{equation}
+All its elements belong to $\mathcal A$, and its largest element is $41=4^2+25$. Appendix~\ref{app:seed} lists a subset of $S_2$ for each integer from $19$ to $84=4^3+20$. Each row can be checked by adding its distinct summands. Thus $S_2$ covers $[19,84]$.
+
+\begin{proposition}\label{prop:stages}
+For each integer $k\geq2$, there is a finite set $S_k\subseteq\mathcal A$ such that
+\[
+ \max S_k\leq4^k+25,
+ \qquad S_k\text{ covers }[19,4^{k+1}+20].
+\]
+\end{proposition}
+\begin{proof}
+The preceding seed is the case $k=2$. Suppose the assertion holds at $k$, and write $q=4^{k+1}$, so that $q\geq64$. Define
+\[
+ S_{k+1}=S_k\cup\{q+1,q+5,q+25\}.
+\]
+The three new numbers are members of $\mathcal A$, using the exponent pairs $(k+1,0)$, $(k+1,1)$ and $(k+1,2)$. They are distinct from one another. They also exceed every old summand, because
+\[
+ \max S_k\leq q/4+25<q+1
+ \qquad(q\geq64).
+\]
+We may therefore apply Lemma~\ref{lem:extend} successively with $q+1$, $q+5$ and $q+25$.
+
+Initially the upper endpoint is $q+20$. For the first extension,
+\[
+ 19+(q+1)=q+20\leq(q+20)+1,
+\]
+so the new upper endpoint is $2q+21$. For the second,
+\[
+ 19+(q+5)=q+24\leq(2q+21)+1,
+\]
+so the upper endpoint becomes $3q+26$. Finally,
+\[
+ 19+(q+25)=q+44\leq(3q+26)+1,
+\]
+giving coverage through $4q+51$. Both latter inequalities follow from $q\geq64$. In particular, the covered interval contains
+\[
+ [19,4q+20]=[19,4^{k+2}+20].
+\]
+The largest element of $S_{k+1}$ is $q+25=4^{k+1}+25$, which proves the required bound and completes the induction.
+\end{proof}
+
+For any fixed $n\geq19$, choose $k\geq2$ with $n\leq4^{k+1}+20$. Proposition~\ref{prop:stages} supplies a representing subset of $S_k\subseteq\mathcal A$. Hence every integer at least $19$ is representable.
+
+\section{The integers below nineteen}
+If $4^a+5^b\leq18$, then $a\leq2$ and $b\leq1$: the next powers are $4^3=64$ and $5^2=25$. Listing the six possible pairs and discarding $4^2+5=21$ gives
+\begin{equation}\label{eq:small}
+ \mathcal A\cap[1,18]=C=\{2,5,6,9,17\}.
+\end{equation}
+Every summand of a representation of $n\leq18$ is at most $n$, since all summands are positive. Thus a representation of such an $n$ must be a subset of $C$.
+
+The coefficient of $z^n$ in $\prod_{c\in C}(1+z^c)$ counts the subsets of $C$ with sum $n$. Multiplying the five factors and retaining exponents below $19$ gives
+\begin{align*}
+ \prod_{c\in C}(1+z^c)
+ &\equiv 1+z^2+z^5+z^6+z^7+z^8+z^9\\
+ &\quad{}+2z^{11}+z^{13}+z^{14}+z^{15}+z^{16}+2z^{17}
+ \pmod{z^{19}}.
+\end{align*}
+The missing positive exponents below $19$ are exactly $1,3,4,10,12,18$. Equation~\eqref{eq:small} shows that these omissions rule out every possible representation, while the positive coefficients supply representations for all other integers below $19$. Together with Proposition~\ref{prop:stages}, this proves Theorem~\ref{thm:main}.
+
+\section{Correspondence with the Lean proof}
+The predicate \texttt{A362743Interval.Covers} formalizes interval coverage by subset sums. Its theorem \texttt{extend} is Lemma~\ref{lem:extend}; \texttt{stages} proves Proposition~\ref{prop:stages}, with the index shifted so that the first stage is zero. The theorem \texttt{covers\_all} applies the construction to every integer at least $19$.
+
+In the namespace \texttt{OMA.A362743Proof}, \texttt{seed\_covers} provides the $66$ explicit witnesses reproduced in the appendix. The declarations \texttt{seed\_allowed} and \texttt{seed\_bound} verify their ambient set. For the smaller integers, \texttt{allowed\_small} proves \eqref{eq:small}, and \texttt{small\_nonrep} and \texttt{small\_rep} check the $32$ subsets of $C$ directly. The polynomial calculation above is a compact presentation of this same finite check; the formal source uses the finite powerset rather than polynomial coefficients. These finite propositions are proved with Lean's \texttt{decide} tactic, and their proof terms are checked by the kernel.
+
+The final declaration \texttt{OMA.solution} proves the exact registered set equality for positive nonrepresentable integers \cite{formal}. The unchanged statement and accepted proof are archived together in this collection. The formal argument uses ordinary finite sets throughout, so no repeated summand is introduced by the interval construction.
+
+\clearpage
+\section{Sources and contributions}
+Sun supplied the sequence and conjecture \cite{sun}; \texttt{niclorusso} contributed the registered Lean statement. A related public contribution by \texttt{Krgrocon}, linked in the statement's discussion, proves eventual completeness for the general bases in the separately numbered Conjecture 2 \cite{krgrocon}. That result has an unspecified threshold and does not by itself give the exact six-exception classification. It is relevant prior work on the broader question. The accepted pull request records that its proof code was not used in the present construction \cite{formal}.
+
+The finite seed, three-summand induction and formal proof were submitted by \texttt{CubeJerry} in pull request 31851. Its disclosure identifies Codex with \texttt{GPT-6 Astra Pro}. Jerry Chen prepared this exposition with AI assistance. This note describes the accepted argument and its finite certificates; it makes no claim to settle the other assertions in the OEIS entry.
+
+\begin{thebibliography}{9}
+\bibitem{sun} Zhi-Wei Sun, \emph{OEIS A362743: Positive integers which cannot be written as a sum of distinct numbers of the form $4^a+5^b$}, with Conjectures 1--3, 1 May 2023. \url{https://oeis.org/A362743}.
+\bibitem{krgrocon} Krgrocon, \emph{General eventual-completeness proof for Sun's Conjecture 2}, contribution to the discussion of statement pull request 7555. \url{https://github.com/lefttosolve2/open-math-agents/pull/7555#issuecomment-7235717179}. Linked Lean source, commit \texttt{b781b661e597}: \url{https://github.com/Krgrocon/open-math-agents/blob/b781b661e597d55e610a84ad5387983c6e20961a/research/SunGeneral.lean}.
+\bibitem{formal} CubeJerry, \emph{Lean proof of the six-exception classification in A362743}, Left to Solve, pull request 31851, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/31851}. Archived proof: \texttt{upstream/proofs/oeis-a362743.lean}; statement: \texttt{upstream/statements/oeis-a362743.lean}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{The complete seed certificate}\label{app:seed}
+For each integer in $[19,84]$, this table lists the exact subset used in the accepted Lean proof. Every summand belongs to $S_2$ in \eqref{eq:seed}. The companion file \texttt{subset-certificates.json} records the same data.
+\input{subset-table.tex}
+\end{document}

@@ -14,16 +14,17 @@
     "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68"
   },
   "status_counts": {
-    "individually_confirmed_results": 18,
-    "profile_displayed_results": 17,
-    "collection_entries": 17,
+    "individually_confirmed_results": 20,
+    "profile_displayed_results": 20,
+    "collection_entries": 19,
     "excluded": [
       {
         "id": "mo-394327",
         "reason": "Excluded at the owner's request; the original complete proof is credited to connoranderson."
       }
     ],
-    "note": "Counts describe source problems, not individual lemmas. A107587 was confirmed at the final refresh."
+    "note": "Counts describe source problems, not individual lemmas. The final refresh added A107587, A156276, and A362743. The profile and authoritative statement-review record agree at 20 confirmed results; stale individual page content is documented in the status audit. MO394327 remains excluded at the owner's request.",
+    "profile_total_proofs": 59
   },
   "status_audit_path": "docs/validation/status-audit.json",
   "entries": [
@@ -125,6 +126,40 @@
         "proof_model": "gpt-6.2-astra",
         "exposition": true
       }
+    },
+    {
+      "id": "oeis-a156276",
+      "title": "Denominators of Euler polynomials at one tenth",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A156276",
+      "site_url": "https://lefttosolve.com/p/oeis-a156276",
+      "pr_number": 31514,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/31514",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a156276.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a156276.lean",
+        "statement": "upstream/statements/oeis-a156276.lean",
+        "metadata": "metadata/oeis-a156276.json",
+        "pdf": "papers/oeis-a156276/main.pdf",
+        "tex": "papers/oeis-a156276/main.tex",
+        "readme": "papers/oeis-a156276/README.md",
+        "citation": "papers/oeis-a156276/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "sntntHb",
+        "prior_work": "N. J. A. Sloane entered A156276 on 7 November 2009; Harvey P. Dale stated the recurrence conjecture and supplied accompanying computation on 17 April 2024. The Euler-polynomial generating function is classical, as recorded in NIST DLMF 24.2.8."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "GPT-6 Astra Pro",
+        "exposition": true
+      },
+      "scope_note": "The denominator recurrence holds for n >= 2. The note also proves the exact denominator formula; the excluded initial index is explained explicitly."
     },
     {
       "id": "oeis-a219197",
@@ -389,6 +424,40 @@
         "proof_model": "gpt-6.2-astra",
         "exposition": true
       }
+    },
+    {
+      "id": "oeis-a362743",
+      "title": "The six exceptions to distinct sums of 4^a+5^b",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A362743",
+      "site_url": "https://lefttosolve.com/p/oeis-a362743",
+      "pr_number": 31851,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/31851",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a362743.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a362743.lean",
+        "statement": "upstream/statements/oeis-a362743.lean",
+        "metadata": "metadata/oeis-a362743.json",
+        "pdf": "papers/oeis-a362743/main.pdf",
+        "tex": "papers/oeis-a362743/main.tex",
+        "readme": "papers/oeis-a362743/README.md",
+        "citation": "papers/oeis-a362743/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "niclorusso",
+        "prior_work": "Zhi-Wei Sun supplied the sequence and conjectures on 1 May 2023. Krgrocon posted a separate proof of general eventual completeness for Conjecture 2 in the statement-PR discussion; that result does not determine the exact six exceptions, and its code was not used in the accepted proof."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "GPT-6 Astra Pro",
+        "exposition": true
+      },
+      "scope_note": "Only the first sentence of Sun's Conjecture 1 is proved: the positive integers without a representation by distinct values 4^a+5^b are exactly 1, 3, 4, 10, 12, and 18. The nondivisibility strengthening and Conjectures 2 and 3 are outside this registered target."
     },
     {
       "id": "oeis-a368207",

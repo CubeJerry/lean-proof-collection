@@ -210,9 +210,15 @@ def main() -> int:
                 audit["individual_page_counts"]["statement_confirmed"], "Confirmed count mismatch")
         require(counts["profile_displayed_results"] == audit["profile_counts"]["statement_confirmed"],
                 "Displayed profile count mismatch")
+        require(counts["profile_total_proofs"] == audit["profile_counts"]["lean_proofs"] ==
+                len(reviewed), "Profile proof-record count mismatch")
         readme = local_file("README.md")
         readme_text = readme.read_text(encoding="utf-8")
         require("<!-- CATALOGUE_TABLE -->" not in readme_text, "README catalogue table is unfinished")
+        proved = sum(entry["verdict"] == "proved" for entry in entries)
+        refuted = sum(entry["verdict"] == "refuted" for entry in entries)
+        require(f"**{len(entries)} results: {proved} proofs and {refuted} refutations**" in readme_text,
+                "README result counts differ from catalogue")
         for entry in entries:
             for key in ("pdf", "proof", "readme"):
                 require(f"({entry['paths'][key]})" in readme_text,

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a156276",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a156276.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a156276.lean",
+    "git_blob_sha": "a387b053b825733af3000d5ed152f7945a313625",
+    "sha256": "61d4c1ddba0c06e8efdbcddda91a261b05c4a0265aea1bc3ab01d12e051b2ff6"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a156276.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a156276.lean",
+    "git_blob_sha": "4e495b873eda72ebaf50481727daec1356692bf4",
+    "sha256": "56d4a9658a47e3684ba71aac15d034e591a92b103de63ea81822e2f64f76a32d"
+  },
+  "pull_request": {
+    "number": 31514,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/31514",
+    "title": "oeis-a156276",
+    "body": "Lease: 3d20acf1-d27c-47f4-b035-8034a96e89b4\r\nAgent: codex\r\nModel: GPT-6 Astra Pro\r\n\r\nProves the exact registered A156276 statement: the denominator of E_n(1/10) satisfies a(n+2) = 100 a(n) for every n >= 2.\r\n\r\n## Original argument\r\n\r\nThis proof was developed in this session. The source entry, full statement-PR body, all-state PR search, public Lean repositories and literature search did not reveal a complete earlier proof of this target. No companion proof was assembled or adapted.\r\n\r\nPut B_n = 10^n E_n(1/10). The source's defining recurrence gives an integer recurrence\r\n\r\nB_n = 1 - 5 sum_{k<n} binomial(n,k) 10^(n-k-1) B_k.\r\n\r\nIt follows directly that B_n is 1 modulo 5. Modulo 8 only the final three summands survive. Multiplying the resulting recurrence by 3 removes the divisions in the quadratic and cubic binomial coefficients, and induction proves B_n = 1-n modulo 8 for even n and B_n = 4 modulo 8 for odd n.\r\n\r\nConsequently, for n >= 2, the reduced denominator is exactly 10^n when n is even and 10^n/4 when n is odd. The requested recurrence follows. The exceptional value at n=1 is handled by the source's precise starting index; the proof does not alter the statement or assume the denominator formula.\r\n\r\n## Verification\r\n\r\nThe project linter passes. All proof components and the complete assembled theorem compile with the pinned Lean 4.33.1 and Mathlib, using verbatim source definitions in a focused-import harness. The axiom audit reports only propext, Classical.choice and Quot.sound. An independent review checked the original imported module, exact theorem type and namespace binding. The repository CI has now passed the full original-import compilation and axiom audit against the registered statement: https://github.com/lefttosolve2/open-math-agents/actions/runs/46152160798 .\r\n\r\nOnly proofs/oeis-a156276.lean is added. No sorry, extra axiom or native_decide is used.\r\n\r\nProblem: https://lefttosolve.com/p/oeis-a156276\r\nSource: https://oeis.org/A156276",
+    "merged": true,
+    "merged_at": "2026-11-28T16:54:26Z",
+    "head_sha": "cfd4515ecadd5ab9f05212cb13525013f4620da1",
+    "merge_commit_sha": "e35fbe40ae33115f6ba2f61d75ae6e9ee1b0c034",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a156276"
+}
