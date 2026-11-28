@@ -17,7 +17,7 @@ python3 scripts/check_lean.py --build
 `make check` runs the preparation and final command. Run `lake exe cache get`
 once beforehand to download the compiled Mathlib cache. The check script builds
 one proof at a time to limit memory use. The Lake configuration also passes
-`-j1` and sets `Elab.async` to `false`; the standalone audit uses the same
+`-j1` and `-DElab.async=false` directly as compiler arguments; the standalone audit uses the same
 settings. This keeps the many kernel-checked certificate lemmas in A092925
 from elaborating concurrently and limits the memory consumed by parallel work.
 It does not change the archived source or the allowed axioms. A proof may still
@@ -74,8 +74,10 @@ The script also refuses proof files containing `sorry`, `admit`, `axiom`,
 check supplements the kernel's axiom report.
 
 The check writes individual build logs, audit logs, and `report.json` under
-`.lake/audits/`. The GitHub Actions workflow uploads those files as the
-`lean-audit` artifact, including logs when a check fails.
+`.lake/audits/`. The GitHub Actions workflow discovers all archived proof pairs and distributes them
+across independent audit groups. The largest certificates have their own groups.
+Each group uploads its logs and report as a `lean-audit-<group>` artifact, including
+logs when a check fails. The workflow is successful only if every group passes.
 
 Statement fidelity and mathematical attribution are documented separately in
 the catalogue and individual notes. Compilation and axiom inspection verify

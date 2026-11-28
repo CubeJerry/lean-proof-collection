@@ -29,8 +29,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  plan:
+    name: Discover archived proof pairs
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        name: Partition every proof into independent audit groups
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import sys
+          sys.path.insert(0, "scripts")
+          from prepare_lean import source_pairs
+          ids = [p[0] for p in source_pairs()]
+          # The largest certificates get their own jobs.
+          heavy = {"oeis-a092925", "oeis-a368207"}
+          groups = [{"name": p, "ids": p} for p in ids if p in heavy]
+          rest = [p for p in ids if p not in heavy]
+          for i in range(0, len(rest), 4):
+              groups.append({"name": f"group-{i//4+1}", "ids": " ".join(rest[i:i+4])})
+          print("matrix=" + json.dumps({"include": groups}))
+          PY
   lean:
-    name: Lean build and axiom audit
+    needs: plan
+    name: Lean audit (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -54,14 +83,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: proofs-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('upstream/**/*.lean') }}
+          key: proofs-${{ runner.os }}-${{ matrix.name }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('upstream/**/*.lean') }}
           restore-keys: |
-            proofs-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+            proofs-${{ runner.os }}-${{ matrix.name }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
       - name: Build proofs and audit their exact statements and axioms
-        run: python3 scripts/check_lean.py --build
+        env:
+          PROOF_IDS: ${{ matrix.ids }}
+        run: python3 scripts/check_lean.py --build $PROOF_IDS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lean-audit
+          name: lean-audit-${{ matrix.name }}
           path: .lake/audits/
           if-no-files-found: warn

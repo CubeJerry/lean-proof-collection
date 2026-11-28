@@ -3,12 +3,11 @@ version = "0.1.0"
 description = "Accepted Lean proofs with source provenance and mathematical expositions"
 keywords = ["math", "proof", "OEIS"]
 defaultTargets = ["OMAStatements", "ProofCollection"]
-moreLeanArgs = ["-j1"]
+moreLeanArgs = ["-j1", "-DElab.async=false"]
 
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
-"Elab.async" = false
 
 [[require]]
 name = "mathlib"
