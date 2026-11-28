@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "title": "Lean Proof Collection",
+  "author": "Jerry Chen",
+  "repository_url": "https://github.com/CubeJerry/lean-proof-collection",
+  "version": "0.1.0",
+  "checked_on": "2026-11-29",
+  "environment": {
+    "lean": "4.33.1",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_repository": "https://github.com/leanprover-community/mathlib4",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "upstream_repository": "lefttosolve2/open-math-agents",
+    "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68"
+  },
+  "status_counts": {
+    "individually_confirmed_results": 18,
+    "profile_displayed_results": 17,
+    "collection_entries": 17,
+    "excluded": [
+      {
+        "id": "mo-394327",
+        "reason": "Excluded at the owner's request; the original complete proof is credited to connoranderson."
+      }
+    ],
+    "note": "Counts describe source problems, not individual lemmas. A107587 was confirmed at the final refresh."
+  },
+  "status_audit_path": "docs/validation/status-audit.json",
+  "entries": [
+    {
+      "id": "oeis-a092925",
+      "title": "A zero in the falling-product prime sequence",
+      "verdict": "refuted",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A092925",
+      "site_url": "https://lefttosolve.com/p/oeis-a092925",
+      "pr_number": 34688,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/34688",
+      "proof_declaration": "OMA.disproof",
+      "statement_declaration": "OMA.S_oeis_a092925.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a092925.lean",
+        "statement": "upstream/statements/oeis-a092925.lean",
+        "metadata": "metadata/oeis-a092925.json",
+        "pdf": "papers/oeis-a092925/main.pdf",
+        "tex": "papers/oeis-a092925/main.tex",
+        "readme": "papers/oeis-a092925/README.md",
+        "citation": "papers/oeis-a092925/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "R-Dson",
+        "prior_work": "A. Murthy posed the conjecture; Ray Chandler and Charles R. Greathouse IV supplied earlier numerical data. The note gives the complete certificate at 1728 and makes no minimal-counterexample claim."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a105871",
+      "title": "An order-six recurrence for a binomial sum",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A105871",
+      "site_url": "https://lefttosolve.com/p/oeis-a105871",
+      "pr_number": 29817,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/29817",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a105871.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a105871.lean",
+        "statement": "upstream/statements/oeis-a105871.lean",
+        "metadata": "metadata/oeis-a105871.json",
+        "pdf": "papers/oeis-a105871/main.pdf",
+        "tex": "papers/oeis-a105871/main.tex",
+        "readme": "papers/oeis-a105871/README.md",
+        "citation": "papers/oeis-a105871/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "vivanpoddar",
+        "prior_work": "Richard J. Mathar proposed the recurrence. R. William Gosper, Jr., and Doron Zeilberger developed the hypergeometric certificate method used here."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a107587",
+      "title": "Two recurrences for even Motzkin paths",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A107587",
+      "site_url": "https://lefttosolve.com/p/oeis-a107587",
+      "pr_number": 31271,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/31271",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a107587.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a107587.lean",
+        "statement": "upstream/statements/oeis-a107587.lean",
+        "metadata": "metadata/oeis-a107587.json",
+        "pdf": "papers/oeis-a107587/main.pdf",
+        "tex": "papers/oeis-a107587/main.tex",
+        "readme": "papers/oeis-a107587/README.md",
+        "citation": "papers/oeis-a107587/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "sntntHb",
+        "prior_work": "Paul Barry supplied the OEIS entry and Richard J. Mathar the recurrence conjectures. Gennady Eremin supplied the even-index Catalan sum, numerical checks through 800, and a 2021 generating-function paper; Sergey Kirgizov is credited for the related path interpretation and generating-function work."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a219197",
+      "title": "A square root of a binomial diagonal with no coefficient equal to three modulo four",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A219197",
+      "site_url": "https://lefttosolve.com/p/oeis-a219197",
+      "pr_number": 33262,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/33262",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a219197.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a219197.lean",
+        "statement": "upstream/statements/oeis-a219197.lean",
+        "metadata": "metadata/oeis-a219197.json",
+        "pdf": "papers/oeis-a219197/main.pdf",
+        "tex": "papers/oeis-a219197/main.tex",
+        "readme": "papers/oeis-a219197/README.md",
+        "citation": "papers/oeis-a219197/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "luciusacarr",
+        "prior_work": "Paul D. Hanna posed the conjecture; Ilya Gutkovskiy supplied the A199033 diagonal formula. Chain.Ren's earlier A183161/A218622 proof is acknowledged as related work on a different binomial sum."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a250271",
+      "title": "Ternary words with a zero signed sum of squared differences",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A250271",
+      "site_url": "https://lefttosolve.com/p/oeis-a250271",
+      "pr_number": 34993,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/34993",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a250271.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a250271.lean",
+        "statement": "upstream/statements/oeis-a250271.lean",
+        "metadata": "metadata/oeis-a250271.json",
+        "pdf": "papers/oeis-a250271/main.pdf",
+        "tex": "papers/oeis-a250271/main.tex",
+        "readme": "papers/oeis-a250271/README.md",
+        "citation": "papers/oeis-a250271/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "VashaTS",
+        "prior_work": "R. H. Hardin supplied the sequence and Colin Barker the conjectures. The submission acknowledges physbuzz's independent generating-function lemma while recording that the submitted implementation used independently completed code."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a263660",
+      "title": "Alternating permutations with displacement at most two",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A263660",
+      "site_url": "https://lefttosolve.com/p/oeis-a263660",
+      "pr_number": 34589,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/34589",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a263660.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a263660.lean",
+        "statement": "upstream/statements/oeis-a263660.lean",
+        "metadata": "metadata/oeis-a263660.json",
+        "pdf": "papers/oeis-a263660/main.pdf",
+        "tex": "papers/oeis-a263660/main.tex",
+        "readme": "papers/oeis-a263660/README.md",
+        "citation": "papers/oeis-a263660/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "VashaTS",
+        "prior_work": "R. H. Hardin supplied the sequence and Colin Barker the formulas. The note gives the complete 80-state certificate used to prove them."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a294074",
+      "title": "A counterexample to a primality criterion for numbers of the form p2^k+1",
+      "verdict": "refuted",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A294074",
+      "site_url": "https://lefttosolve.com/p/oeis-a294074",
+      "pr_number": 32976,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/32976",
+      "proof_declaration": "OMA.disproof",
+      "statement_declaration": "OMA.S_oeis_a294074.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a294074.lean",
+        "statement": "upstream/statements/oeis-a294074.lean",
+        "metadata": "metadata/oeis-a294074.json",
+        "pdf": "papers/oeis-a294074/main.pdf",
+        "tex": "papers/oeis-a294074/main.tex",
+        "readme": "papers/oeis-a294074/README.md",
+        "citation": "papers/oeis-a294074/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": null,
+        "prior_work": "Arkadiusz Wesolowski proposed the criterion. The counterexample uses the Lucas primality criterion implemented in Mathlib; the note gives all required arithmetic certificates."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a343913",
+      "title": "An infinite family of quartic representations",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A343913",
+      "site_url": "https://lefttosolve.com/p/oeis-a343913",
+      "pr_number": 26908,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/26908",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a343913.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a343913.lean",
+        "statement": "upstream/statements/oeis-a343913.lean",
+        "metadata": "metadata/oeis-a343913.json",
+        "pdf": "papers/oeis-a343913/main.pdf",
+        "tex": "papers/oeis-a343913/main.tex",
+        "readme": "papers/oeis-a343913/README.md",
+        "citation": "papers/oeis-a343913/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "luciusacarr",
+        "prior_work": "Zhi-Wei Sun posed the infinitude conjecture. The proof constructs a growing family through a Pell-type transformation and verifies its identities directly."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a345680",
+      "title": "Consecutive integers reaching zero under an alternating digit map",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A345680",
+      "site_url": "https://lefttosolve.com/p/oeis-a345680",
+      "pr_number": 32901,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/32901",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a345680.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a345680.lean",
+        "statement": "upstream/statements/oeis-a345680.lean",
+        "metadata": "metadata/oeis-a345680.json",
+        "pdf": "papers/oeis-a345680/main.pdf",
+        "tex": "papers/oeis-a345680/main.tex",
+        "readme": "papers/oeis-a345680/README.md",
+        "citation": "papers/oeis-a345680/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "rpabani",
+        "prior_work": "The OEIS entry supplies the problem. Zachary Chase and Helen G. Grundman developed related digit-map and finite-set synchronization methods; the note explains why their hypotheses do not directly cover this signed-weight map."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a356992",
+      "title": "Lucas plateaus in the nested sequence A356992",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A356992",
+      "site_url": "https://lefttosolve.com/p/oeis-a356992",
+      "pr_number": 32099,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/32099",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a356992.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a356992.lean",
+        "statement": "upstream/statements/oeis-a356992.lean",
+        "metadata": "metadata/oeis-a356992.json",
+        "pdf": "papers/oeis-a356992/main.pdf",
+        "tex": "papers/oeis-a356992/main.tex",
+        "readme": "papers/oeis-a356992/README.md",
+        "citation": "papers/oeis-a356992/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "alexandreeberhardt",
+        "prior_work": "Peter Bala's Notes on A356988 supplies the underlying plateau-and-ramp theorem and a prior slowness result. These are distinguished from the derived-sequence evaluation and complete plateau classification."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a356995",
+      "title": "Fibonacci blocks and exact zero runs in A356995",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A356995",
+      "site_url": "https://lefttosolve.com/p/oeis-a356995",
+      "pr_number": 31971,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/31971",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a356995.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a356995.lean",
+        "statement": "upstream/statements/oeis-a356995.lean",
+        "metadata": "metadata/oeis-a356995.json",
+        "pdf": "papers/oeis-a356995/main.pdf",
+        "tex": "papers/oeis-a356995/main.tex",
+        "readme": "papers/oeis-a356995/README.md",
+        "citation": "papers/oeis-a356995/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "alexandreeberhardt",
+        "prior_work": "Peter Bala supplied the underlying sequence theorem and the derived-sequence conjecture. The prior plateau-and-ramp theorem from Notes on A356988 is credited separately from the derived block evaluation."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a368207",
+      "title": "A lattice-counting proof of the Bacher-number conjectures",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A368207",
+      "site_url": "https://lefttosolve.com/p/oeis-a368207",
+      "pr_number": 35120,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35120",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a368207.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a368207.lean",
+        "statement": "upstream/statements/oeis-a368207.lean",
+        "metadata": "metadata/oeis-a368207.json",
+        "pdf": "papers/oeis-a368207/main.pdf",
+        "tex": "papers/oeis-a368207/main.tex",
+        "readme": "papers/oeis-a368207/README.md",
+        "citation": "papers/oeis-a368207/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "pyaf",
+        "prior_work": "Roland Bacher supplied the lattice-counting background; Pontus von Brömssen and Chai Wah Wu posed the conjectures. rgoldman73-dev supplied the correction formula, conditional reduction, and balanced-basis uniqueness helper. Those components are reused with attribution; the final proof supplies their missing hypotheses."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a389425",
+      "title": "Unit gaps have density one in A389425",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A389425",
+      "site_url": "https://lefttosolve.com/p/oeis-a389425",
+      "pr_number": 26148,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/26148",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a389425.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a389425.lean",
+        "statement": "upstream/statements/oeis-a389425.lean",
+        "metadata": "metadata/oeis-a389425.json",
+        "pdf": "papers/oeis-a389425/main.pdf",
+        "tex": "papers/oeis-a389425/main.tex",
+        "readme": "papers/oeis-a389425/README.md",
+        "citation": "papers/oeis-a389425/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "CubeJerry",
+        "prior_work": "The OEIS entry records the conjecture and a prime-sparsity heuristic. The proof makes the counting argument precise and uses the classical Chebyshev estimate through Mathlib."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2 astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a395088",
+      "title": "Zero runs in the fixed point of 0 -> 011, 1 -> 0",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A395088",
+      "site_url": "https://lefttosolve.com/p/oeis-a395088",
+      "pr_number": 26146,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/26146",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a395088.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a395088.lean",
+        "statement": "upstream/statements/oeis-a395088.lean",
+        "metadata": "metadata/oeis-a395088.json",
+        "pdf": "papers/oeis-a395088/main.pdf",
+        "tex": "papers/oeis-a395088/main.tex",
+        "readme": "papers/oeis-a395088/README.md",
+        "citation": "papers/oeis-a395088/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "CubeJerry",
+        "prior_work": "A. H. M. Smeets supplied the morphic sequence and run-length conjecture. The note derives the run description from a finite-word identity and prefix extension."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2 astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a395111",
+      "title": "Two questions about radical-constrained partitions",
+      "verdict": "refuted",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A395111",
+      "site_url": "https://lefttosolve.com/p/oeis-a395111",
+      "pr_number": 26144,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/26144",
+      "proof_declaration": "OMA.disproof",
+      "statement_declaration": "OMA.S_oeis_a395111.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a395111.lean",
+        "statement": "upstream/statements/oeis-a395111.lean",
+        "metadata": "metadata/oeis-a395111.json",
+        "pdf": "papers/oeis-a395111/main.pdf",
+        "tex": "papers/oeis-a395111/main.tex",
+        "readme": "papers/oeis-a395111/README.md",
+        "citation": "papers/oeis-a395111/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "CubeJerry",
+        "prior_work": "Felix Huber posed both conjectures. The range equality is refuted, while the separate density-zero conjecture is proved. The proof uses Bertrand's postulate, primes congruent to one, and squarefree decomposition through Mathlib."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2 astra",
+        "exposition": true
+      },
+      "scope_note": "The registered conjunction is refuted through range inequality; the same accepted file proves its separate density-zero component."
+    },
+    {
+      "id": "oeis-a398343",
+      "title": "Finite fibres of the radical-divisor quotient",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A398343",
+      "site_url": "https://lefttosolve.com/p/oeis-a398343",
+      "pr_number": 29160,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/29160",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a398343.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a398343.lean",
+        "statement": "upstream/statements/oeis-a398343.lean",
+        "metadata": "metadata/oeis-a398343.json",
+        "pdf": "papers/oeis-a398343/main.pdf",
+        "tex": "papers/oeis-a398343/main.tex",
+        "readme": "papers/oeis-a398343/README.md",
+        "citation": "papers/oeis-a398343/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "CubeJerry",
+        "prior_work": "Žiga Pirc and the OEIS contributors supplied the conjecture; Amiram Eldar supplied a computational factorization. The proof uses the classical finite-antichain result for well-quasi-orders through Mathlib."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a398920",
+      "title": "Counting positive solutions of ab + bc + cd <= N",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A398920",
+      "site_url": "https://lefttosolve.com/p/oeis-a398920",
+      "pr_number": 27622,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/27622",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a398920.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a398920.lean",
+        "statement": "upstream/statements/oeis-a398920.lean",
+        "metadata": "metadata/oeis-a398920.json",
+        "pdf": "papers/oeis-a398920/main.pdf",
+        "tex": "papers/oeis-a398920/main.tex",
+        "readme": "papers/oeis-a398920/README.md",
+        "citation": "papers/oeis-a398920/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "CubeJerry",
+        "prior_work": "David Bevan supplied the sequence and conjectured asymptotic. The proof uses elementary floor estimates and harmonic-number bounds, with the latter supplied by Mathlib."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6",
+        "exposition": true
+      }
+    }
+  ]
+}

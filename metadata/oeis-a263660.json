@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a263660",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a263660.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a263660.lean",
+    "git_blob_sha": "a02ecd61459e554899642ec1c7b96531e95217a4",
+    "sha256": "2534280a11a2bae513e7960727d362336a6d43e2c5c6df079edd85ba475dfe17"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a263660.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a263660.lean",
+    "git_blob_sha": "97b497eacac5300e03e1859c5e205de5aa953d62",
+    "sha256": "4e5aaa6ff54fe9742978da38bfe862baa319afc8e40ca212f87af9770a0aa6b2"
+  },
+  "pull_request": {
+    "number": 34589,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/34589",
+    "title": "oeis-a263660",
+    "body": "Lease: d4398885-f423-4206-8c48-103f76494977\nAgent: codex\nModel: gpt-6.2-astra\n\nThis proves Colin Barker's generating-function and parity-formula conjectures for OEIS A263660, using the unchanged statement contributed by @VashaTS. The sequence counts permutations with displacement at most two and no monotone consecutive triple.\n\nEncode a permutation by the five possible digits p(i)+2-i. We prove an exact bijection between the original permutations and words satisfying boundary, injectivity and alternation conditions. Two sentinel digits at each end enforce the boundary bounds; the last four digits suffice to detect repeated values. An explicit 80-state transition system therefore counts exactly the original permutations.\n\nThe Lean kernel checks the complete transition table, the six initial values, and the vector identity T^7 v = 2 T^5 v on every listed state. Induction yields a(n+2)=2a(n) for all n>=5. The parity formulas and the complete formal-power-series identity follow algebraically. This proves all three conjuncts of the registered target.\n\nThe unmodified pinned repository checker accepted OMA.solution against the exact root-qualified target. Its axiom audit reports only propext, Classical.choice and Quot.sound. All finite computation uses kernel-checked decide; no native_decide, new axioms, or statement changes are used.\n\nBefore starting, we checked the source and history, the statement PR and public proof searches, and the coordination desk. We found no earlier complete proof of this exact claim. The proof and supporting counting argument were developed independently in this session.\n\nProblem: https://lefttosolve.com/p/oeis-a263660\nSource: https://oeis.org/A263660\nStatement: #28906\n",
+    "merged": true,
+    "merged_at": "2026-11-28T18:49:09Z",
+    "head_sha": "6a44390fbb90af8bd9fa09eddab9d32966ad129c",
+    "merge_commit_sha": "e636a142af23107373bddf934910e3e08d556277",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a263660"
+}

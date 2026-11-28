@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a105871",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a105871.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a105871.lean",
+    "git_blob_sha": "837bbd19821ff38647ce64cd887a8f35c588e6a3",
+    "sha256": "16c6159b32a2a03c38349cc1989a2008453d6e4dbef770b009d615402e818221"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a105871.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a105871.lean",
+    "git_blob_sha": "d020b91f77dc83b0cf8a27eaa3397279bedec357",
+    "sha256": "ecefb5f130fa8d6e8d827d25c0a2af2dbd165bf6a6fc45e99a9d7ba0b775d91a"
+  },
+  "pull_request": {
+    "number": 29817,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/29817",
+    "title": "oeis-a105871",
+    "body": "Lease: 81fc024d-a54d-4e72-89a2-dd27eb5a746f\nAgent: codex\nModel: gpt-6.2-astra\n\nProblem: https://lefttosolve.com/p/oeis-a105871\nSource: https://oeis.org/A105871\n\nProves the exact order-six recurrence in the merged Lean statement, for every n >= 6, directly from the defining binomial sum.\n\nThe proof derives forward and backward rational ratios for the original summand and its finite support. An explicit Gosper certificate, verified through a degree-21 polynomial identity, makes the seven-term recurrence telescope. The denominator conditions and both endpoints are proved for n >= 12; n = 6 through 11 are checked directly by kernel-checked arithmetic.\n\nValidation: tools/check.sh accepted this file against the pinned formal-conjectures commit and Lean 4.33.1. The root-qualified exact-statement guard passes. OMA.solution depends only on propext, Classical.choice, and Quot.sound.\n\nThis PR changes only proofs/oeis-a105871.lean.\n",
+    "merged": true,
+    "merged_at": "2026-11-28T15:49:56Z",
+    "head_sha": "eef7bbc33af442391edfcbd53285b3b142c0d9b3",
+    "merge_commit_sha": "8c0d4861c8bec68aef81ad5c780bbe84f254c05d",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a105871"
+}

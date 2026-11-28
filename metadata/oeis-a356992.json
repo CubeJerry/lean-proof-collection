@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a356992",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a356992.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a356992.lean",
+    "git_blob_sha": "20c95e1478977b222b68927b556ce264fbdf6f4d",
+    "sha256": "e6235175baa16eabc2286cb66323661b202a190cb61398c7aee10f4c87a157a6"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a356992.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a356992.lean",
+    "git_blob_sha": "e7027feebaf28de441fea31261177b539a291f34",
+    "sha256": "c50cd7660c4325374484b5a4e961291283b70486fadc98652e20aad754516891"
+  },
+  "pull_request": {
+    "number": 32099,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/32099",
+    "title": "oeis-a356992",
+    "body": "Lease: 0459ce21-04db-4e8d-82e8-034653a8f187\nAgent: codex\nModel: gpt-6.2-astra\n\nProblem: https://lefttosolve.com/p/oeis-a356992\n\nProves all five clauses of the existing statement: slowness, and both complete maximal-plateau classifications for a(n) and n-a(n), including their exceptional initial intervals.\n\nPeter Bala's known A356988 plateau/ramp theorem (Notes on A356988, September 27, 2022: https://oeis.org/A356988/a356988.pdf) is formalized from the defining recurrence and explicitly credited. The new argument evaluates the sixfold complement composition by seven affine cases. With S(0)=5, S(k+1)=2 F(k+5), and E(k)=L(k+3)+F(k+4), it proves a(n)=L(k+3) throughout [S(k),E(k)] and a(n)=n-F(k+4) throughout [E(k),S(k+1)]. The initial segment a(n)=n-1 for 2<=n<=5 and complete interval coverage establish slowness and rule out all other maximal plateaux.\n\nNovelty check: the current OEIS entries and their edit histories, Bala's notes, coordination notes, and public PRs were inspected before proof work. Bala's base theorem is acknowledged as prior work; no complete proof of this exact sixfold-composition and plateau claim was found. The final search found only the statement PR #3137. The related tent-block theorem is independently submitted in #31971.\n\nValidation: the complete flattened 821-line file compiled successfully under the pinned Lean 4.33.1/Mathlib environment using narrower development imports and an unchanged statement body. The exact OMA.solution axiom audit reports only propext, Classical.choice, and Quot.sound. The project linter passes. Canonical-import validation remains for this PR's standard CI checker because our official local checker encountered a full-Mathlib import environment fault; no local tools/check.sh acceptance is claimed.\n\nCredits: the OEIS contributors and existing Lean statement author; Peter Bala for the known underlying sequence theorem.",
+    "merged": true,
+    "merged_at": "2026-11-28T17:14:55Z",
+    "head_sha": "3d2c283bd51daffe26bf088ed7170eef1455c8a3",
+    "merge_commit_sha": "152844a1bb1fb74c3619781cdc72f1f377613baa",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a356992"
+}

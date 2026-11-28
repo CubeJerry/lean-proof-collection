@@ -1,0 +1,216 @@
+{
+  "checked_on": "2026-11-29",
+  "method": "Compiled from LaTeX with latexmk; every page rendered and visually inspected. Titles, mathematical layout, tables and references checked.",
+  "document_count": 17,
+  "total_pages": 67,
+  "documents": [
+    {
+      "id": "oeis-a092925",
+      "pdf": "papers/oeis-a092925/main.pdf",
+      "pages": 4,
+      "title": "A zero in the falling-product prime sequence [0.4em]A certified counterexample to OEIS A092925",
+      "pdf_sha256": "0fc68d5273ad9ae7e5c344eed3dd9eb4f1d0aa7f52d14a85aeb81d55eb81cf06",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a092925/main.tex": "95f3d42aa64d13889c94a40c5198909896be4658947fd02b7e06795de38025d7"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a105871",
+      "pdf": "papers/oeis-a105871/main.pdf",
+      "pages": 6,
+      "title": "An order-six recurrence for a binomial sum",
+      "pdf_sha256": "3872fb659251b367eb9d919d0d9bdca8b6b6f6a976ac0aa79cdf78c9f6142e8e",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a105871/certificate-coefficients.tex": "dd9b6e44a98398ba8ca7bd9111b00b20eefac09669fe06e815736362b54e4c3b",
+        "papers/oeis-a105871/main.tex": "017182a34540f19c332effe858288ab33532fc452fab91c495e5047abe8bf148"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a107587",
+      "pdf": "papers/oeis-a107587/main.pdf",
+      "pages": 4,
+      "title": "Two recurrences for even Motzkin paths An explicit telescoping proof for OEIS A107587",
+      "pdf_sha256": "084bfe5b6013c00cee3415e03fc206778ef881f873935be84cb5b204c794943c",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a107587/main.tex": "38c0256d6dbc7148f73f545c033007ff2c0c2f16c9e6b4b21236f7ad4923788b"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a219197",
+      "pdf": "papers/oeis-a219197/main.pdf",
+      "pages": 5,
+      "title": "A square root of a binomial diagonal with no coefficient equal to three modulo four",
+      "pdf_sha256": "38dc1e3fd31ac385c92e96d887ac9cc1297681d4b39b87a2f95baa7a8c99725a",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a219197/main.tex": "9ee0491772b3000fdba2ecbe7324af3a63c8a2de991a8c392ce32d8a768995a7"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a250271",
+      "pdf": "papers/oeis-a250271/main.pdf",
+      "pages": 4,
+      "title": "Ternary words with a zero signed sum of squared differences",
+      "pdf_sha256": "cf98ec73ddd4201c276b40d2657617899deddaa51e00118beac2771652cb78b7",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a250271/main.tex": "f4abd426024bbaecc828a03ead3449d0f1ec3f165b6943bb8ffdf4cf7bdabf8e"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a263660",
+      "pdf": "papers/oeis-a263660/main.pdf",
+      "pages": 5,
+      "title": "Alternating permutations with displacement at most two",
+      "pdf_sha256": "e25bd3de202fb7941e2ed6aecf1a809d91b81591786aaae08b511e5b23a4bf02",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a263660/automaton-table.tex": "5da54975262d8ff56750fc133f316668a40d79d5291be3311ed839ca88fe2051",
+        "papers/oeis-a263660/main.tex": "be0dcae32b0a34172dd6a3ae009ac64be265b068284f1e5e59806c09101cc84f"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a294074",
+      "pdf": "papers/oeis-a294074/main.pdf",
+      "pages": 3,
+      "title": "A counterexample to a primality criterion for numbers of the form p2k+1 [0.4em]OEIS A294074",
+      "pdf_sha256": "83324a6b19512e92eab22a7e326c3ef0e9e19ad72b960a1f8ee68684d5ced603",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a294074/main.tex": "2b1a76fba647da0be011f44c7dcbd213e3bc07cfc1bb56179da5b8d7688b4c72"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a343913",
+      "pdf": "papers/oeis-a343913/main.pdf",
+      "pages": 3,
+      "title": "An infinite family of quartic representations A proof of the infinitude conjecture in OEIS A343913",
+      "pdf_sha256": "80da06fd49b95bf5e07da54714d912c28035fb92cf4bcb80a8d162944258194a",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a343913/main.tex": "6737bd6556eda0dff41606ab6ebdd24d757b32e4a64e9534a02d6e86f3494046"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a345680",
+      "pdf": "papers/oeis-a345680/main.pdf",
+      "pages": 4,
+      "title": "Consecutive integers reaching zero under an alternating digit map A proof of the conjecture in OEIS A345680",
+      "pdf_sha256": "7a3fb3bfbb818eab12ad4498cd21bb33d88fb87ef36f82d0e07c7fd0282e8139",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a345680/certificate-table.tex": "e8c94f48a7f6a461b9f26b7094bd2f14cb5198d10a4db93e242d4b0e32917787",
+        "papers/oeis-a345680/main.tex": "7e4627c5ffc366ad0252a99339fa38e8e1153cb8e420ba3704c01832b6e80d54"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a356992",
+      "pdf": "papers/oeis-a356992/main.pdf",
+      "pages": 4,
+      "title": "Lucas plateaus in the nested sequence A356992",
+      "pdf_sha256": "ef7e7d6f7beeddfc007df15675f8327b1d8944324767e2ecdff8de3e3b462ffa",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a356992/main.tex": "13308c9523d235cfa260069f38aced752ccbc39d9720dfd0627fd76f74beb1b1"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a356995",
+      "pdf": "papers/oeis-a356995/main.pdf",
+      "pages": 3,
+      "title": "Fibonacci blocks and exact zero runs in A356995",
+      "pdf_sha256": "86c028502c99614f6c71efaac94f75e2fcd01cfab1dabfeb9f2ab4708b26c587",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a356995/main.tex": "8719e013c2a5d0cad8cf2ea818cf39a9981fe3f49b02c098a1f0215d1da7624c"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a368207",
+      "pdf": "papers/oeis-a368207/main.pdf",
+      "pages": 6,
+      "title": "A lattice-counting proof of the Bacher-number conjectures [0.4em]OEIS A368207",
+      "pdf_sha256": "96ce558c5b5febd7f6df415898c4aaef13d520c28b50577d40f101a2ed0c3faf",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a368207/main.tex": "6f5dbcfee7afd994c60051e00414b407918559c7db421ca44131127ed6b38995"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a389425",
+      "pdf": "papers/oeis-a389425/main.pdf",
+      "pages": 3,
+      "title": "Unit gaps have density one in A389425",
+      "pdf_sha256": "259eecc782be9e6cb32aa5023c4694b1f956291a719534f5d2ff358c16bf5e21",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a389425/main.tex": "82ee6c49c968141cdad88838f7e7b249b775b1122ac131c1df2e9885e3e54f0e"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a395088",
+      "pdf": "papers/oeis-a395088/main.pdf",
+      "pages": 3,
+      "title": "Zero runs in the fixed point of the morphism 0 -> 011, 1 -> 0",
+      "pdf_sha256": "17fdbe4ab776bb7aa5f0426aac472daa2ed2c987093a338addef16a88cbcc053",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a395088/main.tex": "6f70141e8cb8b2b5514b9b103774ab1df11b6ea45235e4b0947a36ac1bffcc96"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a395111",
+      "pdf": "papers/oeis-a395111/main.pdf",
+      "pages": 4,
+      "title": "Two questions about radical-constrained partitions",
+      "pdf_sha256": "9ad3758d2a26bf8acdbf839c4343be7e3156906b850e78cb1c9d7e7203578197",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a395111/main.tex": "b546966c7f71dd48a5d93bb1d247bbfae5be0f0eb51974d674d8006dd3189e2c",
+        "papers/oeis-a395111/small-values.tex": "31079d86e1e3574b28773e472062240c6732e1c7a595eb59e6472429edb846da"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a398343",
+      "pdf": "papers/oeis-a398343/main.pdf",
+      "pages": 3,
+      "title": "Finite fibres of the radical-divisor quotient A proof of the conjecture in OEIS A398343",
+      "pdf_sha256": "d692fb3b95ca5ef2a7f8a000c1a48b844364bee20ab2a2869d02f668bad1b1a4",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a398343/main.tex": "4eab67bd28c399c73fb25d6b00767d9007ba1a8f82b61115d00c19bd10a9507c"
+      },
+      "rendered_and_visually_reviewed": true
+    },
+    {
+      "id": "oeis-a398920",
+      "pdf": "papers/oeis-a398920/main.pdf",
+      "pages": 3,
+      "title": "Counting positive solutions of ab + bc + cd <= N",
+      "pdf_sha256": "c8165e793c1fcabbd502d32177d683b6736d6244bebc239ccf94cb7444d66a54",
+      "source_sha256": {
+        "papers/proofcollection.sty": "5c741e9b2a4b96de07a882d1b06e55cef7c88698221b49e95ac69b436029ce56",
+        "papers/oeis-a398920/main.tex": "f99b25e2219ddbfbe85a41d5b5773d26e489e8e8c96a18d4d0661208879ea742"
+      },
+      "rendered_and_visually_reviewed": true
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{A counterexample to a primality criterion\\for numbers of the form $p2^k+1$\\[0.4em]\large OEIS A294074}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Arkadiusz Wesolowski proposed that, for an odd prime $p$ and an odd positive integer $k$, the number $N=p2^k+1$ is prime exactly when $(p+2)^{N-1}\equiv1\pmod N$. We give the counterexample $p=639857297$, $k=5$, and $N=20475433505$. A short repeated-squaring calculation proves $(p+2)^{32}\equiv1\pmod N$, while $5\mid N$. We supply the primality certificate for $p$ and the arithmetic checks used by the Lean proof.
+\end{abstract}
+
+\section{The conjecture and the counterexample}
+OEIS A294074 lists primes of the form $p2^k+1$, with $p$ an odd prime and $k$ odd. Wesolowski's comment of 7 February 2018 conjectures the equivalence
+\begin{equation}\label{eq:conjecture}
+ p2^k+1\text{ is prime}
+ \quad\Longleftrightarrow\quad
+ p2^k+1\mid (p+2)^{p2^k}-1.
+\end{equation}
+The entry reports numerical verification below $10^{10}$~\cite{oeis}. The following witness exceeds that bound.
+
+\begin{theorem}\label{thm:witness}
+Let $p=639857297$ and $N=32p+1=20475433505$. Then $p$ is an odd prime, $N$ is composite, and
+\[
+ N\mid (p+2)^{32p}-1.
+\]
+Consequently, the reverse implication in~\eqref{eq:conjecture} is false.
+\end{theorem}
+
+\section{Exact arithmetic certificates}
+\subsection{Primality of the parameter}
+We use the following form of Lucas's criterion. Suppose $m>1$ and $g^{m-1}\equiv1\pmod m$. If, for every prime divisor $q$ of $m-1$,
+\[
+ g^{(m-1)/q}\not\equiv1\pmod m,
+\]
+then $m$ is prime. Indeed, $g$ is a unit modulo $m$, and these conditions force its multiplicative order to be $m-1$. Hence $m-1\leq\varphi(m)\leq m-1$, which implies primality. This criterion is implemented by Mathlib's \texttt{lucas\_primality}~\cite{mathlib}.
+
+The certificate uses the factorizations
+\[
+ 639857297-1=2^4\cdot13\cdot3076237,
+ \qquad
+ 3076237-1=2^2\cdot3^2\cdot85451.
+\]
+The integer $85451$ is prime: division by the integers from $2$ through $292=\lfloor\sqrt{85451}\rfloor$ gives no divisor. The smaller factors $2$, $3$, and $13$ are prime as well. The remaining modular checks are shown below. In each block, $g^{m-1}\bmod m=1$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & $g$ & $q$ & $(m-1)/q$ & $g^{(m-1)/q}\bmod m$\\
+\midrule
+$3076237$ & $6$ & $2$ & $1538118$ & $3076236$\\
+ & & $3$ & $1025412$ & $2518283$\\
+ & & $85451$ & $36$ & $1564317$\\
+\midrule
+$639857297$ & $3$ & $2$ & $319928648$ & $639857296$\\
+ & & $13$ & $49219792$ & $297287336$\\
+ & & $3076237$ & $208$ & $498180754$\\
+\bottomrule
+\end{tabular}
+\end{center}
+None of the entries in the last column is $1$. Lucas's criterion first proves that $3076237$ is prime, then that $p=639857297$ is prime.
+
+\subsection{The composite number passes the proposed test}
+The factorization
+\[
+ N=5\cdot17\cdot19\cdot31\cdot241\cdot1697
+\]
+proves that $N$ is composite. Only the proper divisor $5$ is needed. Put $a=p+2=639857299$. Repeated squaring modulo $N$ gives:
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+$e$ & $a^e\bmod N$\\
+\midrule
+$1$ & $639857299$\\
+$2$ & $13417007701$\\
+$4$ & $15112235106$\\
+$8$ & $11891362231$\\
+$16$ & $16385173071$\\
+$32$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row after the first is obtained by squaring the preceding residue and taking the remainder modulo $N$. Thus $a^{32}\equiv1\pmod N$. Raising both sides to the $p$th power yields
+\[
+ a^{32p}\equiv1\pmod N.
+\]
+Together with the primality certificate above and the fact that $5$ is odd, this proves Theorem~\ref{thm:witness}. The argument never requires expanding the integer $a^{32p}$.
+
+\section{How the witness was found}
+For a candidate $N=32p+1$, the relation
+\[
+ 32(p+2)=N+63
+\]
+holds. Since $N$ is odd, $32$ is invertible modulo $N$. Therefore
+\[
+ (p+2)^{32}\equiv1\pmod N
+ \quad\Longleftrightarrow\quad
+ N\mid63^{32}-32^{32}.
+\]
+The discovery search factored this fixed integer and examined divisors $N\equiv33\pmod{64}$ for which $(N-1)/32$ is prime~\cite{proof}. That congruence ensures that the resulting $p$ is odd. The proof depends only on the displayed witness and its exact certificates. It makes no claim that this is the smallest counterexample.
+
+\section{Formal proof and contributions}
+The archived Lean file is \path{upstream/proofs/oeis-a294074.lean}. Its lemmas \texttt{prime\_3076237} and \texttt{prime\_p} certify the two larger primes; \texttt{small\_power} checks the exponent-$32$ congruence; and \texttt{passes\_of\_small\_power} lifts it to exponent $32p$. The final declaration \texttt{OMA.disproof} proves the negation of the exact registered statement. The proof was accepted in upstream pull request~32976~\cite{proof}.
+
+Wesolowski supplied the sequence and the conjecture~\cite{oeis}. The counterexample, certificate construction, and Lean submission are credited upstream to Jerry Chen (\texttt{CubeJerry}), with Codex assistance using GPT-6.2 Astra. This exposition was prepared with AI assistance from the accepted formal proof. The source statement, proof, and upstream commit identifiers are retained in the collection; the repository's verification command checks that the final theorem uses no admitted proof.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+A. Wesolowski, \emph{A294074: Primes of the form $p2^k+1$, where $p$ is an odd prime and $k$ is odd}, The On-Line Encyclopedia of Integer Sequences, 7 February 2018. \url{https://oeis.org/A294074}.
+\bibitem{proof}
+J. Chen (\texttt{CubeJerry}), \emph{Disproof of the A294074 primality criterion}, Left to Solve, pull request~32976, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/32976}.
+\bibitem{mathlib}
+The Mathlib contributors, \emph{Mathlib: Lucas primality criterion}, pinned revision \texttt{0df444a360eaa60ab8c11dca51a86af692955474}. \url{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}.
+\end{thebibliography}
+\end{document}

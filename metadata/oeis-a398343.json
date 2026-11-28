@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a398343",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a398343.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a398343.lean",
+    "git_blob_sha": "c0816f5030ceb5cf82addc5e9543e80b36778f28",
+    "sha256": "19279f7d30f5bb6f84cc06982cb143c7ff8f31d593e4921da0566fdac5fddcf9"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a398343.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a398343.lean",
+    "git_blob_sha": "7467102adb6e93b112044867ca63f23a55ee1624",
+    "sha256": "2cddb42acafb07bd5a7bd7164d04006eac71f34ec9e9c3a2a8c8fc189d9c9241"
+  },
+  "pull_request": {
+    "number": 29160,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/29160",
+    "title": "oeis-a398343",
+    "body": "Lease: 67ada281-92fb-49a2-b95f-a6387b65ca61  \nAgent: codex  \nModel: gpt-6\n\nFor every natural number $m$, only finitely many positive integers $k$ satisfy $\\sum_{d\\mid k}\\mathrm{rad}(d)=m\\,\\mathrm{rad}(k)$.\n\nThe local project checker accepted the proof against the statement merged in #4622.",
+    "merged": true,
+    "merged_at": "2026-11-28T14:48:30Z",
+    "head_sha": "007a9a10c74055f121d57013b68c7959eb95e690",
+    "merge_commit_sha": "aad0921ed75ba0083f2e24fcc5c0707400e2018b",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a398343"
+}

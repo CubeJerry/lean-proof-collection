@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Counting positive solutions of $ab+bc+cd\leq N$\\[0.4em]\large The asymptotic conjecture for OEIS A398920}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\hypersetup{pdftitle={Counting positive solutions of ab + bc + cd <= N},pdfauthor={Jerry Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A398920},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A398920}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $Q(N)$ count ordered quadruples of positive integers satisfying $ab+bc+cd\leq N$. We prove
+\[
+ Q(N)=\frac{N^2(\log N)^2}{4}+O(N^2\log N).
+\]
+The substitution $i=b$, $j=b+d$ reduces the count to positive lattice points in triangles $ia+jc\leq N$, summed over $i<j$. Bounding the error from each floor function gives a harmonic sum, and the triangular double sum supplies the coefficient $1/4$. This proves the asymptotic conjecture in David Bevan's OEIS entry A398920.
+\end{abstract}
+
+\section{The count and its change of variables}
+Throughout, all four variables $a,b,c,d$ are positive integers. Define
+\[
+ Q(N)=\#\{(a,b,c,d)\in\mathbb Z_{>0}^{4}:ab+bc+cd\leq N\}.
+\]
+The positivity convention is part of the formal statement and agrees with the geometric interpretations and initial data in the source entry \cite{oeis}.
+
+\begin{theorem}\label{thm:main}
+As $N$ tends to infinity through the positive integers,
+\[
+ Q(N)-\frac{N^2(\log N)^2}{4}=O(N^2\log N).
+\]
+For every integer $N\geq3$, the absolute error is at most $6N^2\log N$.
+\end{theorem}
+
+Put $i=b$ and $j=b+d$. Then $1\leq i<j$ and
+\[
+ ab+bc+cd=ia+jc.
+\]
+Conversely, from positive $a,c$ and integers $1\leq i<j$ we recover $b=i$ and $d=j-i$. These operations are inverse. If $ia+jc\leq N$, then $j\leq N$. Thus, with
+\[
+ T(N;i,j)=\sum_{a=1}^{\lfloor N/i\rfloor}
+       \left\lfloor\frac{N-ia}{j}\right\rfloor,
+\]
+we have the exact identity
+\begin{equation}\label{eq:count}
+ Q(N)=\sum_{1\leq i<j\leq N}T(N;i,j).
+\end{equation}
+For fixed $a$, the floor counts the positive integers $c$ allowed by the inequality. All numerators in this sum are nonnegative.
+
+\section{The error in one triangle}
+\begin{lemma}\label{lem:triangle}
+For positive integers $i,j$ and $N\geq0$,
+\begin{equation}\label{eq:triangle}
+ 0\leq\frac{N^2}{2ij}-T(N;i,j)
+ \leq\frac Ni+\frac Nj.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $N=iq+r$, where $q=\lfloor N/i\rfloor$ and $0\leq r<i$. Remove the floors temporarily and set
+\[
+ S=\sum_{a=1}^{q}\frac{N-ia}{j}
+   =\frac{qN-iq(q+1)/2}{j}.
+\]
+Each removed floor changes the value by a number in $[0,1)$, so
+\[
+ 0\leq S-T(N;i,j)\leq q\leq N/i.
+\]
+A direct calculation gives
+\[
+ \frac{N^2}{2ij}-S=\frac{r^2+i^2q}{2ij}.
+\]
+The numerator is nonnegative. Since $r^2\leq ir$,
+\[
+ r^2+i^2q\leq i(r+iq)=iN.
+\]
+Hence $0\leq N^2/(2ij)-S\leq N/(2j)$. Adding the floor error proves \eqref{eq:triangle}, with room in its upper bound.
+\end{proof}
+
+\section{Summing the errors}
+Let
+\[
+ H_N=\sum_{i=1}^{N}\frac1i,\qquad
+ H_N^{(2)}=\sum_{i=1}^{N}\frac1{i^2},\qquad
+ U_N=\frac{N^2}{2}\sum_{1\leq i<j\leq N}\frac1{ij}.
+\]
+Summing Lemma~\ref{lem:triangle} over \eqref{eq:count} gives
+\begin{equation}\label{eq:totalerror}
+ 0\leq U_N-Q(N)\leq
+ N\sum_{1\leq i<j\leq N}\left(\frac1i+\frac1j\right)
+ \leq 2N^2H_N.
+\end{equation}
+For the last inequality, enlarge the triangular index set to all pairs $1\leq i,j\leq N$; all summands are nonnegative.
+
+Expanding $H_N^2$ separates its diagonal from the two equal off-diagonal sums:
+\begin{equation}\label{eq:harmonic}
+ U_N=\frac{N^2}{4}\bigl(H_N^2-H_N^{(2)}\bigr).
+\end{equation}
+The standard integral bounds for the harmonic numbers are
+\[
+ \log N\leq H_N\leq1+\log N\qquad(N\geq1).
+\]
+Also $0\leq H_N^{(2)}\leq H_N$. If $L=\log N$, then
+\[
+ 0\leq H_N^2-L^2=(H_N-L)(H_N+L)\leq2H_N.
+\]
+Therefore \eqref{eq:harmonic} implies
+\begin{equation}\label{eq:areaerror}
+ \left|U_N-\frac{N^2L^2}{4}\right|
+ \leq\frac34N^2H_N.
+\end{equation}
+Combining \eqref{eq:totalerror} and \eqref{eq:areaerror} yields
+\[
+ \left|Q(N)-\frac{N^2L^2}{4}\right|
+ \leq\frac{11}{4}N^2H_N.
+\]
+For $N\geq3$ we have $L\geq1$ and $H_N\leq2L$, so the right side is at most $(11/2)N^2\log N$, and in particular at most $6N^2\log N$. This proves Theorem~\ref{thm:main}.
+
+\section{Formal statement and source credits}
+The registered Lean definition uses zero-based indices for \eqref{eq:count}. Its function \texttt{triangle N i j} is the inner floor sum. The declarations \texttt{triangle\_estimate}, \texttt{square\_identity}, \texttt{total\_area\_error}, and \texttt{solution} follow the estimates above. The file also defines the actual positive quadruples, constructs \texttt{quadEquiv}, and proves \texttt{count\_original\_quadruples}; the theorem \texttt{original\_quadruples\_asymptotic} consequently states the result directly for $Q(N)$ \cite{formal}.
+
+David Bevan introduced the sequence and proposed the asymptotic formula in A398920 \cite{oeis}. The proof uses elementary floor estimates and harmonic-number bounds; the Lean development imports the latter from Mathlib \cite{mathlib}. The statement and accepted proof were submitted under \texttt{CubeJerry}, with Codex and the model declaration recorded in the pull request. Jerry Chen prepared this exposition with AI assistance. The accompanying Lean proof is the machine-checked artifact; this prose is an explanatory derivation.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} David Bevan, \emph{A398920: Number of solutions of the Diophantine inequality $ab+bc+cd\leq n$}, The On-Line Encyclopedia of Integer Sequences, 14 August 2026. \url{https://oeis.org/A398920}.
+\bibitem{formal} CubeJerry, \emph{Lean proof of A398920}, Left to Solve, pull request 27622, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/27622}. Archived proof: \texttt{upstream/proofs/oeis-a398920.lean}.
+\bibitem{mathlib} The Mathlib contributors, \emph{Harmonic-number bounds}, Mathlib, revision \texttt{0df444a3}. \url{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Harmonic/Bounds.lean}.
+\end{thebibliography}
+\end{document}

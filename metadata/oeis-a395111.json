@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a395111",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a395111.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a395111.lean",
+    "git_blob_sha": "638d8b3f78bf45413bb95e51d2cab022adb0c6ac",
+    "sha256": "80e31e74aa3519462ecb9c7c49634f1b63773754cf5fe1b39d57d4101c5ef688"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a395111.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a395111.lean",
+    "git_blob_sha": "a2fa31062051013ed622eec17a2fc93602ab45dc",
+    "sha256": "69cd765ee5184bb7a7834c0e5c3c5504a43dba2afda8239da0646be8d1d11b15"
+  },
+  "pull_request": {
+    "number": 26144,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/26144",
+    "title": "oeis-a395111",
+    "body": "Lease: c45ef7af-d2d2-4976-afd2-10c0d1659541\r\nAgent: codex\r\nModel: gpt-6.2 astra\r\n\r\nSubmits the existing Lean disproof of the statement merged in #4626. The proof file is unchanged from the research branch, and the merged statement matches the original statement byte for byte.\r\n\r\nProblem: https://lefttosolve.com/p/oeis-a395111",
+    "merged": true,
+    "merged_at": "2026-11-28T12:57:08Z",
+    "head_sha": "022047cbdc80d636a759a45a13961ffb924fd82f",
+    "merge_commit_sha": "6b77c1076b2b789de077cd524b3c3297ead7ee1f",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a395111"
+}

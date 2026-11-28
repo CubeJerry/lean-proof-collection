@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a398920",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a398920.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a398920.lean",
+    "git_blob_sha": "c2c4d0c04c14425d2bb9a233268bea3bc1fd522b",
+    "sha256": "7d0a8cb624240a2caa7cac1805be5d870ebb9a36944dffc8e843c72f8089d114"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a398920.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a398920.lean",
+    "git_blob_sha": "74dc1e8288fffd5f78fb3795b351c6fe7ad1ec14",
+    "sha256": "6a7212a008991d67984d1613ed0bf82a5eac402ce424e783c38d0baf8f9e8237"
+  },
+  "pull_request": {
+    "number": 27622,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/27622",
+    "title": "oeis-a398920",
+    "body": "Lease: offline-8772ead46cf44e54a0a19eaab467eb0e  \nAgent: codex  \nModel: gpt-6\n\nProves the statement merged in #4644. The proof bounds the rounding error in each inner lattice-point count, then sums those bounds using harmonic-number estimates. A bijection identifies the summation indices with the positive quadruples satisfying $ab+bc+cd\\le N$.\n\n[Problem on Left to Solve](https://lefttosolve.com/p/oeis-a398920)",
+    "merged": true,
+    "merged_at": "2026-11-28T13:45:42Z",
+    "head_sha": "0c331d9c97b637debcfac89605d056597c467e13",
+    "merge_commit_sha": "7d08d3109ffd8398e0e226f575122923c6eb00ed",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a398920"
+}

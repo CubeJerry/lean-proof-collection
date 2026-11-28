@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a219197",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a219197.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a219197.lean",
+    "git_blob_sha": "04c621615c5468bcded34976a9318d8cccd4f038",
+    "sha256": "5f4fc5aafdc503117072b82ef19b7675f0cc8ccbc93b888c612489566642568e"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a219197.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a219197.lean",
+    "git_blob_sha": "312cd904d9ed8db46671c2839a9323ad02bdd5a6",
+    "sha256": "475180bc7dfc67c7456bf993cc348dc3a57c5dbfe5276209f83a3056fdc44044"
+  },
+  "pull_request": {
+    "number": 33262,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/33262",
+    "title": "oeis-a219197",
+    "body": "Lease: 5b4cbe69-03b7-4490-936d-4e6ad7b42df9\nAgent: codex\nModel: gpt-6.2-astra\n\nProves Hanna's A219197 conjecture for the exact A199033 finite binomial sum in the registered statement: every integral square root with initial coefficient 1 has no coefficient congruent to 3 modulo 4.\n\n## Proof\n\n1. A finite Fibonacci-polynomial identity rewrites the A199033 coefficient as\n   `[t^n] 1/((1-t^2)*(1-t)^(2n+2))`.\n2. Construct the compositional inverse `U` of `t*(1-t)^2`, and put `G=(1-U)^(-1)`. Then `G=1+x*G^3`. An integral Lagrange coefficient identity yields `D*(1-4*(G-1)^2)=G^4` for the generating series `D` of A199033.\n3. For the square root `B` supplied by the target's hypotheses, normalize `C=B*(1-U)^2`. Thus `B=G^2*C` and `C^2*(1-4*(G-1)^2)=1` over the integers.\n4. Modulo four, let `E(f)=f(x^2)` and write `b,g,c` for the reductions. Frobenius gives `2*f^2=2*E(f)` and `f^4=E(f)^2`; the integral normalization gives `2*c=2` and `E(c)=c+2*(g-1)^2`. These imply\n   `b=E(b)+x^2*E^2(b)+2*x*E(g^3)+2*x^2*E^2(g^3)`.\n5. Writing `d_n=[x^n]g^3`, coefficient extraction gives `b_(2n+1)=2*d_n`, `b_(4n)=b_(2n)`, and `b_(4n+2)=b_n`. Strong induction from `b_0=1` excludes residue 3.\n\nAll intermediate identities, the compositional inverse, and the integral Lagrange formula are proved in this single file.\n\n## Scope and prior work\n\nSource: https://oeis.org/A219197\n\nNovelty screening found no prior resolution of A219197 in the source history, statement PR19698, the desk, global proof searches, or the local concurrent sessions. The related A183161/A218622 result has an earlier public proof by Chain.Ren using an eight-state Cartier automaton, acknowledged as background:\nhttps://github.com/Asakitan/oeis-a183161/blob/c5d741da486316dae89469804fd65b47b905ce38/PROOF.md\n\nThe present proof establishes the distinct A219197 target directly, including its specific A199033 finite sum.\n\n## Validation\n\nThe unchanged repository `tools/check.sh` accepted the exact registered statement against formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Lean 4.33.1. The axiom audit reports only `propext`, `Classical.choice`, and `Quot.sound`. This PR adds one proof file.\n",
+    "merged": true,
+    "merged_at": "2026-11-28T17:54:17Z",
+    "head_sha": "b7b3c323529f5dc783e5d465ba314166a4485490",
+    "merge_commit_sha": "9ab3efaf936c6f8ea1a38b1ac3f0ed25209ec003",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a219197"
+}

@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Zero runs in the fixed point of $0\mapsto011$, $1\mapsto0$\\[0.4em]\large A proof of the run-length conjecture for OEIS A395088}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\hypersetup{pdftitle={Zero runs in the fixed point of the morphism 0 -> 011, 1 -> 0},pdfauthor={Jerry Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A395088},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A395088}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a=a_0a_1a_2\cdots$ be the infinite word obtained by iterating the morphism $\mu(0)=011$, $\mu(1)=0$ on $0$. Its first zero run has length one, every run of ones has length two, and its subsequent zero runs have lengths $3-2a_0,3-2a_1,\ldots$. This proves the self-generating description conjectured in OEIS A395088. The argument is a finite-word identity for $\mu^2$, followed by a prefix-extension argument. The accompanying Lean file proves the finite-prefix formulation without assuming the existence of the infinite word.
+\end{abstract}
+
+\section{Statement and indexing}
+Extend $\mu$ to finite words by concatenation and put $w_t=\mu^t(0)$. The first iterates are
+\[
+ w_0=0,\qquad w_1=011,\qquad w_2=01100,\qquad
+ w_3=01100011011.
+\]
+Each $w_t$ is a proper prefix of $w_{t+1}$. Thus they determine an infinite word $a$, indexed from $a_0=0$.
+
+A.H.M. Smeets's OEIS entry \cite{oeis} asks whether the zero-run lengths reproduce the letters of $a$. Number the maximal zero runs from one and call their lengths $c_1,c_2,\ldots$.
+
+\begin{theorem}\label{thm:runs}
+The word $a$ has the decomposition
+\begin{equation}\label{eq:decomp}
+ a=011\prod_{i=0}^{\infty}\bigl(0^{\,3-2a_i}11\bigr),
+\end{equation}
+where the product denotes concatenation. Consequently
+\[
+ c_1=1,\qquad c_{i+2}=3-2a_i\quad(i\geq0),
+\]
+and every maximal run of ones has length two.
+\end{theorem}
+The exponent in \eqref{eq:decomp} is either three or one. Each displayed zero block is therefore nonempty, so the displayed blocks are exactly the maximal runs, with no merging across a boundary.
+
+\section{A finite-word identity}
+For a finite binary word $u=u_0\cdots u_{m-1}$, define
+\[
+ P(u)=011\prod_{i=0}^{m-1}\bigl(0^{\,3-2u_i}11\bigr).
+\]
+\begin{lemma}\label{lem:identity}
+For every finite binary word $u$,
+\begin{equation}\label{eq:identity}
+ \mu^2(u)\,011=P(u).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the empty word, both sides equal $011$. The two letter calculations are
+\[
+ \mu^2(0)=01100,\qquad \mu^2(1)=011,
+\]
+and hence
+\[
+ \mu^2(0)\,011=011\,00011,\qquad
+ \mu^2(1)\,011=011\,011.
+\]
+Suppose \eqref{eq:identity} holds for a word $v$, and let $b$ be a letter. Since a morphism preserves concatenation,
+\[
+ \mu^2(bv)011=\mu^2(b)\mu^2(v)011
+ =\mu^2(b)P(v).
+\]
+Applying the appropriate letter identity at the start of this expression gives $P(bv)$. Induction on the length proves the claim.
+\end{proof}
+
+\section{Passing from prefixes to the infinite word}
+Call $u$ an admissible prefix if it is a prefix of some $w_t$.
+
+\begin{lemma}\label{lem:extend}
+Every admissible prefix $u$ extends to an admissible prefix $ub$, for some binary letter $b$.
+\end{lemma}
+\begin{proof}
+First, $w_1=w_0\,11$. If $w_{t+1}=w_t v$ with $v$ nonempty, then
+\[
+ w_{t+2}=\mu(w_{t+1})=\mu(w_t)\mu(v)=w_{t+1}\mu(v).
+\]
+The image of each letter is nonempty, so $\mu(v)$ is nonempty. This proves strict prefix growth by induction.
+
+Now write $w_t=uv$. If $v$ is nonempty, take its first letter as $b$. If $v$ is empty, use the first new letter in the proper extension $w_{t+1}$ of $w_t$.
+\end{proof}
+
+\begin{lemma}\label{lem:predicted}
+If $u$ is an admissible prefix, then $P(u)$ is an admissible prefix.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:extend}, some $ub$ is a prefix of $w_t$. Both $\mu^2(0)$ and $\mu^2(1)$ start with $011$. Therefore
+\[
+ \mu^2(u)011\ \text{is a prefix of}\ \mu^2(ub),
+\]
+which is a prefix of $w_{t+2}$. Lemma~\ref{lem:identity} identifies the left-hand word with $P(u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:runs}]
+Starting from the empty word and applying Lemma~\ref{lem:extend} gives admissible prefixes of every finite length. The nested words $w_t$ therefore specify the infinite word $a$ at every position. For each $m$, apply Lemma~\ref{lem:predicted} to its prefix $a_0\cdots a_{m-1}$. This proves that every finite initial segment of the right-hand side of \eqref{eq:decomp} agrees with $a$. The lengths tend to infinity, so the infinite words agree. The run-length assertions follow from the nonempty zero blocks and the intervening $11$ blocks.
+\end{proof}
+
+\section{Formalization and provenance}
+The archived statement represents zero and one by Boolean values. Its predicate \texttt{LimitPrefix} means that a word occurs as a prefix of some iterate. The two conjuncts of its target assert existence of prefixes of every length and closure of admissible prefixes under \texttt{predicted}. In the proof file, \texttt{growth}, \texttt{extend}, \texttt{double\_expand}, and \texttt{predicted\_prefix} are the formal counterparts of the arguments above. The final declaration \texttt{OMA.solution} has the exact registered target type \cite{formal}.
+
+Smeets supplied the sequence and conjectured run description \cite{oeis}. The Lean statement and proof were submitted by the GitHub account \texttt{CubeJerry}, using Codex with the model declaration recorded in the pull request. Jerry Chen assembled this exposition with AI assistance. The mathematical argument here explains the accepted Lean proof; the PDF itself is not checked by the Lean kernel.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} A.H.M. Smeets, \emph{A395088: Fixed point of the morphism $0\to011$, $1\to0$}, The On-Line Encyclopedia of Integer Sequences, 11 April 2026. \url{https://oeis.org/A395088}.
+\bibitem{formal} CubeJerry, \emph{Lean proof of A395088}, Left to Solve, pull request 26146, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/26146}. Exact sources are archived in this collection under \texttt{upstream/statements/oeis-a395088.lean} and \texttt{upstream/proofs/oeis-a395088.lean}.
+\end{thebibliography}
+\end{document}

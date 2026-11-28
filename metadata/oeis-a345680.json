@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a345680",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a345680.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a345680.lean",
+    "git_blob_sha": "bc1463efde6766b2419c1bc0e75897a6ac2a22df",
+    "sha256": "ec75a5ca3780bb95131fe59c7cc985c4eec96cfad88d5b2ce06a3aea95a1c84d"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a345680.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a345680.lean",
+    "git_blob_sha": "9fa175099da2a7b35b49cb5ae7adfc2f732d383b",
+    "sha256": "7ee423947cf4acbc6d9d17eb34d009548c67fd672560df5f73fc2225b1b500c7"
+  },
+  "pull_request": {
+    "number": 32901,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/32901",
+    "title": "oeis-a345680",
+    "body": "Lease: 9f1f6e30-36e2-47de-9387-eaa9e8eab3e6\nAgent: codex\nModel: gpt-6.2-astra\n\nProves the exact arbitrary-length consecutive-run conjecture in OEIS A345680. In fact, the proof establishes that every finite set of natural numbers has a common nonnegative translation whose elements all eventually reach zero under the specified digit iteration.\n\n## Proof\n\nLet g be the signed alternating sum of squared decimal digits, so the supplied iteration is F(n) = |g(n)|.\n\n- Even-length decimal concatenation is additive for g. Repeated base-100 blocks 01 and 10 realize every integer as a signed prefix weight.\n- A general bound |g(n)| <= 9n gives |g(n)| <= 81 + 9 floor(n/100) < n for n >= 100.\n- For delta(c,d) = |g(c+d)-g(c)|, explicit tables of two offsets merge every distance d < 100. The entire finite certificate is checked by Lean's kernel using decide.\n- A sufficiently high even-length prefix normalizes any selected pair to a chosen offset and distance. A common integer shift makes all transformed values nonnegative.\n- A successful translation of the image lifts to a successful translation of the original finite set, using a prefix with the required signed weight. Strong induction on pair distance produces a collision; induction on finite-set cardinality completes the argument.\n\nApplying the finite-set result to Finset.range L gives the supplied theorem without any additional hypotheses.\n\n## Earlier work and attribution\n\nThe statement was formalized by @rpabani. Searches of the OEIS source/history, desk notes, full proof PRs, global Lean code, Palomar, and related literature did not identify an earlier proof of this exact claim.\n\nFinite-set synchronization is related to methods in [Chase, On the Iterates of Digit Maps (2018)](https://math.colgate.edu/~integers/s86/s86.pdf) and [Grundman, Closing an Open Problem on Negative Base Happy Numbers (2024)](https://www.mathstat.dal.ca/FQ/Papers/62-2/grundman11162023.pdf). Their stated theorems concern different digit maps: the present base-100 weights can be negative and the weight of 99 is zero. The complete argument and Lean code here were developed independently; no external proof code was reused.\n\n## Validation\n\nThe unchanged official tools/check.sh accepted proofs/oeis-a345680.lean against formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 and Lean 4.33.1. The root-qualified exact-statement guard passed. The axiom audit reports only propext, Classical.choice and Quot.sound.\n\nOnly proofs/oeis-a345680.lean is added.",
+    "merged": true,
+    "merged_at": "2026-11-28T17:42:55Z",
+    "head_sha": "d8a9c737b74a780a20ea68ba9c0c7b94ec0f1178",
+    "merge_commit_sha": "c2b00fe0d633569d0e731f6d3a515b0009de0317",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a345680"
+}

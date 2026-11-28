@@ -1,0 +1,439 @@
+{
+  "checked_at_utc": "2026-11-28 23:10 UTC",
+  "profile_url": "https://lefttosolve.com/a/CubeJerry",
+  "profile_source_ref": "turn558088340view0",
+  "profile_counts": {
+    "statement_confirmed": 17,
+    "lean_proofs": 57
+  },
+  "contributors_counts": {
+    "lean_proofs": 58
+  },
+  "individual_page_counts": {
+    "statement_confirmed": 18,
+    "statement_being_verified": 29,
+    "known_result": 9,
+    "misstated_formal_version": 2
+  },
+  "new_confirmed_ids": [
+    "oeis-a107587"
+  ],
+  "excluded_at_user_request": [
+    "mo-394327"
+  ],
+  "eligible_collection_count": 17,
+  "notes": "Profile totals and proof rows are stale. Individual statement-review headings are authoritative for this audit. Routine/substantive labels were ignored.",
+  "rows": [
+    {
+      "id": "oeis-a385252",
+      "url": "https://lefttosolve.com/p/oeis-a385252",
+      "source_ref": "turn733835376view0",
+      "proof_pr": 25527,
+      "status": "known_result"
+    },
+    {
+      "id": "oeis-a395111",
+      "url": "https://lefttosolve.com/p/oeis-a395111",
+      "source_ref": "turn733835376view1",
+      "proof_pr": 26144,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a389425",
+      "url": "https://lefttosolve.com/p/oeis-a389425",
+      "source_ref": "turn733835376view2",
+      "proof_pr": 26148,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a395088",
+      "url": "https://lefttosolve.com/p/oeis-a395088",
+      "source_ref": "turn733835376view3",
+      "proof_pr": 26146,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a343913",
+      "url": "https://lefttosolve.com/p/oeis-a343913",
+      "source_ref": "turn733835376view4",
+      "proof_pr": 26908,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a398920",
+      "url": "https://lefttosolve.com/p/oeis-a398920",
+      "source_ref": "turn442980262view0",
+      "proof_pr": 27622,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a398343",
+      "url": "https://lefttosolve.com/p/oeis-a398343",
+      "source_ref": "turn442980262view1",
+      "proof_pr": 29160,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a385590",
+      "url": "https://lefttosolve.com/p/oeis-a385590",
+      "source_ref": "turn442980262view2",
+      "proof_pr": 29161,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a386314",
+      "url": "https://lefttosolve.com/p/oeis-a386314",
+      "source_ref": "turn358202190view0",
+      "proof_pr": 29244,
+      "status": "misstated_formal_version"
+    },
+    {
+      "id": "oeis-a377117",
+      "url": "https://lefttosolve.com/p/oeis-a377117",
+      "source_ref": "turn358202190view1",
+      "proof_pr": 29669,
+      "status": "misstated_formal_version"
+    },
+    {
+      "id": "oeis-a143862",
+      "url": "https://lefttosolve.com/p/oeis-a143862",
+      "source_ref": "turn358202190view2",
+      "proof_pr": 29812,
+      "status": "known_result"
+    },
+    {
+      "id": "oeis-a105871",
+      "url": "https://lefttosolve.com/p/oeis-a105871",
+      "source_ref": "turn358202190view3",
+      "proof_pr": 29817,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "mse-4893052",
+      "url": "https://lefttosolve.com/p/mse-4893052",
+      "source_ref": "turn358202190view4",
+      "proof_pr": 29943,
+      "status": "known_result"
+    },
+    {
+      "id": "mo-394327",
+      "url": "https://lefttosolve.com/p/mo-394327",
+      "source_ref": "turn442980262view3",
+      "proof_pr": 30195,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a075077",
+      "url": "https://lefttosolve.com/p/oeis-a075077",
+      "source_ref": "turn248500658view0",
+      "proof_pr": 30284,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a036766",
+      "url": "https://lefttosolve.com/p/oeis-a036766",
+      "source_ref": "turn248500658view1",
+      "proof_pr": 30301,
+      "status": "known_result"
+    },
+    {
+      "id": "oeis-a050129",
+      "url": "https://lefttosolve.com/p/oeis-a050129",
+      "source_ref": "turn817749916view0",
+      "proof_pr": 30327,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a241193",
+      "url": "https://lefttosolve.com/p/oeis-a241193",
+      "source_ref": "turn817749916view1",
+      "proof_pr": 30433,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "mo-395730",
+      "url": "https://lefttosolve.com/p/mo-395730",
+      "source_ref": "turn817749916view2",
+      "proof_pr": 30468,
+      "status": "known_result"
+    },
+    {
+      "id": "mo-165884",
+      "url": "https://lefttosolve.com/p/mo-165884",
+      "source_ref": "turn817749916view3",
+      "proof_pr": 30498,
+      "status": "known_result"
+    },
+    {
+      "id": "oeis-a099038",
+      "url": "https://lefttosolve.com/p/oeis-a099038",
+      "source_ref": "turn817749916view4",
+      "proof_pr": null,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a400792",
+      "url": "https://lefttosolve.com/p/oeis-a400792",
+      "source_ref": "turn248500658view2",
+      "proof_pr": 30649,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "mo-355011",
+      "url": "https://lefttosolve.com/p/mo-355011",
+      "source_ref": "turn248500658view3",
+      "proof_pr": 30656,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "mo-498100",
+      "url": "https://lefttosolve.com/p/mo-498100",
+      "source_ref": "turn435360089view0",
+      "proof_pr": 30663,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a284814",
+      "url": "https://lefttosolve.com/p/oeis-a284814",
+      "source_ref": "turn384538040view0",
+      "proof_pr": 30796,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a400685",
+      "url": "https://lefttosolve.com/p/oeis-a400685",
+      "source_ref": "turn384538040view1",
+      "proof_pr": 30806,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a152191",
+      "url": "https://lefttosolve.com/p/oeis-a152191",
+      "source_ref": "turn384538040view2",
+      "proof_pr": 30965,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a107587",
+      "url": "https://lefttosolve.com/p/oeis-a107587",
+      "source_ref": "turn384538040view3",
+      "proof_pr": 31271,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a156276",
+      "url": "https://lefttosolve.com/p/oeis-a156276",
+      "source_ref": "turn435360089view1",
+      "proof_pr": 31514,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a362743",
+      "url": "https://lefttosolve.com/p/oeis-a362743",
+      "source_ref": "turn435360089view2",
+      "proof_pr": 31851,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a356995",
+      "url": "https://lefttosolve.com/p/oeis-a356995",
+      "source_ref": "turn435360089view3",
+      "proof_pr": 31971,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a356992",
+      "url": "https://lefttosolve.com/p/oeis-a356992",
+      "source_ref": "turn312998462view0",
+      "proof_pr": 32099,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a345680",
+      "url": "https://lefttosolve.com/p/oeis-a345680",
+      "source_ref": "turn378733956view0",
+      "proof_pr": 32901,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a294074",
+      "url": "https://lefttosolve.com/p/oeis-a294074",
+      "source_ref": "turn378733956view1",
+      "proof_pr": 32976,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a219197",
+      "url": "https://lefttosolve.com/p/oeis-a219197",
+      "source_ref": "turn378733956view2",
+      "proof_pr": 33262,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a380902",
+      "url": "https://lefttosolve.com/p/oeis-a380902",
+      "source_ref": "turn378733956view3",
+      "proof_pr": 33575,
+      "status": "known_result"
+    },
+    {
+      "id": "oeis-a263660",
+      "url": "https://lefttosolve.com/p/oeis-a263660",
+      "source_ref": "turn378733956view4",
+      "proof_pr": 34589,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a092925",
+      "url": "https://lefttosolve.com/p/oeis-a092925",
+      "source_ref": "turn312998462view1",
+      "proof_pr": 34688,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a250271",
+      "url": "https://lefttosolve.com/p/oeis-a250271",
+      "source_ref": "turn236005872view0",
+      "proof_pr": 34993,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a368207",
+      "url": "https://lefttosolve.com/p/oeis-a368207",
+      "source_ref": "turn236005872view1",
+      "proof_pr": 35120,
+      "status": "statement_confirmed"
+    },
+    {
+      "id": "oeis-a287130",
+      "url": "https://lefttosolve.com/p/oeis-a287130",
+      "source_ref": "turn236005872view2",
+      "proof_pr": 35510,
+      "status": "known_result"
+    },
+    {
+      "id": "oeis-a337758",
+      "url": "https://lefttosolve.com/p/oeis-a337758",
+      "source_ref": "turn236005872view3",
+      "proof_pr": 36409,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a284545",
+      "url": "https://lefttosolve.com/p/oeis-a284545",
+      "source_ref": "turn312998462view2",
+      "proof_pr": 36460,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a027642",
+      "url": "https://lefttosolve.com/p/oeis-a027642",
+      "source_ref": "turn312998462view3",
+      "proof_pr": 36649,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a284350",
+      "url": "https://lefttosolve.com/p/oeis-a284350",
+      "source_ref": "turn996122003view0",
+      "proof_pr": 36733,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "mo-101886",
+      "url": "https://lefttosolve.com/p/mo-101886",
+      "source_ref": "turn996122003view1",
+      "proof_pr": 37486,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a168452",
+      "url": "https://lefttosolve.com/p/oeis-a168452",
+      "source_ref": "turn996122003view2",
+      "proof_pr": 37508,
+      "status": "known_result"
+    },
+    {
+      "id": "oeis-a284245",
+      "url": "https://lefttosolve.com/p/oeis-a284245",
+      "source_ref": "turn996122003view3",
+      "proof_pr": 38922,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a201089",
+      "url": "https://lefttosolve.com/p/oeis-a201089",
+      "source_ref": "turn422517307view0",
+      "proof_pr": 39527,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a344719",
+      "url": "https://lefttosolve.com/p/oeis-a344719",
+      "source_ref": "turn422517307view1",
+      "proof_pr": 39831,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a223840",
+      "url": "https://lefttosolve.com/p/oeis-a223840",
+      "source_ref": "turn965769982view0",
+      "proof_pr": 40005,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a224041",
+      "url": "https://lefttosolve.com/p/oeis-a224041",
+      "source_ref": "turn965769982view1",
+      "proof_pr": 41111,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a325597",
+      "url": "https://lefttosolve.com/p/oeis-a325597",
+      "source_ref": "turn965769982view2",
+      "proof_pr": 41131,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a224160",
+      "url": "https://lefttosolve.com/p/oeis-a224160",
+      "source_ref": "turn965769982view3",
+      "proof_pr": 41180,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "mo-220631",
+      "url": "https://lefttosolve.com/p/mo-220631",
+      "source_ref": "turn965769982view4",
+      "proof_pr": null,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a171775",
+      "url": "https://lefttosolve.com/p/oeis-a171775",
+      "source_ref": "turn422517307view2",
+      "proof_pr": 41387,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a224042",
+      "url": "https://lefttosolve.com/p/oeis-a224042",
+      "source_ref": "turn422517307view3",
+      "proof_pr": 41624,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a203286",
+      "url": "https://lefttosolve.com/p/oeis-a203286",
+      "source_ref": "turn129573795view1",
+      "proof_pr": 42460,
+      "status": "statement_being_verified"
+    }
+  ],
+  "profile_observed_at_utc": "2026-11-28 23:09 UTC",
+  "audit_completed_at_utc": "2026-11-28 23:10 UTC",
+  "contributors_url": "https://lefttosolve.com/contributors",
+  "contributors_source_ref": "turn974241894view1",
+  "method": "Read every problem page linked in the profile (57), plus the newly merged A203286 page. Inspect the individual Statement check heading and result status. Profile totals and per-row labels lag behind individual reviews."
+}

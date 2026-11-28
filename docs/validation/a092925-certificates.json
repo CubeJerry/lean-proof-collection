@@ -1,0 +1,18 @@
+{
+  "n": 1728,
+  "checked": 1727,
+  "proper_divisors": 1107,
+  "fermat_witnesses": 620,
+  "largest_candidate_bits": 16099,
+  "largest_fermat_candidate_bits": 16098,
+  "all_certificates_valid": true,
+  "backend": "GMP exact modular exponentiation",
+  "problem": "oeis-a092925",
+  "checked_on": "2026-11-29",
+  "command": "python3 papers/oeis-a092925/verify_certificates.py",
+  "purpose": "Independent exact arithmetic verification of all compositeness certificates; Lean replay is recorded separately.",
+  "inputs": {
+    "papers/oeis-a092925/certificates.csv": "71a8d8d533db20a1249988070a4b3f611857a1476dad2a8571e2323e1087d4d8",
+    "upstream/proofs/oeis-a092925.lean": "1e686be54049512400a71fb56d17b58788d2fc81b3204c363195535eecf506cd"
+  }
+}

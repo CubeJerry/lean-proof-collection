@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Lucas plateaus in the nested sequence A356992}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the maximal constant stretches of A356992 and of its complementary sequence $n-a(n)$. The former have Lucas heights, while the latter have Fibonacci heights after their initial run of ones. The proof evaluates a fixed-parameter sixfold iteration on seven affine regions, using Peter Bala's established description of A356988. Explicit endpoints show that the listed plateaus are maximal and exhaust all possibilities.
+\end{abstract}
+
+\section{The recurrence and the exact result}
+Let $F_0=0$, $F_1=1$ be the Fibonacci numbers, and let $L_0=2$, $L_1=1$ be the Lucas numbers. Both satisfy the recurrence $u_{k+2}=u_{k+1}+u_k$.
+
+The underlying sequence $b=\mathrm{A356988}$ has $b(1)=1$ and
+\begin{equation}\label{eq:base}
+ b(n)=n-b^{\circ2}\bigl(n-b^{\circ3}(n-1)\bigr)\qquad(n\geq2).
+\end{equation}
+Functional iteration is indicated by $\circ$. The bounds $1\leq b(n)<n$ for $n\geq2$ make this recurrence well defined. For each fixed $n\geq2$, put
+\[
+ T_n(x)=n-b(x),\qquad a(n)=T_n^{\circ6}(n).
+\]
+Thus
+\[
+ a(n)=n-b\bigl(n-b\bigl(n-b\bigl(n-b\bigl(n-b(n-b(n))\bigr)\bigr)\bigr)\bigr).
+\]
+The outer parameter remains $n$ at each stage. This is the definition of A356992 \cite{oeis}.
+
+A \emph{plateau} is a maximal interval of at least two consecutive indices on which the sequence is constant. Define, for $k\geq0$,
+\begin{align*}
+ S_0&=5,& S_k&=2F_{k+4}\quad(k\geq1),\\
+ H_k&=L_{k+3},& D_k&=F_{k+4},& E_k&=H_k+D_k.
+\end{align*}
+
+\begin{theorem}\label{thm:shape}
+The initial values satisfy $a(n)=n-1$ for $2\leq n\leq5$. For every $k\geq0$,
+\begin{align}
+ a(n)&=H_k&& (S_k\leq n\leq E_k),\label{eq:a-plateau}\\
+ a(n)&=n-D_k&& (E_k\leq n\leq S_{k+1}).\label{eq:a-ramp}
+\end{align}
+These intervals cover every $n\geq5$.
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+The sequence is slow: $a(n+1)-a(n)$ is $0$ or $1$ for $n\geq2$. Its plateaus are exactly $[S_k,E_k]$, with heights $L_{k+3}$ and endpoints
+\[
+ E_k=L_{k+3}+F_{k+4}=\mathrm{A013655}(k+3).
+\]
+The plateau starts are $5$ followed by $2F_j$ for $j\geq5$. The sequence $n-a(n)$ has its initial plateau of height $1$ on $[2,5]$; all its other plateaus are exactly $[E_k,S_{k+1}]$, of heights $F_{k+4}$.
+\end{corollary}
+
+\section{The input theorem of Bala}
+Bala's 2022 notes prove the following plateau-and-ramp identities for $b$ \cite{bala}:
+\begin{align}
+ b(F_{r+3}+F_{r+1}+j)&=F_{r+3}&& (0\leq j\leq F_r),\label{eq:b-plateau}\\
+ b(F_{r+4}+j)&=F_{r+3}+j&& (0\leq j\leq F_{r+2}),\label{eq:b-ramp}
+\end{align}
+for $r\geq0$, together with the small values from the recurrence. The accepted Lean file proves these identities from \eqref{eq:base} by a two-stage induction on the intervals. That part formalises the known theorem. We now calculate the derived sequence from it.
+
+Fix $k\geq0$, set $u=F_k$, $v=F_{k+1}$, and note $0\leq u\leq v$. Equations \eqref{eq:b-plateau}--\eqref{eq:b-ramp} give the following values on overlapping closed intervals; at shared endpoints the formulas agree.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Lower endpoint & Upper endpoint & $b(x)$\\
+\midrule
+$u+2v$ & $u+3v$ & $x-v$\\
+$u+3v$ & $2u+3v$ & $u+2v$\\
+$2u+3v$ & $3u+4v$ & $x-u-v$\\
+$3u+4v$ & $3u+5v$ & $2u+3v$\\
+$3u+5v$ & $4u+7v$ & $x-u-2v$\\
+$4u+7v$ & $5u+8v$ & $3u+5v$\\
+$5u+8v$ & $7u+11v$ & $x-2u-3v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row at its smallest indices is also supplied by $b(2)=1$, $b(3)=2$.
+
+\section{Six successive evaluations}
+Put $x_0=n$ and $x_{i+1}=n-b(x_i)$ for $0\leq i<6$. The preceding table evaluates all six steps when
+\[
+ 4u+6v\leq n\leq6u+10v.
+\]
+For clarity, split that interval into the following seven closed regions:
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+Region & Lower endpoint & Upper endpoint & $x_6=a(n)$\\
+\midrule
+I & $4u+6v$ & $4u+7v$ & $3u+4v$\\
+II & $4u+7v$ & $5u+7v$ & $3u+4v$\\
+III & $5u+7v$ & $4u+8v$ & $n-2u-3v$\\
+IV & $4u+8v$ & $5u+8v$ & $n-2u-3v$\\
+V & $5u+8v$ & $5u+9v$ & $n-2u-3v$\\
+VI & $5u+9v$ & $6u+9v$ & $n-2u-3v$\\
+VII & $6u+9v$ & $6u+10v$ & $n-2u-3v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interval endpoints are in this order because $u\leq v$. Some regions can reduce to a single point when $u=0$.
+
+Here are the five intermediate values for each row. Each entry follows by substituting the preceding entry into the table for $b$.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{clllll}
+\toprule
+ & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$\\
+\midrule
+I & $u+2v$ & $n-u-v$ & $2u+3v$ & $n-u-2v$ & $n-2u-3v$\\
+II & $n-3u-5v$ & $3u+6v$ & $n-2u-4v$ & $3u+5v$ & $n-2u-3v$\\
+III & $n-3u-5v$ & $3u+6v$ & $n-2u-4v$ & $3u+5v$ & $n-2u-3v$\\
+IV & $n-3u-5v$ & $n-u-2v$ & $2u+4v$ & $n-u-3v$ & $2u+5v$\\
+V & $2u+3v$ & $n-u-2v$ & $2u+4v$ & $n-u-3v$ & $2u+5v$\\
+VI & $2u+3v$ & $n-u-2v$ & $n-3u-5v$ & $4u+6v$ & $n-3u-4v$\\
+VII & $2u+3v$ & $n-u-2v$ & $n-3u-5v$ & $n-2u-3v$ & $3u+5v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, in Region~I the argument $n$ lies in the fifth row of the $b$ table, so $x_1=u+2v$. Then $b(x_1)=u+v$, giving $x_2=n-u-v$. The next evaluations give $x_3=2u+3v$, $x_4=n-u-2v$, and $x_5=n-2u-3v$. This final argument lies between $2u+3v$ and $3u+4v$, so
+\[
+ x_6=n-(x_5-u-v)=3u+4v.
+\]
+The other rows follow in the same way from the displayed intermediate values. All their arguments are nonnegative and lie within the indicated closed intervals, so no truncated subtraction changes a value. We have proved
+\begin{align}
+ a(n)&=3u+4v&& (4u+6v\leq n\leq5u+7v),\label{eq:affine-p}\\
+ a(n)&=n-2u-3v&& (5u+7v\leq n\leq6u+10v).\label{eq:affine-r}
+\end{align}
+
+\section{Endpoints, coverage, and maximality}
+The Fibonacci identities
+\[
+ F_{k+4}=2u+3v,\quad F_{k+5}=3u+5v,\quad
+ L_{k+3}=3u+4v
+\]
+turn \eqref{eq:affine-p}--\eqref{eq:affine-r} into \eqref{eq:a-plateau}--\eqref{eq:a-ramp} for $k\geq1$. When $k=0$, the calculation begins at $n=6$. Direct evaluation of \eqref{eq:base} gives $a(n)=n-1$ for $2\leq n\leq5$, extending the first plateau to $S_0=5$. This proves the formulas in Theorem~\ref{thm:shape}.
+
+The endpoints satisfy
+\[
+ S_k<E_k<S_{k+1},\qquad
+ E_k=H_k+D_k,\qquad S_{k+1}=H_{k+1}+D_k.
+\]
+The sequence $S_k$ is strictly increasing and unbounded, because Fibonacci numbers are unbounded. Hence the intervals cover every index from $5$ onward. Their values agree at the joins. Each step on a plateau is zero; each step on a ramp is one. The initial segment also has increments one, proving slowness.
+
+Immediately outside $[S_k,E_k]$, the values of $a$ are $H_k-1$ and $H_k+1$. Thus each listed plateau is maximal. Every other index lies in a strictly increasing part, so there are no further plateaus of length at least two.
+
+For $c(n)=n-a(n)$, formulas \eqref{eq:a-plateau}--\eqref{eq:a-ramp} give
+\[
+ c(n)=n-H_k\quad(S_k\leq n\leq E_k),\qquad
+ c(n)=D_k\quad(E_k\leq n\leq S_{k+1}).
+\]
+The slopes have exchanged roles. The values immediately outside each $[E_k,S_{k+1}]$ differ from $D_k$, so these plateaus are maximal and exhaustive after the initial constant run $c(n)=1$ on $[2,5]$. In particular, height $2$ occurs at a single index, not on a plateau. This proves Corollary~\ref{cor:all}.
+
+\section{Formal proof and provenance}
+The accepted file \texttt{upstream/proofs/oeis-a356992.lean} proves all five clauses of the registered target: slowness, plateau heights, ends and starts for $a$, and noninitial plateau heights for $n-a(n)$. The seven-region evaluation is in \texttt{composition\_plateau} and \texttt{composition\_ramp}. The subsequent classification is proved from the endpoint formulas in \texttt{consequences}. The final theorem is \texttt{OMA.solution}.
+
+The plateau-and-ramp theorem for $b$ is Peter Bala's prior work. Bala's notes also prove slowness for this derived sequence while leaving its Lucas plateau heights conjectural \cite{bala}. The explicit evaluation and maximality argument above resolve the registered plateau claims. The Lean statement credits \texttt{alexandreeberhardt}; \texttt{CubeJerry} submitted the formal proof in pull request \#32099, recording Codex with GPT-6.2 Astra \cite{pr}. This exposition was prepared with AI assistance from the accepted proof.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} Peter Bala and the OEIS contributors, \emph{A356992}. \url{https://oeis.org/A356992}.
+\bibitem{bala} Peter Bala, \emph{Notes on A356988}, 27 September 2022. \url{https://oeis.org/A356988/a356988.pdf}.
+\bibitem{ends} The OEIS contributors, \emph{A013655}. \url{https://oeis.org/A013655}.
+\bibitem{pr} CubeJerry, \emph{Lean proof of A356992}, Left to Solve pull request \#32099, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/32099}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Unit gaps have density one in A389425}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $t_0<t_1<\cdots$ enumerate the positive integers $k$ for which $6k-5$ and $6k-1$ are composite. We prove that the proportion of indices $i<N$ with $t_{i+1}-t_i=1$ tends to one. An explicit arithmetic progression bounds $t_i$ linearly. Every nonunit gap then produces a distinct prime below $400N$, and the elementary estimate $\pi(x)=O(x/\log x)$ finishes the proof.
+\end{abstract}
+
+\section{The density statement}
+Let $E$ be the set of natural numbers $k$ for which both $6k-5$ and $6k-1$ are composite. In particular, both expressions must exceed $1$. This set is the set of terms of OEIS A199716. Its successive gaps form A389425 \cite{oeis,base}. We use indices starting at zero, which does not affect natural density.
+
+\begin{theorem}\label{thm:main}
+Let $t_0<t_1<\cdots$ enumerate $E$, and define
+\[
+ U(N)=\#\{0\leq i<N:t_{i+1}-t_i=1\}.
+\]
+Then
+\[
+ \lim_{N\to\infty}\frac{U(N)}N=1.
+\]
+\end{theorem}
+
+The count concerns positions in the sequence of gaps. To use a prime-counting estimate, we first bound the size of the corresponding sequence terms.
+
+\section{A linear bound for the enumeration}
+\begin{lemma}\label{lem:linear}
+For each $j\geq0$, $35j+16\in E$. In particular, $E$ is infinite and
+\[
+ t_i\leq35i+16\qquad(i\geq0).
+\]
+\end{lemma}
+\begin{proof}
+The two relevant numbers factor as
+\[
+ 6(35j+16)-5=7(30j+13),\qquad
+ 6(35j+16)-1=5(42j+19).
+\]
+Both are composite. The first $i+1$ members of this increasing progression lie at or below $35i+16$, so the $i$th member of the full increasing enumeration lies at or below the same bound.
+\end{proof}
+
+\section{Charging exceptional gaps to primes}
+For each $i$, choose
+\[
+ p_i=\begin{cases}
+ 6t_i+1,&\text{if }6t_i+1\text{ is prime},\\
+ 6t_i+5,&\text{otherwise}.
+ \end{cases}
+\]
+This definition is used only at indices where the gap is not one.
+
+\begin{lemma}\label{lem:prime}
+If $t_{i+1}-t_i\ne1$, then $p_i$ is prime. For distinct such indices, the chosen primes are distinct.
+\end{lemma}
+\begin{proof}
+If neither $6t_i+1$ nor $6t_i+5$ were prime, then both would be composite: they are greater than $1$. They are exactly
+\[
+ 6(t_i+1)-5\quad\text{and}\quad6(t_i+1)-1.
+\]
+Thus $t_i+1$ would belong to $E$. Since $t_{i+1}$ is the next member of $E$, it would equal $t_i+1$, a contradiction. Hence at least one candidate is prime, and the definition chooses a prime.
+
+Every chosen value lies in $[6t_i+1,6t_i+5]$. If $i<j$, then $t_j\geq t_i+1$, so
+\[
+ 6t_i+5<6t_j+1.
+\]
+The intervals are disjoint, proving injectivity.
+\end{proof}
+
+Write $\pi(x)$ for the number of primes at most $x$. For $N\geq1$ and $i<N$, Lemma~\ref{lem:linear} gives
+\[
+ p_i\leq6(35i+16)+5=210i+101\leq400N.
+\]
+The injective assignment in Lemma~\ref{lem:prime} therefore yields
+\begin{equation}\label{eq:exceptional}
+ 0\leq N-U(N)\leq\pi(400N).
+\end{equation}
+The constant $400$ is convenient for the formal arithmetic. Its value has no effect on the limiting statement.
+
+\section{Taking the limit}
+An elementary Chebyshev estimate gives $\pi(x)=O(x/\log x)$. In the version used by the Lean proof, for every $\varepsilon>0$ and all sufficiently large real $x$,
+\[
+ \pi(\lfloor x\rfloor)
+ \leq(\log4+\varepsilon)\frac{x}{\log x}.
+\]
+This is Mathlib's theorem \texttt{Chebyshev.eventually\_primeCounting\_le} \cite{chebyshev}. Taking $\varepsilon=1$ and $x=400N$ gives
+\[
+ 0\leq\frac{\pi(400N)}N
+ \leq\frac{400(\log4+1)}{\log(400N)}\longrightarrow0.
+\]
+Divide \eqref{eq:exceptional} by $N$ and apply the squeeze theorem to obtain Theorem~\ref{thm:main}.
+
+The proof also supplies the quantitative consequence
+\[
+ 1-\frac{U(N)}N=O\left(\frac1{\log N}\right).
+\]
+This is an upper bound on the frequency of exceptional gaps. It does not assert a matching asymptotic formula for that frequency or an upper bound on individual gap lengths.
+
+\section{Formal proof and provenance}
+The file \texttt{upstream/proofs/oeis-a389425.lean} implements the progression in \texttt{good\_prog}, the prime assignment in \texttt{witnessPrime}, the injection in \texttt{exceptional\_bound}, and the limiting estimate in \texttt{prime\_ratio}. The theorem \texttt{OMA.solution} proves the exact density target in the archived statement.
+
+The OEIS entry records the density conjecture and a prime-sparsity heuristic \cite{oeis}. The argument above makes the counting step precise by bounding the increasing enumeration and constructing an injection from exceptional indices to primes. The Chebyshev estimate is existing mathematics, imported through Mathlib. The formal statement and proof were submitted under \texttt{CubeJerry}; the proof is pull request \#26148 \cite{pr}. The submission records Codex with GPT-6.2 Astra. This exposition was prepared with AI assistance from the accepted proof.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{oeis} The OEIS contributors, \emph{A389425: first differences of A199716}. \url{https://oeis.org/A389425}.
+\bibitem{base} The OEIS contributors, \emph{A199716}. \url{https://oeis.org/A199716}.
+\bibitem{chebyshev} The Mathlib contributors, \emph{Chebyshev's estimates}, theorem \texttt{eventually\_primeCounting\_le}, revision \texttt{0df444a3}. \url{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Chebyshev.lean}.
+\bibitem{pr} CubeJerry, \emph{Lean proof of A389425}, Left to Solve pull request \#26148, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/26148}.
+\end{thebibliography}
+\end{document}

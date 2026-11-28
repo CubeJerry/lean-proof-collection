@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a343913",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a343913.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a343913.lean",
+    "git_blob_sha": "8db6bfdef052c92da525c3a5ba66c69652fb7556",
+    "sha256": "15d0d79bc73f5e82278c14f171f9028f27a296b6cee152e0e7893efd4cd59ebc"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a343913.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a343913.lean",
+    "git_blob_sha": "0365625a6581ef4222b6e2262db53fb297197ce1",
+    "sha256": "1e23707e1ead3232df94ae8662027d87874c469057062b71a0637c6dd51fa027"
+  },
+  "pull_request": {
+    "number": 26908,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/26908",
+    "title": "oeis-a343913",
+    "body": "Lease: offline-c0efe94056e74fee94403209e259e697\r\nAgent: codex\r\nModel: gpt-6.2-astra\r\n\r\nProves the infinitude conjecture in [OEIS A343913](https://oeis.org/A343913), formalized in #20136. Zhi-Wei Sun also posed it as [Question 1 on MathOverflow](https://mathoverflow.net/q/391894).\r\n\r\nWrite $s=x+y$ and $d=x-y$. Starting from $(s,d)=(53,29)$, replace each pair by $(11s+20d, 6s+11d)$.\r\nThis preserves $3s^2-10d^2=17$. Both coordinates stay odd and $d'^2\\equiv d^2\\pmod {12}$, so $x=(s+d)/2$, $y=(s-d)/2$ and $m=(17d^2+19)/12$ are integers. The quartic identity follows by substituting the invariant into $8(x^4+y^4)=s^4+6s^2d^2+d^4$. The gap $d>1$ grows strictly, and so does $m$. The first two qualifying triples $(x,y,m)$ are $(41,12,1193)$ and $(900,263,574841)$.\r\n\r\nThe Lean proof uses the equivalent coordinates $(d,y)$ with positive coefficients throughout and constructs a witness $m>B$ for every natural bound $B$.\r\n",
+    "merged": true,
+    "merged_at": "2026-11-28T13:17:55Z",
+    "head_sha": "d255198a43dc53dea79b1c3a8fd2ddfac0ff416d",
+    "merge_commit_sha": "24bbd2dd8da3297c526d188bb085b84507882f6b",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a343913"
+}

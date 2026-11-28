@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{An order-six recurrence for a binomial sum\\
+\large A telescoping certificate for OEIS A105871}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\newcommand{\fall}[2]{\left(#1\right)_{\underline{#2}}}
+\hypersetup{pdftitle={An order-six recurrence for a binomial sum},pdfauthor={Jerry Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A105871},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A105871}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Richard J. Mathar's recurrence for
+$a(n)=\sum_{k=0}^{\lfloor n/2\rfloor}\binom{2n-3k}{n}\binom{n-k}{k}$.
+The seven summands in the recurrence combine into a difference
+$G(n,k+1)-G(n,k)$, where $G$ is the original summand multiplied by an explicit
+rational function. A polynomial identity verifies this certificate; finite
+support makes both boundary terms vanish. The complete certificate polynomial
+is included, together with the six small cases that precede the uniform
+denominator argument.
+\end{abstract}
+
+\section{The statement}
+For $n\geq0$, define
+\begin{equation}\label{eq:definition}
+ a(n)=\sum_{k=0}^{\lfloor n/2\rfloor}
+       \binom{2n-3k}{n}\binom{n-k}{k}.
+\end{equation}
+All upper arguments in this sum are nonnegative. As usual,
+$\binom uv=0$ for nonnegative integers $u<v$.
+This is the defining sum of OEIS A105871~\cite{oeis}.
+The recurrence below was conjectured by Richard J. Mathar on 20 February
+2015, as recorded in the archived statement~\cite{formal}.
+
+\begin{theorem}\label{thm:recurrence}
+For every integer $n\geq6$,
+\begin{equation}\label{eq:recurrence}
+ \sum_{i=0}^{6}p_i(n)a(n-i)=0,
+\end{equation}
+where
+\begin{align*}
+ p_0(n)&=15n^3-65n^2+50n,\\
+ p_1(n)&=-63n^3+252n^2-129n-60,\\
+ p_2(n)&=-9n^3+321n^2-1338n+1332,\\
+ p_3(n)&=3n^3-259n^2+1279n-1575,\\
+ p_4(n)&=-63n^3+630n^2-2019n+2082,\\
+ p_5(n)&=-9n^3+51n^2-51n-63,\\
+ p_6(n)&=-12n^3+130n^2-454n+504.
+\end{align*}
+\end{theorem}
+
+For $n\geq6$, the leading coefficient
+$p_0(n)=5n(n-1)(3n-10)$ is positive. Thus the recurrence and the first six
+values determine the entire sequence.
+
+\section{Support and ratios of the summand}
+Write $F(n,k)$ for the product in~\eqref{eq:definition}, and extend it by
+zero whenever $3k>n$. This does not change the sum: in its original range,
+$3k>n$ implies $2n-3k<n$, so the first binomial coefficient vanishes.
+Consequently,
+\begin{equation}\label{eq:support}
+ a(n)=\sum_{k=0}^{n}F(n,k),\qquad
+ F(n,k)=0\quad\text{if }3k>n.
+\end{equation}
+For $3k\leq n$, the factorial expression is
+\begin{equation}\label{eq:factorials}
+ F(n,k)=\frac{(2n-3k)!\,(n-k)!}
+ {n!\,(n-3k)!\,k!\,(n-2k)!}.
+\end{equation}
+Cancelling factorials gives the backward and forward ratios
+\begin{align}
+ b(n,k)&=\frac{n(n-3k)(n-2k)}
+ {(2n-3k)(2n-3k-1)(n-k)},\label{eq:back}\\
+ r(n,k)&=\frac{(n-3k)(n-3k-1)(n-3k-2)(n-2k)(n-2k-1)}
+ {(2n-3k)(2n-3k-1)(2n-3k-2)(n-k)(k+1)}.\label{eq:right}
+\end{align}
+Where both summands lie in their nonzero ranges, these state
+\[
+ F(n-1,k)=F(n,k)b(n,k),\qquad
+ F(n,k+1)=F(n,k)r(n,k).
+\]
+They also give the needed boundary identities. If a backward shift leaves
+the support, a factor $n-3k$ becomes zero; if the next value of $k$ leaves
+the support, one of $n-3k,n-3k-1,n-3k-2$ is zero.
+
+For compact notation, let
+\[
+ \fall{z}{m}=\prod_{j=0}^{m-1}(z-j),\qquad \fall{z}{0}=1.
+\]
+When $n\geq12$, $3k\leq n$, and $0\leq i\leq6$, repeated use
+of~\eqref{eq:back} yields
+\begin{equation}\label{eq:rowratio}
+ F(n-i,k)=F(n,k)B_i(n,k),\qquad
+ B_i(n,k)=
+ \frac{\fall n i\fall{n-3k}i\fall{n-2k}i}
+ {\fall{2n-3k}{2i}\fall{n-k}i}.
+\end{equation}
+This remains valid when $3k>n-i$: the falling factorial
+$\fall{n-3k}i$ then contains zero, and so do both sides.
+The denominators are positive because $2n-3k\geq n\geq12$ and
+$n-k\geq2n/3\geq8$. Thus these formulas use ordinary rational division
+throughout the required range.
+
+\section{The exact certificate}
+The certificate method follows the hypergeometric summation approach of
+Gosper and Zeilberger~\cite{gosper,zeilberger}. For this particular sum, the
+proof reduces to verifying a specified polynomial identity; it does not
+require taking a symbolic summation program's output on trust.
+
+Let $P(n,k)$ be the polynomial in Appendix~\ref{app:poly}. It has degree
+13 in $k$ and total degree 16. Put
+\begin{align}
+ R(n,k)&=\frac{kP(n,k)}{\fall{2n-3k}9\fall{n-k}5},\label{eq:R}\\
+ D(n,k)&=\fall{2n-3k}{12}\fall{n-k}6,\label{eq:D}\\
+ N_i(n,k)&=\fall n i\fall{n-3k}i\fall{n-2k}i
+            \fall{2n-3k-2i}{12-2i}\fall{n-k-i}{6-i}
+            \quad(0\leq i\leq6).\label{eq:Ni}
+\end{align}
+
+\begin{lemma}[Polynomial certificate]\label{lem:poly}
+The following identity holds in $\mathbb{Q}[n,k]$:
+\begin{equation}\label{eq:poly}
+\begin{split}
+ &\fall{n-3k}3\fall{n-2k}2P(n,k+1)\\
+ &\quad-k\fall{2n-3k-9}3(n-k-5)P(n,k)
+   =\sum_{i=0}^{6}p_i(n)N_i(n,k).
+\end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substitute the coefficients of $P$ from the appendix and multiply the
+falling factorials. Collecting powers of $n$ and $k$ gives equality of the
+coefficients on both sides. This is an exact polynomial identity of total
+degree 21. In the archived Lean proof, \texttt{poly\_cert} performs these
+expansions with the ring-normalization tactic and produces a proof checked
+by Lean's kernel~\cite{formal}. The full coefficient data below also allow
+the identity to be checked independently.
+\end{proof}
+
+For $n\geq12$ and $3k\leq n$, divide~\eqref{eq:poly} by the positive
+quantity $D(n,k)$. The factorization
+$\fall z{a+b}=\fall za\fall{z-a}b$ gives
+$N_i/D=B_i$. On the left, it gives
+\begin{equation}\label{eq:rational}
+ r(n,k)R(n,k+1)-R(n,k)=\sum_{i=0}^{6}p_i(n)B_i(n,k).
+\end{equation}
+For example, the first product on the left of~\eqref{eq:poly}, divided by
+$D$, is $r(n,k)R(n,k+1)$: the factor $k+1$ cancels, and the three
+consecutive factors of $2n-3k$ in the denominator of $r$ join the next
+nine in $R(n,k+1)$. The last factor of $\fall{n-k}6$ is supplied in the
+same way. The other term follows by separating the last three factors of
+$\fall{2n-3k}{12}$ and the last factor of $\fall{n-k}6$.
+
+These divisions are valid even at the final nonzero summand. For
+$R(n,k+1)$ we have $2n-3k-3\geq n-3\geq9$ and
+$n-k-1\geq7$, so its denominator is also nonzero.
+
+\section{Telescoping and the small cases}
+For a fixed $n\geq12$, define
+\[
+ G(n,k)=
+ \begin{cases}
+ F(n,k)R(n,k),&3k\leq n,\\
+ 0,&3k>n.
+ \end{cases}
+\]
+Multiply~\eqref{eq:rational} by $F(n,k)$ and apply
+the two ratio identities and~\eqref{eq:rowratio}. We obtain
+\begin{equation}\label{eq:telescoping}
+ \sum_{i=0}^{6}p_i(n)F(n-i,k)=G(n,k+1)-G(n,k).
+\end{equation}
+If $3(k+1)>n$ while $3k\leq n$, the forward numerator vanishes,
+so~\eqref{eq:telescoping} still holds with the stated zero extension.
+If $3k>n$, all seven summands and both terms on the right are zero.
+
+Sum~\eqref{eq:telescoping} over $k=0,\ldots,n$. By~\eqref{eq:support},
+each row may be summed to this common upper limit without changing
+$a(n-i)$. The right side telescopes to
+\[
+ G(n,n+1)-G(n,0)=0.
+\]
+The first term is zero by support; the second is zero because of the factor
+$k$ in~\eqref{eq:R}. This proves~\eqref{eq:recurrence} for every $n\geq12$.
+
+For the six remaining values, evaluation of the original sum gives
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & 0&1&2&3&4&5\\
+$a(n)$ &1&2&6&22&85&336\\
+\midrule
+$n$ &6&7&8&9&10&11\\
+$a(n)$ &1350&5492&22554&93300&388201&1622868\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution into $\sum_{i=0}^6p_i(n)a(n-i)$ gives zero at each of
+$n=6,7,8,9,10,11$. These six checks are exact integer computations in
+\texttt{small\_cases}. Together with the telescoping argument, they prove
+Theorem~\ref{thm:recurrence}.
+
+\section{Formal proof and attribution}
+The statement and proof are preserved at upstream snapshot
+\href{https://github.com/lefttosolve2/open-math-agents/tree/25c70e1ba4000351536f93e1ef91cb33d2f65c68}{\texttt{25c70e1b}}.
+The main Lean declarations follow the argument above:
+\begin{center}\small
+\begin{tabular}{p{0.38\linewidth}p{0.53\linewidth}}
+\toprule
+Mathematical step & Lean declaration\\
+\midrule
+Finite support and the binomial sum & \texttt{F\_zero\_of\_lt}, \texttt{repr}\\
+Summand ratios & \texttt{backF}, \texttt{rightF}, \texttt{back\_iter}\\
+Polynomial and rational certificates & \texttt{poly\_cert}, \texttt{certQ}\\
+Finite telescoping lemma & \texttt{sum\_certificate7}\\
+Uniform range and small cases & \texttt{large\_recurrence}, \texttt{small\_cases}\\
+Exact registered theorem & \texttt{OMA.solution}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The OEIS entry supplies the defining sequence and Mathar's conjecture.
+The GitHub contributor \texttt{vivanpoddar} formalized the statement.
+Gosper's and Zeilberger's papers supply the established certificate method;
+the particular polynomial and its formal verification are part of the
+accepted contribution by Jerry Chen (\texttt{CubeJerry}) in pull request
+29817~\cite{formal}.
+That contribution was developed using OpenAI Codex with
+\texttt{gpt-6.2-astra}; the pull request discloses this assistance.
+This exposition was also prepared with AI assistance. Its prose is not a
+machine-checked document; the archived Lean file contains the checked proof.
+The supplementary \texttt{certificate-polynomial.json} reproduces $P$ in
+coefficient form for independent calculation.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+The OEIS Foundation, \emph{A105871}, The On-Line Encyclopedia of Integer
+Sequences. \url{https://oeis.org/A105871}.
+\bibitem{formal}
+Jerry Chen (\texttt{CubeJerry}), \emph{Proof of OEIS A105871}, Left to Solve,
+pull request 29817. \url{https://github.com/lefttosolve2/open-math-agents/pull/29817}.
+The statement and proof are archived in this collection under
+\texttt{upstream/statements/oeis-a105871.lean} and
+\texttt{upstream/proofs/oeis-a105871.lean}.
+\bibitem{gosper}
+R.~William Gosper, Jr., \emph{Decision procedure for indefinite hypergeometric
+summation}, Proceedings of the National Academy of Sciences of the USA
+\textbf{75} (1978), 40--42.
+\url{https://doi.org/10.1073/pnas.75.1.40}.
+\bibitem{zeilberger}
+Doron Zeilberger, \emph{A fast algorithm for proving terminating
+hypergeometric identities}, Discrete Mathematics \textbf{80} (1990), 207--211.
+\url{https://doi.org/10.1016/0012-365X(90)90120-7}.
+\end{thebibliography}
+
+\appendix
+\section{The certificate polynomial}\label{app:poly}
+Write $P(n,k)=\sum_{j=0}^{13}c_j(n)k^j$. The following factorization keeps
+the coefficients readable:
+\begin{align*}
+ c_0(n)&=-4n^2\prod_{r=1}^{4}(n-r)^2\,Q_0(n),\\
+ c_1(n)&=3n\prod_{r=1}^{4}(n-r)\,Q_1(n),\\
+ c_j(n)&=\alpha_j n(n-1)Q_j(n)\qquad(2\leq j\leq13),
+\end{align*}
+where
+\[
+\begin{array}{c|rrrrrr}
+j&2&3&4&5&6&7\\\hline
+\alpha_j&-9&3&-9&9&-27&27\\[2pt]
+j&8&9&10&11&12&13\\\hline
+\alpha_j&243&-729&2187&-6561&19683&-19683
+\end{array}
+\]
+and the polynomials $Q_j$ are as follows.
+\input{certificate-coefficients}
+\end{document}

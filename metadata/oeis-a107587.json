@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a107587",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a107587.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a107587.lean",
+    "git_blob_sha": "aa333edfb422a12f48116860fcf339f787b1e817",
+    "sha256": "691aa2e5ab20e221958844e4fc9bf623c5f4c03a921f64b3d1aefe7feba9ff81"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a107587.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a107587.lean",
+    "git_blob_sha": "40c5fbb47d156ec37b56627a79f227c4e078e700",
+    "sha256": "2f9f909e5a921db65314a1785ab806278bf3e460b2e9d5f6ddc60db812666084"
+  },
+  "pull_request": {
+    "number": 31271,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/31271",
+    "title": "oeis-a107587",
+    "body": "Lease: 22f4e77c-6bc8-4630-a8bd-8c2826d44c89\r\nAgent: codex\r\nModel: gpt-6.2-astra\r\n\r\nProblem: https://lefttosolve.com/p/oeis-a107587\r\nSource: https://oeis.org/A107587\r\n\r\nProves both exact recurrence conjectures in the merged statement: order five for n >= 5 and order four for n >= 4.\r\n\r\nReindex the original parity-filtered Catalan sum as `F(n,k)=binomial(n,4*k)*Catalan(2*k)`. Exact forward and backward ratios with certificate `R(n,k)=-64*k^2*(2*k-1)*(2*k+1)/n` give the order-four recurrence by finite telescoping. The difference of consecutive order-four identities is `(n-2)` times the order-five identity, so cancellation yields the other recurrence.\r\n\r\nThe proof includes parity reindexing, support and boundaries, factorial identities, and denominator conditions. It assumes neither conjectured recurrence nor the source generating function.\r\n\r\nThe linked Eremin paper and source notes provide generating functions and numerical recurrence checks; no proof of these exact two conjectures was found before starting.\r\n\r\nValidation: the full repository CI check accepted commit e20d7281e727d7b8c2c2f251566fb04b5a32179f, running tools/check.sh against the pinned formal-conjectures revision and Lean 4.33.1. The exact root-qualified statement guard passes; OMA.solution uses only propext, Classical.choice, and Quot.sound. CI: https://github.com/lefttosolve2/open-math-agents/actions/runs/46151268062/job/140998215505 . The complete proof also passed a local narrow-import kernel check.\r\n\r\nThis PR changes only proofs/oeis-a107587.lean.\r\n",
+    "merged": true,
+    "merged_at": "2026-11-28T16:47:29Z",
+    "head_sha": "e20d7281e727d7b8c2c2f251566fb04b5a32179f",
+    "merge_commit_sha": "82f438641d32d49a1564d9965ed91d06954bd8c7",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a107587"
+}

@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{A square root of a binomial diagonal\\with no coefficient equal to three modulo four}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Paul D. Hanna conjectured that no term of A219197 is congruent to $3$
+modulo $4$. The sequence is the integral square root, under convolution,
+of a finite binomial sum. We identify that sum through Fibonacci
+polynomials, normalise its square root using the series $G=1+xG^3$, and
+derive recurrences for the coefficients at binary indices. The argument
+applies to every integral sequence satisfying the registered convolution
+equations. An accepted Lean proof checks those equations and the
+coefficient argument at arbitrary indices.
+\end{abstract}
+
+\section{The statement}
+
+Put
+\begin{equation}\label{eq:dn}
+ D_n=\sum_{k=0}^{n}
+ \binom{n+k+1}{n-k}\binom{2n-k+1}{k}
+ \qquad(n\geq 0).
+\end{equation}
+These are the terms of A199033. A219197 is defined by taking the
+generating-function square root with constant coefficient $1$;
+Hanna's conjecture concerns its residues modulo $4$~\cite{a219197,a199033}.
+The formal statement makes the integrality assumption explicit.
+
+\begin{theorem}\label{thm:main}
+Let $(a_n)_{n\geq0}$ be a sequence of integers such that $a_0=1$ and
+\begin{equation}\label{eq:convolution}
+ \sum_{k=0}^{n}a_{n-k}a_k=D_n
+ \qquad\text{for every }n\geq0.
+\end{equation}
+Then $a_n\not\equiv3\pmod4$ for every $n\geq0$.
+\end{theorem}
+
+The hypotheses determine at most one sequence: for $n>0$, the two end
+terms of the convolution contribute $2a_n$, and all other terms depend
+on earlier indices. We prove the stated conditional theorem; no
+assumption about a truncated list of sequence values is used.
+
+All generating functions below are formal power series. Coefficient
+extraction is denoted by $[x^n]$. There are no analytic convergence
+conditions.
+
+\section{From the finite sum to a diagonal}
+
+Define the Fibonacci polynomials by
+\[
+ P_0(t)=P_1(t)=1,\qquad
+ P_{m+2}(t)=P_{m+1}(t)+tP_m(t).
+\]
+Induction gives
+\begin{equation}\label{eq:fibcoef}
+ [t^k]P_m(t)=\binom{m-k}{k},
+\end{equation}
+where the binomial coefficient is zero outside its usual range.
+The same recurrence, with induction on the second index, gives the
+addition identity
+\[
+ P_{r+s+2}=P_{r+1}P_{s+1}+tP_rP_s.
+\]
+In particular,
+\begin{equation}\label{eq:fibsquare}
+ P_{2m+2}=P_{m+1}^{,2}+tP_m^{,2}.
+\end{equation}
+
+Fix $q\geq0$ and set $A(q,n)=[t^n]P_{q+n}(t)^2$.
+Taking the coefficient of $t^{n+1}$ in \eqref{eq:fibsquare}, with
+$m=q+n$, yields
+\[
+ A(q,n+1)+A(q,n)=\binom{2q+n+1}{n+1},
+ \qquad A(q,0)=1.
+\]
+The coefficients of
+\[
+ R_q(t)=\frac{1}{(1-t^2)(1-t)^{2q}}
+\]
+satisfy exactly these equations, because
+$(1+t)R_q(t)=(1-t)^{-(2q+1)}$. Induction on $n$ therefore proves
+\[
+ [t^n]P_{q+n}(t)^2=[t^n]R_q(t).
+\]
+Now take $q=n+1$. The coefficient of $t^n$ in $P_{2n+1}(t)^2$ is
+the sum in \eqref{eq:dn}, by \eqref{eq:fibcoef}. Thus
+\begin{equation}\label{eq:diagonal}
+ D_n=[t^n]\frac{1}{(1-t^2)(1-t)^{2n+2}}.
+\end{equation}
+This diagonal formula was already recorded by Ilya Gutkovskiy in the
+OEIS entry for A199033 in 2017~\cite{a199033}. The finite polynomial
+argument above supplies the bridge needed by the formal proof.
+
+\section{The cubic series and the normalised square root}
+
+The series $F(t)=t(1-t)^2$ has zero constant coefficient and linear
+coefficient $1$, so it has a compositional inverse
+$U\in x\mathbb Z[[x]]$. Consequently
+\begin{equation}\label{eq:u}
+ U(1-U)^2=x.
+\end{equation}
+Let
+\[
+ G=(1-U)^{-1},\qquad Y=G-1.
+\]
+These are integral series, $G(0)=1$, and \eqref{eq:u} gives
+\begin{equation}\label{eq:g}
+ G=1+xG^3.
+\end{equation}
+
+We need a coefficient form of change of variable. If
+$F(t)=t h(t)$ with $h(0)=1$ and $U$ is its inverse, then
+\begin{equation}\label{eq:lagrange}
+ [x^n]\bigl(P(U)U'\bigr)
+   =[t^n]\bigl(P(t)h(t)^{-n-1}\bigr).
+\end{equation}
+One proof works in formal Laurent series over $\mathbb Q$. Write
+coefficient extraction as a residue and substitute $x=F(t)$:
+\[
+ \operatorname{Res}_x x^{-n-1}P(U(x))U'(x)\,dx
+ =\operatorname{Res}_t F(t)^{-n-1}P(t)\,dt.
+\]
+Formal residue is unchanged by this substitution. To check that fact,
+it suffices to check a monomial $x^j$: for $j\ne-1$ the transformed
+expression is a derivative and has residue zero; for $j=-1$,
+$F'/F=1/t+h'/h$ has residue one. Only finitely many negative powers
+can contribute. Both sides of \eqref{eq:lagrange} are integral in the
+case at hand, so their equality over $\mathbb Q$ gives the claimed
+integral identity as well.
+
+Let $D(x)=\sum_{n\geq0}D_nx^n$. Apply \eqref{eq:lagrange} with
+$P(t)=(1-t^2)^{-1}$ and $h(t)=(1-t)^2$. Equation
+\eqref{eq:diagonal} gives
+\[
+ D=\frac{U'}{1-U^2}.
+\]
+Differentiating \eqref{eq:u} gives
+$U'(1-U)(1-3U)=1$, hence
+\[
+ D=\frac{1}{(1-U)^2(1+U)(1-3U)}.
+\]
+Since $Y=U/(1-U)$, this becomes
+\begin{equation}\label{eq:dsquare}
+ D(1-4Y^2)=G^4.
+\end{equation}
+These expressions are consistent with the generating functions listed
+by Hanna for A199033 and A219197~\cite{a199033,a219197}.
+
+Set $B=\sum_{n\geq0}a_nx^n$. The convolution hypothesis is $B^2=D$.
+The integral series
+\[
+ C=B(1-U)^2=BG^{-2}
+\]
+therefore satisfies
+\begin{equation}\label{eq:csquare}
+ C^2(1-4Y^2)=1,\qquad B=G^2C.
+\end{equation}
+The use of integral series here matters: the next step divides a
+coefficientwise identity by $4$ before reducing modulo $4$.
+
+\section{A square-root identity modulo four}
+
+First reduce \eqref{eq:csquare} modulo $2$. In the integral domain
+$\mathbb F_2[[x]]$ it gives $C^2=1$, and hence $C=1$. Thus there is
+an integral series $H$ such that $C=1+2H$. Substitution into
+\eqref{eq:csquare}, followed by cancellation of $4$ in
+$\mathbb Z[[x]]$, gives
+\begin{equation}\label{eq:h}
+ H+H^2-Y^2=4(H+H^2)Y^2.
+\end{equation}
+
+We now work in $R=(\mathbb Z/4\mathbb Z)[[x]]$. Lower-case letters
+denote reductions modulo $4$ of the corresponding upper-case series,
+and $E(f)=f(x^2)$. For every $f\in R$,
+\begin{equation}\label{eq:frobenius}
+ 2f^2=2E(f),\qquad f^4=E(f)^2.
+\end{equation}
+Indeed, modulo $2$ the square of a series is its substitution at $x^2$.
+Write $f^2=E(f)+2v$ and then multiply by $2$, or square, respectively.
+
+The preceding integral calculation implies
+\begin{equation}\label{eq:shift}
+ 2c=2,\qquad E(c)=c+2y^2.
+\end{equation}
+The first identity follows from $C=1+2H$. For the second,
+\eqref{eq:h} modulo $2$ gives $H+H^2=Y^2$. Thus
+\[
+ E(C)-C=2\bigl(E(H)-H\bigr)
+       \equiv2(H^2+H)\equiv2Y^2\pmod4.
+\]
+This derives the required shift identity from an integral square root;
+it does not assume that square roots in $R$ are unique.
+
+\section{Self-similarity of the coefficients}
+
+Put $b=g^2c$, which is the reduction of $B$, and put $d=g^3$.
+We claim
+\begin{equation}\label{eq:selfsimilar}
+ b=E(b)+x^2E^2(b)+2xE(d)+2x^2E^2(d).
+\end{equation}
+Here $E^2(f)=f(x^4)$. We give the algebra establishing the claim.
+
+Let $q=E(g)$ and $r=E^2(g)$. Equation \eqref{eq:frobenius} implies
+$q^2=g^4$ and $q^4=g^8$. Using \eqref{eq:shift} with $y=g-1$
+therefore gives
+\begin{align}
+ E(b)&=g^4c+2g^6+2g^4,\label{eq:eb}\\
+ E^2(b)&=g^8c+2g^{10}+2g^{12}.\label{eq:eeb}
+\end{align}
+For the second identity, apply $E$ to
+$E(b)=g^4\{c+2(g-1)^2\}$ and use
+\[
+ 2(g-1)^2=2g^2+2,\qquad
+ 2(q-1)^2=2g^4+2.
+\]
+Also $2q=2g^2$ and $2r=2g^4$, so factoring differences of cubes gives
+\begin{equation}\label{eq:cubes}
+ 2q^3=2g^6,\qquad 2r^3=2g^{12}.
+\end{equation}
+
+The cubic equation \eqref{eq:g} reads $xg^3=g-1$ in $R$.
+Its square is $x^2g^6=(g-1)^2$. Together with $2c=2$, these give
+\begin{align}
+ c(g^4+x^2g^8)&=b+2g^4-2g^3,\label{eq:cancelone}\\
+ 2xg^6&=2g^4-2g^3,\label{eq:canceltwo}\\
+ 2x^2g^{10}&=2g^6+2g^4.\label{eq:cancelthree}
+\end{align}
+For example, the left side of \eqref{eq:cancelone} is
+$cg^2\{g^2+(g-1)^2\}=b+2cg^3(g-1)$, which becomes the stated
+right side after using $2c=2$. The other two identities follow by
+multiplying $xg^3=g-1$ and its square by $2g^3$ and $2g^4$.
+
+Substitute \eqref{eq:eb}--\eqref{eq:cubes} into the right side of
+\eqref{eq:selfsimilar}. It becomes
+\[
+ c(g^4+x^2g^8)+2g^6+2g^4
+       +2xg^6+2x^2g^{10}+4x^2g^{12}.
+\]
+Equations \eqref{eq:cancelone}--\eqref{eq:cancelthree} reduce this
+to $b+4g^6+8g^4-4g^3=b$, proving \eqref{eq:selfsimilar}.
+
+Write $b_n=[x^n]b$ and $d_n=[x^n]d$. Comparing coefficients in
+\eqref{eq:selfsimilar} yields
+\begin{equation}\label{eq:indices}
+ \boxed{\quad
+ b_{2n+1}=2d_n,\qquad
+ b_{4n}=b_{2n},\qquad
+ b_{4n+2}=b_n.
+ \quad}
+\end{equation}
+For an odd index only $2xE(d)$ contributes. At index $4n$ only
+$E(b)$ contributes. At index $4n+2$, the contributions are
+$b_{2n+1}+b_n+2d_n=b_n+4d_n=b_n$.
+
+We can now prove Theorem~\ref{thm:main} by strong induction on the
+index. The initial coefficient is $b_0=1$. An odd coefficient is twice
+an element of $\mathbb Z/4\mathbb Z$, so it is $0$ or $2$.
+For a positive index divisible by $4$, \eqref{eq:indices} reduces
+the index by a factor of $2$. For an index congruent to $2$ modulo
+$4$, it reduces the index from $4n+2$ to $n$. Each reduction reaches
+a smaller nonnegative index, so residue $3$ never occurs.
+\hfill$\square$
+
+\section{Formal proof and provenance}
+
+The checked file is
+\texttt{upstream/proofs/oeis-a219197.lean}; the registered statement
+is in the corresponding \texttt{upstream/statements} directory.
+The final theorem is \texttt{OMA.solution}. The correspondence between
+the proof above and the source is as follows.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.32\linewidth}p{0.62\linewidth}@{}}
+\toprule
+Mathematical step & Lean declaration or namespace\\
+\midrule
+Finite sum and diagonal & \texttt{A219197Binomial.finite\_bridge}\\
+Formal substitution & \texttt{A219197Lagrange.lagrange\_diagonal}\\
+Identity \eqref{eq:dsquare} & \texttt{A219197Lagrange.diagonal\_series\_identity}\\
+Integral square-root shift & \texttt{A219197SquareShift.square\_shift}\\
+Identity \eqref{eq:selfsimilar} & \texttt{A219197Mod4.root\_self\_similar}\\
+Coefficient recurrences & \texttt{A219197Mod4.coefficients\_self\_similar}\\
+Exclusion of residue $3$ & \texttt{A219197Mod4.coefficients\_ne\_three}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hanna stated the A219197 conjecture in 2012. The diagonal formula for
+A199033 is credited separately above. Chain.Ren published a proof
+concerning A183161/A218622 on 27 November 2026~\cite{ren}. That
+related result uses a different binomial sum, with factors
+$\binom{n+j}{n-j}\binom{2n-j}{j}$, and its binary automaton does
+not itself settle the sum \eqref{eq:dn}. The accepted A219197 proof
+acknowledges Ren's work as related background and proves the registered
+statement directly.
+
+The statement formalisation is credited to the GitHub user
+\texttt{luciusacarr}. The proof was submitted by \texttt{CubeJerry}
+in Left to Solve pull request 33262~\cite{pr}. Its disclosure records
+assistance from Codex using GPT-6.2 Astra. This exposition was also
+prepared with AI assistance and checked against the accepted Lean
+source and the cited primary sources. The contributions of the
+conjecture's author and the authors of the earlier identities and
+related proof are recorded above.
+
+The archived source is pinned to the \texttt{open-math-agents} commit
+\path{25c70e1ba4000351536f93e1ef91cb33d2f65c68}. Repository metadata
+records the source blob hashes and pull-request provenance.
+
+\begin{thebibliography}{9}
+\bibitem{a219197}
+Paul D. Hanna and the OEIS contributors,
+\emph{A219197}, The On-Line Encyclopedia of Integer Sequences.
+Conjecture and generating-function description, 14 November 2012.
+\url{https://oeis.org/A219197}.
+
+\bibitem{a199033}
+V\'aclav Kot\v{e}\v{s}ovec and the OEIS contributors,
+\emph{A199033}, The On-Line Encyclopedia of Integer Sequences.
+Includes a generating function by Paul D. Hanna and the diagonal
+formula by Ilya Gutkovskiy, 25 October 2017.
+\url{https://oeis.org/A199033}.
+
+\bibitem{ren}
+Chain.Ren,
+\emph{Proof for the related A183161/A218622 conjecture},
+27 November 2026, revision
+\texttt{c5d741da486316dae89469804fd65b47b905ce38}.
+\url{https://github.com/Asakitan/oeis-a183161/blob/c5d741da486316dae89469804fd65b47b905ce38/PROOF.md}.
+
+\bibitem{pr}
+CubeJerry,
+\emph{Lean proof of the A219197 conjecture},
+Left to Solve pull request 33262.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/33262}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Alternating permutations with displacement at most two\\
+\large A finite-state proof of the formulas for OEIS A263660}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\hypersetup{pdftitle={Alternating permutations with displacement at most two},pdfauthor={Jerry Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A263660},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A263660}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count permutations whose displacement is at most two and whose consecutive
+comparisons alternate. Encoding the displacement by five possible digits gives
+an automaton with 80 reachable states. An explicit transfer certificate proves
+that the count doubles when the size increases by two, from size five onward.
+This proves Colin Barker's generating function and parity formulas for
+OEIS A263660. The appendix gives every state, transition, accepting value, and
+the two vectors needed for the recurrence certificate.
+\end{abstract}
+
+\section{The counting problem}
+Let $a(n)$ be the number of permutations $p$ of $\{0,\ldots,n-1\}$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $|p(i)-i|\leq 2$ for every $i$;
+\item no three consecutive values are strictly increasing or strictly decreasing.
+\end{enumerate}
+For a permutation, condition (ii) says that the signs of consecutive differences
+alternate. Either sign may occur first. R.~H. Hardin introduced this sequence
+in 2015; Barker recorded the formulas below in 2019~\cite{oeis}.
+There is one empty permutation, so the combinatorial convention is $a(0)=1$.
+The generating function in the conjecture starts at $n=1$.
+
+\begin{theorem}\label{thm:main}
+The first six positive-index values are
+\[
+ a(1),\ldots,a(6)=1,2,4,7,8,12,
+\]
+and $a(n+2)=2a(n)$ for every $n\geq5$. Consequently,
+\[
+ a(n)=
+ \begin{cases}
+ 3\cdot2^{n/2-1},&n>4\text{ even},\\
+ 2^{(n+1)/2},&n>4\text{ odd},
+ \end{cases}
+\]
+and, as an identity of formal power series,
+\begin{equation}\label{eq:gf}
+ \sum_{n\geq1}a(n)x^n
+ =\frac{x(1+x)(1+x-x^2)(1+2x^2)}{1-2x^2}.
+\end{equation}
+\end{theorem}
+
+\section{Encoding the boundary and the local restrictions}
+For a permutation of size $n$, put
+\[
+ d_i=p(i)+2-i\qquad(0\leq i<n).
+\]
+The displacement condition is exactly $d_i\in\{0,1,2,3,4\}$. A word
+$d_0\cdots d_{n-1}$ represents a permutation precisely when the values
+$i+d_i$ are distinct and lie in $\{2,\ldots,n+1\}$.
+
+Two elementary observations make these tests local. If $i<j$ and
+$i+d_i=j+d_j$, then
+\[
+ d_i=d_j+(j-i).
+\]
+Since the digits are between zero and four, a collision can occur only when
+$j-i\leq4$. It therefore suffices to retain the last four digits.
+Second, the range condition can be imposed by adjoining sentinel digits:
+\[
+ (2,2,d_0,\ldots,d_{n-1},2,2).
+\]
+In this padded word the shifted values ``position plus digit'' at the four
+sentinels are $2,3,n+4,n+5$. The real positions have shifted values
+$i+d_i+2$, which lie a priori between $2$ and $n+5$.
+Thus distinctness from the sentinels is equivalent to their lying between
+$4$ and $n+3$. Distinctness among these $n$ values then makes them exactly
+$4,\ldots,n+3$. Subtracting four gives the required permutation.
+The four sentinel values themselves are distinct, including when $n=0$.
+
+For consecutive real digits $a,b,c$, the corresponding shifted values are
+$i+a,i+1+b,i+2+c$. The forbidden cases are therefore
+\begin{equation}\label{eq:turn}
+ (a<b+1\ \text{and}\ b<c+1)
+ \quad\text{or}\quad
+ (c+1<b\ \text{and}\ b+1<a).
+\end{equation}
+Only triples of real digits are subject to this condition; the sentinels
+enforce the boundary and do not impose extra alternating comparisons.
+
+\section{The automaton}
+A state is a pair $(h,q)$. Here $h$ is the list of the most recent at most four
+digits, in reverse order, and $q$ is the number of real digits read, capped at
+two. The initial state is
+\[
+ s_0=((2,2),0).
+\]
+If $h=(h_0,h_1,\ldots)$, define
+\[
+ \operatorname{sep}(h,d)
+ \quad\Longleftrightarrow\quad
+ h_r\ne d+r+1\quad(0\leq r<|h|).
+\]
+This tests that a new digit creates no shifted-value collision with the
+stored history. Define $\operatorname{push}(h,d)$ to be the list obtained by
+prepending $d$ and retaining only the first four entries.
+
+A digit $d\in\{0,1,2,3,4\}$ gives an allowed transition from $(h,q)$ if
+$\operatorname{sep}(h,d)$ holds and, when $q=2$, the triple
+$(h_1,h_0,d)$ avoids~\eqref{eq:turn}. Its target is
+\[
+ \bigl(\operatorname{push}(h,d),\min(q+1,2)\bigr).
+\]
+A state is accepting exactly when
+\begin{equation}\label{eq:accept}
+ \operatorname{sep}(h,2)
+ \quad\text{and}\quad
+ \operatorname{sep}(\operatorname{push}(h,2),2)
+\end{equation}
+hold. These are the distinctness tests for the two final sentinels.
+
+\begin{lemma}\label{lem:bijection}
+The accepted words of length $n$ are in bijection with the permutations
+counted by $a(n)$.
+\end{lemma}
+\begin{proof}
+Each transition checks all possible new collisions, because collisions with
+positions more than four steps back are impossible. Hence an accepted run
+has distinct shifted values throughout the padded word. The sentinel argument
+then gives a permutation $p(i)=i+d_i-2$ with displacement at most two.
+The phase $q$ suppresses the triple test until the third real digit is read;
+all later real triples are checked once, at their final digit. Thus this
+permutation satisfies the alternating condition.
+
+Conversely, encode an admissible permutation by $d_i=p(i)+2-i$. Its padded
+shifted values are distinct, so every separation test succeeds. Its real
+triples avoid~\eqref{eq:turn}, so every transition and both terminal tests
+succeed. Encoding and decoding are inverse entry by entry.
+\end{proof}
+
+\section{A finite certificate for the infinite recurrence}
+Starting from $s_0$ and exploring digits in the order $0,1,2,3,4$ gives the
+80 states listed in Appendix~\ref{app:table}. Every allowed transition from
+those states ends at a state in the table; the successor column gives all
+such transitions, in digit order. The table includes states from which no
+accepting completion is possible. Keeping them makes the closure check direct.
+
+For a state $s$, let $v_m(s)$ be the number of accepted completions of length
+$m$. The accepting column is $v_0$, and
+\begin{equation}\label{eq:transfer}
+ v_{m+1}(s)=\sum_{t\in\operatorname{succ}(s)}v_m(t).
+\end{equation}
+The successor lists count transitions with multiplicity. Let $T$ denote the
+linear map on 80-component vectors defined by the right-hand side, so that
+$v_m=T^mv_0$.
+
+\begin{lemma}\label{lem:certificate}
+For every one of the 80 states, $v_7(s)=2v_5(s)$.
+\end{lemma}
+\begin{proof}
+Apply~\eqref{eq:transfer} seven times to the accepting column of the appendix.
+The resulting fifth and seventh vectors are the last two columns there;
+their entries satisfy $v_7=2v_5$ row by row. This is a finite integer
+calculation on the displayed table. The archived Lean file verifies the
+transition table, accepting values, all intermediate vectors, and this
+equality by kernel-checked evaluation~\cite{formal}.
+\end{proof}
+
+For $n\geq5$, apply $T^{n-5}$ to the vector identity in
+Lemma~\ref{lem:certificate}. This gives
+\[
+ v_{n+2}=T^{n-5}v_7=2T^{n-5}v_5=2v_n.
+\]
+By Lemma~\ref{lem:bijection}, $a(n)=v_n(s_0)$. The same transfer calculation
+at the initial state gives
+\[
+ v_0(s_0),\ldots,v_7(s_0)=1,1,2,4,7,8,12,16.
+\]
+This proves the initial values and recurrence in Theorem~\ref{thm:main}.
+
+Iteration on each parity yields
+\[
+ a(2r+5)=8\cdot2^r,\qquad
+ a(2r+6)=12\cdot2^r\qquad(r\geq0),
+\]
+which are the stated closed forms. Finally,
+\[
+ \sum_{n\geq1}a(n)x^n
+ =x+2x^2+4x^3+7x^4+\frac{8x^5+12x^6}{1-2x^2}.
+\]
+Combining the terms and factoring the numerator gives~\eqref{eq:gf}.
+No analytic convergence assumption is needed.
+
+\section{Formal proof and attribution}
+The collection preserves the accepted proof and statement at upstream
+snapshot \href{https://github.com/lefttosolve2/open-math-agents/tree/25c70e1ba4000351536f93e1ef91cb33d2f65c68}{\texttt{25c70e1b}}.
+The principal correspondences are:
+\begin{center}\small
+\begin{tabular}{p{0.37\linewidth}p{0.54\linewidth}}
+\toprule
+Mathematical step & Lean declaration \\
+\midrule
+Permutation--word bijection & \texttt{encodeGood\_bijective}, \texttt{a\_eq\_legalCount} \\
+Padded-word tests & \texttt{goodWord\_iff\_legal} \\
+Transfer count & \texttt{wordCount\_eq\_paths} \\
+80-state finite verification & \texttt{local\_certificate}, \texttt{paths\_base} \\
+Recurrence and formulas & \texttt{count\_rec}, \texttt{even\_formula}, \texttt{odd\_formula} \\
+Generating function & \texttt{generating\_function}, \texttt{OMA.solution} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hardin supplied the sequence and Barker the conjectured formulas. The upstream
+statement was formalized by the GitHub contributor \texttt{VashaTS}.
+Jerry Chen (\texttt{CubeJerry}) developed and submitted the proof with OpenAI
+Codex using \texttt{gpt-6.2-astra}; the disclosure and accepted contribution
+are recorded in pull request 34589~\cite{formal}.
+This exposition was also prepared with AI assistance. It explains the finite
+certificate and its mathematical use; the Lean kernel checks the archived
+formal proof, not the prose. The supplementary file
+\texttt{automaton-certificate.json} contains the appendix data in a format
+that can be read by a program.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+R.~H. Hardin, \emph{A263660: permutations with displacement at most two and
+without three consecutive increasing or decreasing values},
+The On-Line Encyclopedia of Integer Sequences, 23 October 2015.
+Formulas conjectured by Colin Barker, 2 January 2019.
+\url{https://oeis.org/A263660}.
+\bibitem{formal}
+Jerry Chen (\texttt{CubeJerry}), \emph{Proof of OEIS A263660},
+Left to Solve, pull request 34589.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/34589}.
+Archived statement and proof are supplied with this collection.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{The finite transfer certificate}\label{app:table}
+The history column is written newest digit first. An empty successor list
+means that no digit can be appended. The initial state is row 0.
+\input{automaton-table}
+\end{document}

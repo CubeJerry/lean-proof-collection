@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Two recurrences for even Motzkin paths\\\large An explicit telescoping proof for OEIS A107587}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove two recurrences conjectured by R. J. Mathar for the number of
+Motzkin paths with an even number of up steps. The existing
+binomial--Catalan formula reduces the count to a finite hypergeometric
+sum. A rational certificate makes the recurrence of order four telescope,
+including its endpoints. Subtracting consecutive instances gives the
+recurrence of order five. The accepted Lean proof checks the parity
+reindexing, the certificate, and both identities for every permitted index.
+\end{abstract}
+
+\section{The sequence and the two identities}
+
+A Motzkin path of length $n$ starts at $(0,0)$, ends at $(n,0)$,
+uses steps $(1,0)$, $(1,1)$, and $(1,-1)$, and never passes below the
+horizontal axis. Let $a_n$ count those paths whose number of up steps
+is even, including the path consisting entirely of horizontal steps.
+The first values are
+\[
+ 1,1,1,1,3,11,31,71,155,379,\ldots.
+\]
+This is OEIS A107587, originally entered by Paul Barry. The current
+path interpretation and the even-index Catalan sum were developed in
+the later work of Gennady Eremin and Sergey Kirgizov~\cite{oeis,eremin}.
+
+Write $C_m=\frac{1}{m+1}\binom{2m}{m}$ for the Catalan numbers.
+A Motzkin path with $k$ up steps has $k$ down steps. Choosing the
+$2k$ nonhorizontal positions and then their Dyck path gives
+$\binom n{2k}C_k$ possibilities. Consequently
+\begin{equation}\label{eq:definition}
+ a_n=\sum_{k=0}^{\lfloor n/2\rfloor}
+       \binom n{2k}C_k\bigl((k+1)\bmod2\bigr)
+     =\sum_{j=0}^{n}\binom n{4j}C_{2j}.
+\end{equation}
+The first expression is the registered Lean definition. The second
+is Eremin's formula recorded in the OEIS entry on 19 January
+2021~\cite{oeis}. Terms with $4j>n$ are zero.
+
+For an arbitrary sequence $a$, define the following linear expressions:
+\begin{align}
+ P_n(a)={}&n(n-2)(n+2)a_n
+ -(2n-1)(2n^2-2n-3)a_{n-1}\notag\\
+ &+3(n-1)(2n^2-4n+1)a_{n-2}\notag\\
+ &-2(n-1)(n-2)(2n-3)a_{n-3}
+ -15(n-1)(n-2)(n-3)a_{n-4},\label{eq:p}\\[0.4em]
+ Q_n(a)={}&n(n+2)a_n+(-5n^2-n+3)a_{n-1}\notag\\
+ &+(10n^2-16n+3)a_{n-2}
+ +(-10n^2+34n-27)a_{n-3}\notag\\
+ &-(11n-5)(n-3)a_{n-4}
+ +15(n-3)(n-4)a_{n-5}.\label{eq:q}
+\end{align}
+
+\begin{theorem}\label{thm:recurrences}
+For the sequence in \eqref{eq:definition},
+\[
+ P_n(a)=0\quad(n\geq4),\qquad
+ Q_n(a)=0\quad(n\geq5).
+\]
+\end{theorem}
+
+These are Mathar's two conjectures dated 20 February 2015. The index
+bounds are the first indices for which every term in the corresponding
+identity is defined. Eremin reported checking the recurrences through
+index $800$ in 2021~\cite{oeis}. The proof below uses the finite sum
+\eqref{eq:definition} at arbitrary $n$.
+
+\section{The summand and its shifts}
+
+Put
+\[
+ F(n,j)=\binom n{4j}C_{2j}\qquad(n,j\geq0).
+\]
+When $4j\leq n$, the factorial expression is
+\begin{equation}\label{eq:factorial}
+ F(n,j)=\frac{n!}{(2j)!\,(2j+1)!\,(n-4j)!}.
+\end{equation}
+Define the rational factors
+\begin{align}
+ B(n,j)&=\frac{n-4j}{n},\label{eq:back}\\
+ S(n,j)&=\frac{(n-4j)(n-4j-1)(n-4j-2)(n-4j-3)}
+ {(2j+1)(2j+2)^2(2j+3)}.\label{eq:forward}
+\end{align}
+Factorial cancellation gives the multiplicative shift identities
+\begin{equation}\label{eq:shifts}
+ F(n-1,j)=F(n,j)B(n,j),\qquad
+ F(n,j+1)=F(n,j)S(n,j).
+\end{equation}
+The first identity holds for every $n\geq1$ and $j\geq0$; the second
+holds for every $n,j\geq0$.
+
+These statements remain valid at the boundary of the support. For the
+backward shift, $4j=n$ makes the numerator $n-4j$ zero, while
+$4j>n$ makes both summands zero. For the forward shift, if
+$4j\leq n<4j+4$, one of the four numerator factors in
+\eqref{eq:forward} vanishes. If $4j>n$, both summands are zero.
+This is why the proof uses multiplicative identities rather than
+dividing by a possibly zero value of $F$.
+
+Let $p_i(n)$ be the coefficient of $a_{n-i}$ in $P_n(a)$, so
+\[
+\begin{array}{ll}
+ p_0=n(n-2)(n+2),&
+ p_1=-(2n-1)(2n^2-2n-3),\\
+ p_2=3(n-1)(2n^2-4n+1),&
+ p_3=-2(n-1)(n-2)(2n-3),\\
+ p_4=-15(n-1)(n-2)(n-3).&
+\end{array}
+\]
+For $n\geq4$, repeated backward shifts give
+\begin{equation}\label{eq:repeated}
+ F(n-i,j)=F(n,j)
+   \prod_{s=0}^{i-1}\frac{n-s-4j}{n-s}
+ \qquad(0\leq i\leq4).
+\end{equation}
+All the denominators are positive. The product for $i=0$ is $1$.
+
+\section{The telescoping certificate}
+
+The certificate is
+\begin{equation}\label{eq:certificate}
+ R(n,j)=-\frac{64j^2(2j-1)(2j+1)}{n}.
+\end{equation}
+It satisfies the rational identity
+\begin{equation}\label{eq:rational}
+ S(n,j)R(n,j+1)-R(n,j)
+ =\sum_{i=0}^4p_i(n)
+    \prod_{s=0}^{i-1}\frac{n-s-4j}{n-s}
+ \qquad(n\geq4,\ j\geq0).
+\end{equation}
+Here is an explicit way to verify it. Set $z=n-4j$, and write
+$(z)_r=z(z-1)\cdots(z-r+1)$. The left side of
+\eqref{eq:rational} simplifies to
+\begin{equation}\label{eq:certsimplified}
+ \frac{16}{n}\bigl(4j^2(4j^2-1)-(z)_4\bigr)
+ =\frac{(n-z)^4-4(n-z)^2-16(z)_4}{n}.
+\end{equation}
+The cancellations use
+$(2j+2)^2=4(j+1)^2$ in $S(n,j)R(n,j+1)$.
+After multiplying the right side of \eqref{eq:rational} by $n$,
+its five terms are
+\begin{align*}
+ &n^2(n-2)(n+2)
+ -(2n-1)(2n^2-2n-3)z\\
+ &\hspace{1em}+3(2n^2-4n+1)(z)_2
+ -2(2n-3)(z)_3-15(z)_4.
+\end{align*}
+Expansion gives
+$(n-z)^4-4(n-z)^2-16(z)_4$, exactly the numerator in
+\eqref{eq:certsimplified}. This proves the certificate identity.
+
+Define $G_n(j)=F(n,j)R(n,j)$. Multiplying
+\eqref{eq:rational} by $F(n,j)$ and applying
+\eqref{eq:shifts} and \eqref{eq:repeated} yields
+\begin{equation}\label{eq:telescoper}
+ \sum_{i=0}^4p_i(n)F(n-i,j)=G_n(j+1)-G_n(j).
+\end{equation}
+This identity includes all $j$, even where $F(n,j)$ is zero.
+
+Sum \eqref{eq:telescoper} over $j=0,\ldots,n$.
+The right side is $G_n(n+1)-G_n(0)=0$: the first endpoint vanishes
+because $F(n,n+1)=0$, and the second because $R(n,0)=0$.
+For each $i$, support vanishing and \eqref{eq:definition} give
+\[
+ \sum_{j=0}^{n}F(n-i,j)
+ =\sum_{j=0}^{n-i}F(n-i,j)=a_{n-i}.
+\]
+The left side of the summed identity is therefore $P_n(a)$.
+We have proved $P_n(a)=0$ for every $n\geq4$.
+
+\section{The recurrence of order five}
+
+For every sequence $a$ and every $n\geq5$, the coefficient
+polynomials in \eqref{eq:p}--\eqref{eq:q} satisfy
+\begin{equation}\label{eq:difference}
+ P_n(a)-P_{n-1}(a)=(n-2)Q_n(a).
+\end{equation}
+This can be checked one coefficient at a time. If $q_i(n)$ is the
+coefficient of $a_{n-i}$ in $Q_n(a)$ and we extend $p_i=0$ outside
+$0\leq i\leq4$, the six checks are
+\[
+ p_i(n)-p_{i-1}(n-1)=(n-2)q_i(n)
+ \qquad(0\leq i\leq5).
+\]
+For example, the first is
+$n(n-2)(n+2)=(n-2)n(n+2)$; the last is
+$15(n-2)(n-3)(n-4)=(n-2)15(n-3)(n-4)$.
+Expanding the four middle coefficients gives the corresponding
+polynomials in \eqref{eq:q}.
+
+Both $P_n(a)$ and $P_{n-1}(a)$ vanish by the result just proved.
+Since $n-2>0$, \eqref{eq:difference} gives $Q_n(a)=0$.
+This completes the proof of Theorem~\ref{thm:recurrences}.
+\hfill$\square$
+
+\section{Formal proof and provenance}
+
+The accepted file \path{upstream/proofs/oeis-a107587.lean} contains
+the entire formal argument. Within namespace \texttt{OMA.T107587},
+\texttt{repr} proves the parity reindexing;
+\texttt{F\_factorial}, \texttt{backF}, and \texttt{rightF} prove the
+summand identities; \texttt{certQ} checks the rational certificate;
+\texttt{recurrence4\_generic} performs the finite telescoping; and
+\texttt{five\_of\_four} proves \eqref{eq:difference} and its
+consequence. The final theorem \texttt{OMA.solution} returns both
+identities over the integers, in the order required by the registered
+statement.
+
+The conjectured recurrences belong to Mathar. The binomial--Catalan
+description and Eremin's numerical checks are prior work, and Eremin's
+2021 paper develops the generating functions of the even and odd
+Motzkin components~\cite{oeis,eremin}. The present proof establishes
+the two exact recurrences through the displayed certificate and finite
+boundary calculation.
+
+The Lean statement credits \texttt{sntntHb}. The proof was submitted by
+\texttt{CubeJerry} in pull request 31271, which records Codex with
+GPT-6.2 Astra~\cite{pr}. This exposition was prepared with AI
+assistance and checked against that accepted source. The repository
+archives unchanged source files, their hashes, and the submission
+metadata.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{oeis}
+Paul Barry and the OEIS contributors,
+\emph{A107587: Number of Motzkin n-paths with an even number of up steps}.
+Includes recurrences conjectured by R. J. Mathar, 20 February 2015,
+and formulas and computational checks by Gennady Eremin, 2021.
+\url{https://oeis.org/A107587}.
+
+\bibitem{eremin}
+Gennady Eremin,
+\emph{Walking in the OEIS: From Motzkin numbers to Fibonacci numbers.
+The ``shadows'' of Motzkin numbers},
+arXiv:2108.10676, 24 August 2021, Sections 1--2.
+\url{https://doi.org/10.48550/arXiv.2108.10676}.
+
+\bibitem{pr}
+CubeJerry, \emph{Lean proof of the A107587 recurrence conjectures},
+Left to Solve pull request 31271, 28 November 2026.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/31271}.
+\end{thebibliography}
+\end{document}

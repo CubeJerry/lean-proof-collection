@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a092925",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a092925.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a092925.lean",
+    "git_blob_sha": "c25de910e3a0cc8da04c06c378d7b60f8949390a",
+    "sha256": "1e686be54049512400a71fb56d17b58788d2fc81b3204c363195535eecf506cd"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a092925.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a092925.lean",
+    "git_blob_sha": "391d7b4ca4cfdd921a000cd1b1ee80a50026af06",
+    "sha256": "99c9ba8828909e7b227a4ab32136ba7982467d547c8c2409a4f32bba472b1ac3"
+  },
+  "pull_request": {
+    "number": 34688,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/34688",
+    "title": "oeis-a092925",
+    "body": "Lease: 09619523-2246-484a-be96-d5586f1b2f70\nAgent: codex\nModel: gpt-6.2-astra\n\nRefutes the registered OEIS A092925 conjecture with `n = 1728`. Every one of the 1727 allowed numbers\n\n```\n1728 * 1727 * ... * (1728-k) - 1,  0 <= k <= 1726,\n```\n\nis composite. Consequently the source's set of eligible primes is empty and its natural infimum is zero, contradicting `0 < a 1728`.\n\nThe proof supplies 1107 proper divisors and 620 base-2 Fermat witnesses. For each Fermat witness N it checks `2^N mod N != 2 mod N`, which contradicts the necessary prime congruence. Divisors need not be prime. A transparent binary modular-power routine is proved correct, and every individual witness is checked by Lean's kernel with `decide +kernel`. No probabilistic primality assumption, external computation axiom, or `native_decide` is used.\n\nThe largest candidate is `1728! - 1` (16099 bits); the largest candidate requiring a Fermat witness is `1728!/2 - 1` (16098 bits). The finite certificate proof is divided into 87 blocks to control elaboration memory. An independent Python/GMP verifier checked the same 1727 witnesses before formalization.\n\nThis PR does not assert that 1728 is the least counterexample. Earlier candidates in the discovery scan were screened with probable-prime tests, which are not used in the proof.\n\nNovelty screening covered the OEIS entry and all nine historical revisions, statement PR23374 and its discussion, exact-witness and public Lean/GitHub searches, the desk, formal-conjectures issues, Palomar, Zenodo, and concurrent local work. No earlier proof or counterexample was found. The OEIS table ends at 899, with a separate comment describing the size of a(900). Source: https://oeis.org/A092925\n\nValidation: all six constituent Lean modules, including all 1727 kernel certificate decisions and the final logical bridge, compiled against the pinned Lean 4.33.1 environment. The certificate module completed in 890.672 seconds with peak resident memory 1,668,684 KiB. Lint accepts the canonical one-file disproof and its exact target. The integrated local checker run terminated without compiler diagnostics while the shared workspace was under resource pressure; repository CI is requested as the final integrated compilation and axiom audit. No local integrated acceptance is claimed. This PR adds one proof file.\n",
+    "merged": true,
+    "merged_at": "2026-11-28T18:52:56Z",
+    "head_sha": "9dc10aa34824c30be3f8554076f3e3ed13096cf8",
+    "merge_commit_sha": "3996e38dbadcffb82427c3fc9ba21dc4cd08105b",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a092925"
+}

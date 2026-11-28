@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Ternary words with a zero signed sum of squared differences\\[0.4em]\large Enumeration and generating function for OEIS A250271}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\hypersetup{pdftitle={Ternary words with a zero signed sum of squared differences},pdfauthor={Jerry Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A250271},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A250271}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a(n)$ count words $x_0\cdots x_n$ over $\{0,1,2\}$ for which signs can be assigned to the squared adjacent differences to make their sum zero. We prove Colin Barker's formula
+\[
+ a(n)=5\cdot3^{n-1}-n(2^n-2)\qquad(n\geq2)
+\]
+and the proposed rational generating function. A word is admissible exactly when its number of unit differences is even and either its number of differences of size two is even or it has at least four unit differences. This criterion permits a direct count. The accompanying Lean proof encodes the same criterion in a 36-state automaton and checks its transfer identities exactly.
+\end{abstract}
+
+\section{The signed-sum criterion}
+For $n\geq0$, call $x=(x_0,\ldots,x_n)\in\{0,1,2\}^{n+1}$ admissible if some $\varepsilon_1,\ldots,\varepsilon_n\in\{-1,1\}$ satisfy
+\[
+ \sum_{i=1}^{n}\varepsilon_i(x_i-x_{i-1})^2=0.
+\]
+Write $u$ for the number of adjacent differences of absolute value one and $v$ for the number of absolute value two. Differences of size zero do not affect the sum.
+
+\begin{lemma}\label{lem:criterion}
+A word is admissible if and only if
+\begin{equation}\label{eq:criterion}
+ u\equiv0\pmod2,\qquad v\equiv0\pmod2\ \text{or}\ u\geq4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $r$ of the unit squares and $s$ of the squares equal to four receive positive signs, the signed sum is $2r+8s-u-4v$. Thus we need
+\[
+ 2r+8s=u+4v,\qquad0\leq r\leq u,\quad0\leq s\leq v.
+\]
+The equation forces $u$ even. If $v$ is odd and $u<4$, then $u=0$ or $2$. Reduction modulo eight gives no permissible $r$ in either case.
+
+Conversely, if both $u$ and $v$ are even, choose $r=u/2$ and $s=v/2$. If $u\geq4$ is even and $v$ is odd, choose $r=(u-4)/2$ and $s=(v+1)/2$. The required inequalities and equation hold. Choosing subsets of the indicated sizes assigns the signs to the actual differences.
+\end{proof}
+
+\section{Counting the exceptional words}
+Classify a letter as even ($0$ or $2$) or odd ($1$). A unit difference occurs exactly when the class changes. Hence $u$ is even precisely when the first and last letters have the same class. For $n\geq1$, the number of words with even $u$ is
+\begin{equation}\label{eq:evenu}
+ (2^2+1^2)3^{n-1}=5\cdot3^{n-1}.
+\end{equation}
+By Lemma~\ref{lem:criterion}, the words to remove from this count have $v$ odd and $u=0$ or $2$.
+
+If $u=0$, either all letters are $1$, or all letters belong to $\{0,2\}$. Only the latter can have odd $v$. In a binary word over $\{0,2\}$, the number of changes is odd exactly when its endpoints differ. There are $2^n$ such words.
+
+Now suppose $u=2$. Let the two changes of class occur at edges $i<j$, where $1\leq i<j\leq n$, and put $k=j-i$. For each fixed $k$ there are $n-k$ choices of $(i,j)$.
+
+If both endpoints are odd, the word has one internal $\{0,2\}$ block of length $k$, with all other letters equal to $1$. For $k=1$ this gives no difference of size two. For $k\geq2$, exactly $2^{k-1}$ choices for the block have an odd number of changes. These exceptional words contribute
+\[
+ E_{\mathrm{odd}}=\sum_{k=2}^{n-1}(n-k)2^{k-1}.
+\]
+If both endpoints are even, the two outer $\{0,2\}$ blocks have total length $n-k+1$, and the intervening letters are all $1$. For $k=n-1$ both outer blocks have length one and $v=0$. Otherwise at least one outer block has an edge. Flipping its first letter pairs assignments of even and odd total $v$. Thus exactly half of the $2^{n-k+1}$ choices have odd $v$, contributing
+\[
+ E_{\mathrm{even}}=\sum_{k=1}^{n-2}(n-k)2^{n-k}.
+\]
+For $n\geq2$, the complete exceptional count is therefore
+\begin{align*}
+ E_n&=2^n+E_{\mathrm{odd}}+E_{\mathrm{even}}\\
+ &=2^n+\frac12\sum_{r=2}^{n-1}(n+r)2^r\\
+ &=2^n+\frac12\left(n(2^n-4)+(n-2)2^n\right)\\
+ &=n(2^n-2).
+\end{align*}
+Here empty sums have value zero, so the calculation includes $n=2$. Subtracting this from \eqref{eq:evenu} proves the formula conjectured in \cite{oeis}.
+
+\begin{theorem}\label{thm:count}
+The number of admissible ternary words of length $n+1$ is
+\[
+ a(1)=3,\qquad
+ a(n)=5\cdot3^{n-1}-n(2^n-2)\quad(n\geq2).
+\]
+\end{theorem}
+For $n=1$, admissibility forces the two letters to be equal, giving the three words $00,11,22$. The natural combinatorial value at $n=0$ is also three, but the OEIS entry starts at $n=1$ and its generating function omits that constant term.
+
+\section{The generating function}
+Let $F(x)=\sum_{n\geq1}a(n)x^n$. Summing Theorem~\ref{thm:count} gives
+\[
+ F(x)=\frac{5x}{1-3x}-\frac{2x}{(1-2x)^2}
+                  +\frac{2x}{(1-x)^2}-2x.
+\]
+The final correction replaces the value five that the general formula would give at $n=1$ by its actual value three. Putting the fractions over a common denominator yields
+\begin{equation}\label{eq:gf}
+ F(x)=\frac{x(3-16x+21x^2+24x^3-60x^4+24x^5)}
+             {(1-x)^2(1-2x)^2(1-3x)}.
+\end{equation}
+These manipulations hold in the ring of formal power series: every denominator has constant coefficient one and is therefore invertible. They require no assertion about analytic convergence.
+
+\section{The finite-state proof in Lean}
+The direct count above explains the same criterion used by the archived formal proof. That proof stores three pieces of information: the last letter, a six-valued encoding of $u$, and $v$ modulo two. The encoding records $u=0,1,2,3$ exactly, and thereafter distinguishes even from odd. There are $3\cdot6\cdot2=36$ states.
+
+On appending a letter, the machine updates the last letter and increments the appropriate difference count. Its acceptance condition is exactly \eqref{eq:criterion}. The proof establishes a bijection between words in the original definition and accepted paths. For the transfer operator $T$, five explicitly listed integer vectors $U,V,W,Z,Y$ satisfy
+\[
+ TU=U+V,\quad TV=V,\quad TW=2(W+Z),\quad TZ=2Z,\quad TY=3Y.
+\]
+The length-two path-count vector equals $U+W+Y$. Induction consequently gives the length-$(m+2)$ vector as
+\[
+ U+mV+2^m(W+mZ)+3^mY.
+\]
+The sums over the three initial states are $4,2,-8,-4,15$, respectively. Substitution gives Theorem~\ref{thm:count}. The declarations \texttt{signedSumZero\_iff}, \texttt{card\_accepted}, \texttt{count\_formula}, and \texttt{generating\_function} record these steps. The final \texttt{OMA.solution} proves both conjuncts of the registered target \cite{formal}.
+
+\section{Source and contribution record}
+R.H. Hardin supplied the sequence, and Colin Barker proposed the formula and generating function in November 2018 \cite{oeis}. The registered Lean statement was contributed by \texttt{VashaTS}. The accepted proof was developed and submitted under \texttt{CubeJerry} using Codex with \texttt{gpt-6.2-astra}. The pull request acknowledges \texttt{physbuzz}'s independently posted generating-function lemma while recording that the submitted implementation used the submitting team's independently completed code \cite{formal}. Jerry Chen prepared this exposition with AI assistance. The direct enumeration in Section~2 is an explanatory derivation from the formally proved sign criterion; the archived source uses the finite-state calculation described above.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} R.H. Hardin, \emph{OEIS A250271: Ternary arrays admitting a zero signed sum of squared adjacent differences}, with conjectures of Colin Barker, 12 November 2018. \url{https://oeis.org/A250271}.
+\bibitem{formal} CubeJerry, \emph{Lean proof of A250271}, Left to Solve, pull request 34993, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/34993}. Archived proof: \texttt{upstream/proofs/oeis-a250271.lean}; statement: \texttt{upstream/statements/oeis-a250271.lean}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a356995",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a356995.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a356995.lean",
+    "git_blob_sha": "c56b389bda3708c76269bd493b6bc9c01276f6c5",
+    "sha256": "45718cda5b49fbccec7a78b13ad9a010d5d61b8ee3afa7551ba15882d7f40e35"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a356995.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a356995.lean",
+    "git_blob_sha": "74b06fa0c4d28b4de7d8cf0849fd69f8338c9f5a",
+    "sha256": "6e0c8f1109fce6ce1c66de46ca825f0df9609ba37660119192a00f9117ac2fa7"
+  },
+  "pull_request": {
+    "number": 31971,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/31971",
+    "title": "oeis-a356995",
+    "body": "Lease: offline-ccc8e7b3460a40de9ab944589bedd9df\nAgent: codex\nModel: gpt-6.2-astra\n\nProblem: https://lefttosolve.com/p/oeis-a356995\n\nProves every clause of the existing statement: the ascending Fibonacci block, descending block, the following 1 + 2 F(k+1) zeros, and the nonzero next term that makes the zero-string length exact.\n\nThe proof first formalizes Peter Bala's known plateau/ramp description of A356988 (Notes on A356988, September 27, 2022: https://oeis.org/A356988/a356988.pdf). That base result is explicitly credited in the file. The new argument evaluates b(n), b(b(n)), and b(n-b(n)) on six adjacent Fibonacci intervals. The rising and falling pieces each use one interval calculation; the zero string splits into two cases. A finite-sum induction identifies the statement's blockStart with 2 F(k) + 4 F(k+1) + 1, and the first term of the next block proves maximality.\n\nNovelty check: the current OEIS entries, their edit histories, Bala's notes, the coordination brief, and existing PRs were checked before proof work. The known base theorem is not presented as new; no complete proof of this exact derived-sequence claim was found. The final pre-submission search found only the statement PR #3141.\n\nValidation: the complete argument compiled under the pinned Lean 4.33.1/Mathlib environment using a development copy of the statement with narrower imports and a byte-identical definition/theorem body. An explicit root-namespace target check passed. The final theorem's axiom audit reports only propext, Classical.choice, and Quot.sound; the project linter accepts the flattened one-file submission. The official local checker encountered an environment fault while building a full Mathlib statement import (before checking a proof), so canonical-import validation is left to this PR's standard CI checker. This is not a claim of a completed local tools/check.sh acceptance.\n\nThe lease was issued in degraded/offline mode; the proof does not depend on desk availability.",
+    "merged": true,
+    "merged_at": "2026-11-28T17:11:20Z",
+    "head_sha": "fceb51112ead511a707942f551442fb23e1494f3",
+    "merge_commit_sha": "9909f0fe613a27008eb485fc0135a31ecbdaee1d",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a356995"
+}

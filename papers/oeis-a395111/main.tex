@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Two questions about radical-constrained partitions\\[0.4em]\large A missing value and a density-zero theorem for OEIS A395111}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\hypersetup{pdftitle={Two questions about radical-constrained partitions},pdfauthor={Jerry Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A395111},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A395111}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A(n)$ count partitions of $n$ into distinct positive parts whose radicals sum to $\rad(n)$, and let $B(n)$ count partitions into distinct squarefree parts. The two sequences have different ranges: $A(44)=53$, whereas $B(n)\neq53$ for every $n$. We also prove that the integers $n$ for which $A(n)=1$ have natural density zero. These settle the two conjectures in Felix Huber's OEIS entry A395111 in opposite directions. The accepted Lean file contains both results, although its registered final declaration refutes their conjunction through the range counterexample.
+\end{abstract}
+
+\section{Definitions and the two conclusions}
+For $n>0$, let $\rad(n)$ be the product of the distinct prime divisors of $n$, and set $\rad(0)=0$. In particular $\rad(1)=1$. A partition into distinct parts is represented by a finite set of positive integers. Define
+\[
+ A(n)=\#\left\{S:\sum_{s\in S}s=n,\quad
+                    \sum_{s\in S}\rad(s)=\rad(n)\right\},
+\]
+and let $B(n)$ count such sets whose members are all squarefree, with only the first sum condition. The empty partition gives $A(0)=B(0)=1$.
+
+\begin{theorem}\label{thm:range}
+We have $A(44)=53$ and $53\notin\{B(n):n\geq0\}$. Consequently the ranges of A395111 and A087188 differ.
+\end{theorem}
+\begin{theorem}\label{thm:density}
+The set $\mathcal U=\{n\geq0:A(n)=1\}$ has natural density zero:
+\[
+ \lim_{N\to\infty}\frac{\#(\mathcal U\cap[0,N))}{N}=0.
+\]
+\end{theorem}
+The range equality and the density assertion were proposed as Conjectures 1 and 2 in \cite{oeis}. The first fails; the second holds.
+
+\section{The missing value 53}
+Write $R_L(n,s)$ for the number of distinct-part partitions with parts at most $L$, total $n$, and radical total $s$. Write $S_L(n)$ for the corresponding number with squarefree parts. Splitting according to whether the part $L$ is used gives
+\begin{align*}
+ R_L(n,s)&=R_{L-1}(n,s)
+   +\mathbf1_{L\leq n,\,\rad(L)\leq s}
+       R_{L-1}(n-L,s-\rad(L)),\\
+ S_L(n)&=S_{L-1}(n)
+   +\mathbf1_{L\leq n,\,L\text{ squarefree}}S_{L-1}(n-L).
+\end{align*}
+The initial conditions are $R_0(n,s)=\mathbf1_{n=s=0}$ and $S_0(n)=\mathbf1_{n=0}$. Thus $A(n)=R_n(n,\rad(n))$ and $B(n)=S_n(n)$.
+
+These recurrences give $R_{44}(44,22)=53$. They also give the following complete list up to $32$, with no occurrence of $53$:
+\input{small-values}
+It remains to rule out $53$ for all larger inputs. For the finite interval $33\leq n\leq70$, the same recurrence gives
+\begin{equation}\label{eq:base}
+ S_{18}(n)\geq54.
+\end{equation}
+This is a check of 38 coefficients of
+\[
+ \prod_{s\in\{1,2,3,5,6,7,10,11,13,14,15,17\}}(1+x^s).
+\]
+Its smallest coefficient in that interval is $54$, at $n=33$. The exact lists for all finite checks are included in \texttt{finite-certificates.json}; the Lean declarations \texttt{witness}, \texttt{small\_values}, and \texttt{base\_range} evaluate the defining recurrences in the kernel.
+
+\begin{lemma}\label{lem:many}
+For every $n\geq33$,
+\[
+ S_{\max(18,n-33)}(n)\geq54.
+\]
+\end{lemma}
+\begin{proof}
+Use strong induction on $n$. For $n\leq70$, apply \eqref{eq:base} and monotonicity in the allowed largest part.
+
+For $n\geq71$, set $L=\lfloor(n-33)/2\rfloor$. Bertrand's postulate supplies a prime $p$ with $L<p\leq2L$ \cite{bertrand}. Then $m=n-p$ satisfies $33\leq m<n$, and
+\[
+ \max(18,m-33)\leq p-1,\qquad p\leq n-33.
+\]
+By induction, there are at least 54 distinct squarefree-part partitions of $m$ using parts at most $p-1$. Adjoin the prime part $p$ to each. The new part is different from every old part, and removing it recovers the original partition. This is an injection into squarefree-part partitions of $n$ with parts at most $n-33$, proving the bound.
+\end{proof}
+Since $\max(18,n-33)\leq n$ for $n\geq33$, Lemma~\ref{lem:many} gives $B(n)\geq54$. Together with the finite initial list and $A(44)=53$, this proves Theorem~\ref{thm:range}.
+
+\section{Creating a second admissible partition}
+The one-part partition $\{n\}$ always contributes to $A(n)$ when $n>0$. To prove the density theorem, we construct a second partition for most integers.
+
+\begin{lemma}\label{lem:alternative}
+Suppose $q>0$, $m$ is squarefree, and $\gcd(q,m)=1$. If $m$ has a distinct-part partition $S$ such that every $s\in S$ is squarefree, coprime to $q$, and strictly smaller than $m$, then $A(qm)\geq2$.
+\end{lemma}
+\begin{proof}
+Scale every part by $q$. The resulting parts are distinct and sum to $qm$. Multiplicativity of the radical on coprime arguments gives
+\[
+ \sum_{s\in S}\rad(qs)
+ =\rad(q)\sum_{s\in S}s
+ =\rad(q)m=\rad(qm).
+\]
+Every scaled part is smaller than $qm$, so this partition differs from $\{qm\}$.
+\end{proof}
+
+For $K\geq1$, let
+\[
+ \mathcal E_K=\{n>0:\text{some }d>K\text{ satisfies }d^2\mid n\}.
+\]
+Counting multiples and using a telescoping comparison yields
+\begin{equation}\label{eq:squaretail}
+ \#(\mathcal E_K\cap[0,N))
+ \leq N\sum_{d>K}\frac1{d^2}
+ \leq\frac NK.
+\end{equation}
+Indeed $1/d^2\leq1/(d-1)-1/d$ for $d\geq2$.
+
+\section{A fixed squareful factor}
+Fix $q>0$ and consider
+\[
+ I_q=\{m\geq1:m\text{ squarefree},\ \gcd(q,m)=1,\ A(qm)=1\}.
+\]
+\begin{lemma}\label{lem:fixed}
+The set $I_q$ has density zero.
+\end{lemma}
+\begin{proof}
+Fix an integer $K\geq1$ and put $M=q(K!)^2$. There are infinitely many primes congruent to $1$ modulo $M$ \cite{primeone}. Choose $M$ distinct such primes, all greater than $q$, let $S$ be their set, and put $s=\sum_{p\in S}p$. Then $M\mid s$.
+
+Take $m\in I_q$ with $m>2s$. If $m-s$ were squarefree, then
+\[
+ m=\sum_{p\in S}p+(m-s)
+\]
+would satisfy Lemma~\ref{lem:alternative}. The remainder exceeds $s$, so it is different from every prime in $S$. Each part is positive and smaller than $m$. The primes in $S$ are coprime to $q$, and so is $m-s$, because $q\mid s$ and $\gcd(q,m)=1$. This would give $A(qm)\geq2$, a contradiction.
+
+Thus $m-s$ is not squarefree: some prime $p$ satisfies $p^2\mid m-s$. That prime must exceed $K$. Otherwise $p^2\mid(K!)^2\mid s$, whence $p^2\mid m$, contrary to the squarefreeness of $m$. Therefore $m-s\in\mathcal E_K$.
+
+The map $m\mapsto m-s$ is injective for $m>2s$ and decreases $m$. Equation \eqref{eq:squaretail} now implies
+\[
+ \#(I_q\cap[0,N))\leq2s+1+N/K.
+\]
+For fixed $K$, the term $2s+1$ is constant as $N$ grows. The upper density is at most $1/K$ for every $K$, proving the lemma.
+\end{proof}
+
+\section{Removing the fixed-factor restriction}
+\begin{lemma}\label{lem:split}
+If $n>0$ and $n\notin\mathcal E_K$, then
+\[
+ n=qm,\quad 1\leq q\leq K^3,\quad m\text{ squarefree},\quad\gcd(q,m)=1.
+\]
+\end{lemma}
+\begin{proof}
+Write $n=d^2b$ with $b$ squarefree. The exclusion of $\mathcal E_K$ implies $d\leq K$. Put $g=\gcd(b,d)$, $q=d^2g$, and $m=b/g$. Then $qm=n$ and $q\leq K^3$. Because $b$ is squarefree, dividing it by $g$ removes every prime that it shares with $d$. Hence $m$ is squarefree and coprime to $q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density}]
+Fix $K$. Every positive $n\in\mathcal U$ either lies in $\mathcal E_K$ or has a factorization from Lemma~\ref{lem:split}. In the latter case $m\in I_q$, so
+\[
+ \mathcal U\subseteq\{0\}\cup\mathcal E_K
+      \cup\bigcup_{q=1}^{K^3}\{qm:m\in I_q\}.
+\]
+Multiplying a density-zero set by a fixed positive integer preserves density zero. A finite union also has density zero. Lemma~\ref{lem:fixed} and \eqref{eq:squaretail} therefore bound the upper density of $\mathcal U$ by $1/K$. Letting $K$ increase proves the limit.
+\end{proof}
+
+\section{Formalization and provenance}
+The formal development first proves the recurrence-based results and then identifies each recurrence with the cardinality of the corresponding finite set of partitions. The declarations \texttt{radicalWays\_card} and \texttt{squareWays\_card} establish that bridge. The theorem \texttt{original\_partition\_results} combines the counterexample with the density-zero statement directly for those partition sets. The final \texttt{OMA.disproof} refutes the conjunction registered by Left to Solve; its status does not negate the separate theorem \texttt{density\_zero} \cite{formal}.
+
+Huber supplied the sequence and both conjectures \cite{oeis}. The auxiliary squarefree-part count is OEIS A087188 \cite{squarefree}. The proof uses Bertrand's postulate, existence of arbitrarily large primes congruent to one, and squarefree decomposition as supplied by Mathlib. The statement and accepted proof were submitted by \texttt{CubeJerry} with Codex; the pull request records the model declaration. Jerry Chen prepared this exposition with AI assistance. The elementary arguments above explain the accepted formal development and distinguish the two conjectures throughout.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{oeis} Felix Huber, \emph{A395111: Distinct-part partitions with prescribed radical sum}, The On-Line Encyclopedia of Integer Sequences, 15 April 2026. \url{https://oeis.org/A395111}.
+\bibitem{squarefree} The OEIS Foundation, \emph{A087188: Partitions into distinct squarefree parts}. \url{https://oeis.org/A087188}.
+\bibitem{formal} CubeJerry, \emph{Lean disproof and density theorem for A395111}, Left to Solve, pull request 26144, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/26144}. Archived source: \texttt{upstream/proofs/oeis-a395111.lean}.
+\bibitem{bertrand} The Mathlib contributors, \emph{Bertrand's postulate}. \href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Bertrand.lean}{Mathlib, revision \texttt{0df444a3}}.
+\bibitem{primeone} The Mathlib contributors, \emph{Primes congruent to one}. \href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/PrimesCongruentOne.lean}{Mathlib, revision \texttt{0df444a3}}.
+\end{thebibliography}
+\end{document}

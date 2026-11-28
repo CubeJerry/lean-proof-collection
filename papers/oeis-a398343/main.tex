@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Finite fibres of the radical-divisor quotient\\\large A proof of the conjecture in OEIS A398343}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every nonnegative integer $m$, there are only finitely many positive integers $n$ for which $\sum_{d\mid n}\rad(d)=m\rad(n)$. Factoring the divisor sum gives a product of factors $e+1/p$. A product bound controls exponents, a $2$-adic valuation controls primes occurring to the first power, and the componentwise ordering on integer tuples then gives finiteness. This proves the finite-occurrence conjecture in OEIS A398343.
+\end{abstract}
+
+\section{The quotient and the statement}
+For a positive integer $n$, let $\rad(n)$ be the product of its distinct prime divisors; in particular, $\rad(1)=1$. Define
+\[
+ R(n)=\frac{\sum_{d\mid n}\rad(d)}{\rad(n)}.
+\]
+OEIS A398342 lists the positive integers for which $R(n)$ is an integer. A398343 lists the corresponding values of $R(n)$. \v{Z}iga Pirc's conjecture in that entry asserts that every value occurs only finitely often \cite{oeis,inputs}.
+
+\begin{theorem}\label{thm:main}
+For every $m\in\mathbb N$, the set $\{n\geq1:R(n)=m\}$ is finite.
+\end{theorem}
+
+The proof treats the integers $n$ directly, so it does not depend on an implementation of the enumeration A398342. The case $m=0$ is empty, because the summand for $d=1$ is positive. We henceforth fix $m\geq1$.
+
+\section{Factoring the divisor sum}
+Write
+\[
+ n=\prod_{i=1}^r p_i^{e_i},\qquad e_i\geq1,
+\]
+with distinct primes $p_i$. Both the radical and its divisor sum are multiplicative. At a prime power,
+\[
+ \sum_{d\mid p^e}\rad(d)=1+ep.
+\]
+Consequently,
+\begin{equation}\label{eq:prod}
+ R(n)=\prod_{i=1}^r\left(e_i+\frac1{p_i}\right),
+ \qquad
+ \prod_{i=1}^r(e_ip_i+1)=m\prod_{i=1}^r p_i
+ \quad\text{if }R(n)=m.
+\end{equation}
+The empty product covers $n=1$. The factorisation also appears in Amiram Eldar's computational formula in the OEIS entry \cite{oeis}; the finiteness argument below starts from it.
+
+\begin{lemma}\label{lem:bounds}
+If $R(n)=m$, then every prime exponent is at most $m$, and
+\[
+ r\leq m+v_2(m)+2,
+\]
+where $v_2(m)$ is the exponent of $2$ in $m$.
+\end{lemma}
+\begin{proof}
+Equation \eqref{eq:prod} gives $\prod_i e_i\leq m$. Since every $e_i\geq1$, each exponent is at most $m$.
+
+Partition the prime divisors into those with $e_i\geq2$, those with $e_i=1$ and $p_i$ odd, and the possible remaining prime $2$. Let the first two classes have sizes $\ell$ and $t$. Then
+\[
+ 2^\ell\leq\prod_{e_i\geq2}e_i\leq\prod_i e_i\leq m,
+\]
+so in particular $\ell\leq m$.
+
+Each prime in the second class contributes an even factor $p_i+1$ to the left side of the integer identity in \eqref{eq:prod}. Thus
+\[
+ t\leq v_2\left(m\prod_i p_i\right)\leq v_2(m)+1,
+\]
+because the prime product is squarefree. Adding the possible prime $2$ gives the stated bound.
+\end{proof}
+
+The exponent bound alone would not bound $r$: arbitrarily many exponents might equal $1$. The parity argument bounds that remaining class.
+
+\section{An antichain argument}
+We use the following form of Dickson's lemma. Its short proof specifies the finiteness input in the formal argument.
+
+\begin{lemma}\label{lem:dickson}
+For a fixed nonnegative integer $r$, every subset of $\mathbb N^r$ whose distinct elements are incomparable in the componentwise order is finite.
+\end{lemma}
+\begin{proof}
+Every infinite sequence of natural numbers has an infinite nondecreasing subsequence. If one value occurs infinitely often, take those occurrences. Otherwise every bounded set contains only finitely many terms, and one can choose a strictly increasing subsequence successively.
+
+Given an infinite sequence of distinct points in $\mathbb N^r$, successively pass to an infinite nondecreasing subsequence in each of the $r$ coordinates. Two points in the resulting sequence are componentwise comparable. This contradicts the antichain assumption. For $r=0$, there is only the empty tuple.
+\end{proof}
+
+\begin{lemma}\label{lem:fixed}
+Fix $r$, a tuple of nonnegative integers $(e_1,\dots,e_r)$, and $m$. There are only finitely many tuples of positive integers $(q_1,\dots,q_r)$ satisfying
+\[
+ \prod_{i=1}^r\left(e_i+\frac1{q_i}\right)=m.
+\]
+\end{lemma}
+\begin{proof}
+Suppose two distinct solution tuples satisfy $q_i\leq q'_i$ for every $i$. Every factor is positive, each factor at $q'_i$ is at most its counterpart at $q_i$, and at least one is strictly smaller. Hence
+\[
+ \prod_i\left(e_i+\frac1{q'_i}\right)
+ <\prod_i\left(e_i+\frac1{q_i}\right),
+\]
+contrary to both products being $m$. The solution set is therefore an antichain. Apply Lemma~\ref{lem:dickson}.
+\end{proof}
+
+This lemma allows all positive integer tuples, including repeated or composite coordinates. Restricting its conclusion to distinct prime tuples requires no further argument.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:bounds} leaves finitely many choices for $r$ and for the exponent tuple: $r\leq m+v_2(m)+2$ and $1\leq e_i\leq m$. For each such choice, Lemma~\ref{lem:fixed} leaves finitely many prime tuples. Their products $\prod_i p_i^{e_i}$ form a finite set containing every solution $n$.
+\end{proof}
+
+The argument proves finiteness without giving an explicit upper bound for the largest prime in a fibre. No numerical search bound is part of the theorem.
+
+\section{Formal proof and provenance}
+The accepted Lean file is \texttt{upstream/proofs/oeis-a398343.lean}; the registered statement is archived under \texttt{upstream/statements}. The proof's main components are \texttt{sumrad\_prod}, \texttt{divisor\_bounds}, and \texttt{finite\_prime\_choices}. The last uses Mathlib's finite-antichain theorem for well-quasi-orders \cite{mathlib}. The final theorem is \texttt{OMA.solution}.
+
+The problem and its finite-occurrence conjecture come from the OEIS contributors. The formal statement and proof were submitted under \texttt{CubeJerry}; the proof pull request is \#29160 \cite{pr}. The submission records Codex with GPT-6 as the proof-development tool. This exposition was prepared with AI assistance from the accepted proof. The algebraic factorisation and the classical antichain lemma are credited separately from the proof of this specific finiteness claim.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} \v{Z}iga Pirc and the OEIS contributors, \emph{A398343}, with a computational factorisation by Amiram Eldar. \url{https://oeis.org/A398343}.
+\bibitem{inputs} The OEIS contributors, \emph{A398342: integers for which the radical-divisor quotient is integral}. \url{https://oeis.org/A398342}.
+\bibitem{mathlib} The Mathlib contributors, \emph{Well-quasi-orders}, revision \texttt{0df444a3}. \url{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Order/WellQuasiOrder.lean}.
+\bibitem{pr} CubeJerry, \emph{Lean proof of A398343}, Left to Solve pull request \#29160, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/29160}.
+\end{thebibliography}
+\end{document}

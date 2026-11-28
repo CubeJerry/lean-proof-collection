@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Consecutive integers reaching zero under an alternating digit map\\\large A proof of the conjecture in OEIS A345680}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a nonnegative integer $n$, form the alternating sum of the squares of its decimal digits and take its absolute value. We prove that every finite set of nonnegative integers has a common nonnegative translate whose elements eventually reach zero under iteration of this map. Arbitrarily long runs of consecutive terms of A345680 follow. The proof combines additive two-digit prefixes with a finite certificate that merges every distance below $100$.
+\end{abstract}
+
+\section{The map and the stronger statement}
+Write $n=\sum_{i\geq0}d_i10^i$, with $0\leq d_i\leq9$. Define
+\[
+ g(n)=\sum_{i\geq0}(-1)^i d_i^2,\qquad F(n)=|g(n)|.
+\]
+Thus the least significant digit has positive sign. Reversing the sign convention changes $g(n)$ by at most a sign and leaves $F(n)$ unchanged. Call $n$ a \emph{zero-reaching integer} if $F^j(n)=0$ for some $j\geq0$. These integers form OEIS A345680, whose conjecture asks for arbitrarily long consecutive runs \cite{oeis}.
+
+For a finite set $T\subseteq\mathbb N$, write $\mathcal G(T)$ if there exists $m\geq0$ such that every $m+x$, $x\in T$, is zero-reaching.
+
+\begin{theorem}\label{thm:all}
+Every finite subset $T\subseteq\mathbb N$ satisfies $\mathcal G(T)$. Consequently, for every $L\geq0$ there is $m\geq0$ such that $m,m+1,\dots,m+L-1$ are all zero-reaching.
+\end{theorem}
+
+The consequence follows by taking $T=\{0,\dots,L-1\}$. The value $0$ is a fixed point, so allowing different iteration counts for different elements is harmless: their maximum is a common successful count.
+
+\section{Prefixes with arbitrary signed weights}
+Two decimal digits form one base-$100$ block. For $0\leq r<100$,
+\begin{equation}\label{eq:block}
+ g(100q+r)=g(q)+(r\bmod10)^2-\lfloor r/10\rfloor^2.
+\end{equation}
+Applying this repeatedly gives
+\begin{equation}\label{eq:concat}
+ g(p100^k+x)=g(p)+g(x)\qquad(0\leq x<100^k).
+\end{equation}
+Leading zero blocks contribute zero. The block $01$ has weight $1$, and the block $10$ has weight $-1$. Concatenating copies proves
+\begin{equation}\label{eq:surj}
+ \text{for every }z\in\mathbb Z\text{ there is }p\in\mathbb N\text{ with }g(p)=z.
+\end{equation}
+In particular, a singleton $\{x\}$ is good: choose $k$ with $x<100^k$ and choose a prefix of weight $-g(x)$. Then $F(p100^k+x)=0$.
+
+\begin{lemma}[Lifting a good image]\label{lem:lift}
+Fix a finite set $T$, a nonnegative integer $s$, and an integer $C$ such that $C+g(x+s)\geq0$ for every $x\in T$. Set
+\[
+ H(x)=C+g(x+s)\in\mathbb N.
+\]
+If $\mathcal G(H(T))$, then $\mathcal G(T)$.
+\end{lemma}
+\begin{proof}
+Choose $m$ witnessing $\mathcal G(H(T))$. Choose $k$ large enough that $x+s<100^k$ for every $x\in T$, and choose $p$ with $g(p)=m+C$. Then
+\[
+ g(p100^k+s+x)=m+C+g(s+x)=m+H(x)\geq0.
+\]
+Consequently $F(p100^k+s+x)=m+H(x)$, which eventually reaches zero. The single translation $p100^k+s$ works for all $x\in T$.
+\end{proof}
+
+\section{Controlling a pair's distance}
+For $c,d\geq0$, put
+\[
+ \delta(c,d)=|g(c+d)-g(c)|.
+\]
+Let $a,b$ be any two elements of a finite set $T$, and let $d=|a-b|$. Given $c$, choose $k$ sufficiently large and translate both elements so that the smaller becomes $100^k+c$ and the larger becomes $100^k+c+d$. By \eqref{eq:concat}, their signed images differ in absolute value by $\delta(c,d)$.
+
+Choose $C\geq0$ large enough that $C+g(x+s)\geq0$ for all $x\in T$. The map $H(x)=C+g(x+s)$ therefore has both properties
+\begin{equation}\label{eq:step}
+ |H(a)-H(b)|=\delta(c,d),\qquad
+ \mathcal G(H(T))\Longrightarrow\mathcal G(T).
+\end{equation}
+The second property is Lemma~\ref{lem:lift}. The choice of $C$ has no effect on pairwise differences.
+
+\begin{lemma}\label{lem:contract}
+For every $d\geq100$, $\delta(0,d)<d$.
+\end{lemma}
+\begin{proof}
+The digit inequalities $d_i^2\leq9d_i$ give
+\[
+ |g(n)|\leq\sum_i d_i^2\leq9\sum_i d_i\leq9n.
+\]
+Write $d=100q+r$, where $0\leq r<100$ and $q\geq1$. Equation \eqref{eq:block} gives
+\[
+ \delta(0,d)=|g(d)|\leq81+|g(q)|\leq81+9q<100q\leq d.
+\]
+The strict inequality holds already at $q=1$ and remains strict as $q$ increases.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+For each $0\leq d<100$, there are nonnegative integers $c_1(d),c_2(d)$ such that
+\[
+ \delta\bigl(c_2(d),\delta(c_1(d),d)\bigr)=0.
+\]
+\end{lemma}
+\begin{proof}
+Appendix~\ref{sec:table} gives all $100$ pairs. Substitution into the decimal-digit definition verifies the displayed equality for each row. For example, at $d=1$ the pair is $(5,0)$: $g(6)-g(5)=11$ and $g(11)=0$. At $d=2$ the pair is $(5,30)$: the first difference is $49-25=24$, while $g(54)=16-25=-9=g(30)$.
+
+The Lean lemma \texttt{small\_merge\_check} verifies the complete table with kernel reduction. It is an exhaustive finite identity check; no assumption about untested distances enters this lemma.
+\end{proof}
+
+\section{Merging and induction on the finite set}
+\begin{lemma}\label{lem:reduce}
+If a finite set $T$ has at least two elements, there is a finite set $U$ with $|U|<|T|$ such that $\mathcal G(U)$ implies $\mathcal G(T)$.
+\end{lemma}
+\begin{proof}
+Choose distinct $a,b\in T$ and use strong induction on $d=|a-b|$, allowing the finite set and its selected pair to vary in the induction hypothesis.
+
+If $d<100$, apply the transformations \eqref{eq:step} with the two offsets in Lemma~\ref{lem:small}, first to $T$ and then to its image. The two selected points have distance zero after the second transformation, so their images coincide. The composite image has strictly fewer elements than $T$. Goodness lifts backwards through both transformations.
+
+If $d\geq100$, apply \eqref{eq:step} with $c=0$. Lemma~\ref{lem:contract} makes the selected distance smaller. If the two images already coincide, cardinality drops immediately. Otherwise apply the induction hypothesis to that smaller distance in the image set. Images cannot increase the cardinality of a finite set, so the eventual decrease is also strict relative to $T$. Goodness again lifts through the composition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Induct on $|T|$. The empty set is good, and the singleton case was proved using a cancelling prefix. For $|T|\geq2$, Lemma~\ref{lem:reduce} supplies a smaller set $U$. The induction hypothesis gives $\mathcal G(U)$, and the lifting implication gives $\mathcal G(T)$.
+\end{proof}
+
+\section{Related constructions and formal proof}
+Long consecutive runs under digit iteration have been studied for happy numbers and more general digit maps. Chase proves such results for nonnegative additive digit maps satisfying explicit arithmetic hypotheses \cite{chase}. Grundman uses goodness of finite sets and backward lifting in the setting of negative-base happy numbers \cite{grundman}. Here the base-$100$ block weights can be negative, and the weight of the block $99$ is zero. Those hypotheses do not directly give the theorem above. The signed-prefix construction and the displayed merging certificate establish the needed properties for this map.
+
+The accepted proof, \texttt{upstream/proofs/oeis-a345680.lean}, defines \texttt{g}, \texttt{delta}, and \texttt{Good}. The lemmas \texttt{g\_concat}, \texttt{g\_surjective}, and \texttt{good\_of\_image\_of\_digits} implement the prefix and lifting arguments. The abstract finite-set argument is \texttt{A345680Synchronize.all\_good}; \texttt{OMA.solution} applies it to a finite interval.
+
+The Lean statement credits \texttt{rpabani}. The proof was submitted by \texttt{CubeJerry} in pull request \#32901, which records Codex with GPT-6.2 Astra and states that the argument and code were developed independently of the related papers \cite{pr}. This exposition was prepared with AI assistance from that accepted proof. The related finite-set constructions are cited for their mathematical antecedents.
+
+\appendix
+\section{The two-offset certificate}\label{sec:table}
+Each group of three columns records $(d,c_1(d),c_2(d))$. All entries are nonnegative integers. The certificate asserts exactly the identity in Lemma~\ref{lem:small}.
+\input{certificate-table}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} The OEIS contributors, \emph{A345680}. \url{https://oeis.org/A345680}.
+\bibitem{chase} Zachary Chase, \emph{On the iterates of digit maps}, Integers \textbf{18} (2018), paper A86. \url{https://math.colgate.edu/~integers/s86/s86.pdf}.
+\bibitem{grundman} Helen G. Grundman, \emph{Closing an open problem on negative base happy numbers}, The Fibonacci Quarterly \textbf{62}, no.~2 (2024), 125--129. \url{https://www.mathstat.dal.ca/FQ/Papers/62-2/grundman11162023.pdf}.
+\bibitem{pr} CubeJerry, \emph{Lean proof of A345680}, Left to Solve pull request \#32901, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/32901}.
+\end{thebibliography}
+\end{document}

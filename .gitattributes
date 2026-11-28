@@ -1,0 +1,12 @@
+# Do not change the line endings of archived, accepted source files.
+upstream/** -text
+*.lean -text
+*.pdf binary
+*.py text eol=lf
+*.sh text eol=lf
+*.tex text eol=lf
+*.sty text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf

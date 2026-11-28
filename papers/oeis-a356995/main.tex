@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Fibonacci blocks and exact zero runs in A356995}
+\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sequence A356995 is obtained from the nested recurrence A356988 by $a(n)=b(n)-b(b(n))-b(n-b(n))$. Starting at $n=7$, its nonzero blocks rise from $1$ to a Fibonacci number and fall back to $1$. We prove that the block with peak $F_k$ is followed by exactly $1+2F_{k+1}$ zeros. The proof uses Peter Bala's established plateau-and-ramp description of the underlying sequence and evaluates the three terms on explicit intervals.
+\end{abstract}
+
+\section{The sequences and the theorem}
+Let $F_0=0$, $F_1=1$, and $F_{k+2}=F_{k+1}+F_k$. Write $b$ for A356988, defined by $b(1)=1$ and
+\begin{equation}\label{eq:rec}
+ b(n)=n-b^{\circ2}\bigl(n-b^{\circ3}(n-1)\bigr)\qquad(n\geq2).
+\end{equation}
+Here superscripts denote functional iteration. An induction gives $1\leq b(n)<n$ for $n\geq2$, so all arguments on the right have already been defined. The value $b(0)$ is irrelevant.
+
+For $n\geq3$, define the integer-valued sequence
+\[
+ a(n)=b(n)-b(b(n))-b(n-b(n)).
+\]
+The subtraction in this definition is ordinary integer subtraction. It does not replace negative values by zero.
+
+Set
+\[
+ S_k=2F_k+4F_{k+1}+1,\qquad Z_k=4F_k+4F_{k+1}\quad(k\geq1).
+\]
+\begin{theorem}\label{thm:blocks}
+For every $k\geq1$, writing $u=F_k$ and $v=F_{k+1}$, one has
+\begin{align*}
+ a(S_k+j)&=j+1&& (0\leq j<u),\\
+ a(S_k+u-1+j)&=u-j&& (0\leq j<u),\\
+ a(Z_k+j)&=0&& (0\leq j\leq2v),\\
+ a(Z_k+2v+1)&=1.
+\end{align*}
+The two nonzero formulas share their peak. Thus the nonzero block has $2F_k-1$ terms, followed by exactly $1+2F_{k+1}$ zeros.
+\end{theorem}
+
+This is the zero-run conjecture recorded in A356995 \cite{oeis}. The first block starts at $S_1=7$.
+
+\section{The known structure of the underlying sequence}
+Bala proved the plateau-and-ramp structure of A356988 in 2022 \cite{bala}. In indices convenient for the formal proof, the needed identities are
+\begin{align}
+ b(F_{r+3}+F_{r+1}+j)&=F_{r+3}&& (0\leq j\leq F_r),\label{eq:plateau}\\
+ b(F_{r+4}+j)&=F_{r+3}+j&& (0\leq j\leq F_{r+2}),\label{eq:ramp}
+\end{align}
+for $r\geq0$, together with the initial values $b(2)=1$, $b(3)=2$. These formulas determine the constant stretches and the intervening stretches of slope one.
+
+The Lean proof derives \eqref{eq:plateau}--\eqref{eq:ramp} from \eqref{eq:rec}, rather than assuming them. Its induction establishes a new plateau and then a new ramp; the ramp splits at the boundaries of the earlier plateaus. This part formalises Bala's existing theorem. We use that theorem as the starting point of the following calculation.
+
+Fix $k\geq1$ and put $u=F_k$, $v=F_{k+1}$, so $1\leq u\leq v$. The Fibonacci recurrence converts the required instances of \eqref{eq:plateau}--\eqref{eq:ramp} into the following six formulas:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Argument & Range & Value of $b$\\
+\midrule
+$u+v+j$ & $0\leq j\leq u$ & $v+j$\\
+$2u+v+j$ & $0\leq j\leq v-u$ & $u+v$\\
+$u+3v+j$ & $0\leq j\leq u$ & $u+2v$\\
+$2u+3v+j$ & $0\leq j\leq u+v$ & $u+2v+j$\\
+$3u+4v+j$ & $0\leq j\leq v$ & $2u+3v$\\
+$3u+5v+j$ & $0\leq j\leq u+2v$ & $2u+3v+j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the first row is the ramp ending at $2u+v$; at $k=1$ it is checked by $b(2)=1$ and $b(3)=2$. All later cases follow from \eqref{eq:ramp} after shifting the Fibonacci index.
+
+\section{Evaluating the derived sequence}
+\begin{proof}[Proof of Theorem~\ref{thm:blocks}]
+For the ascending part, set $n=2u+4v+1+j$ with $0\leq j<u$. The fourth, third, and first rows of the table give
+\begin{align*}
+ b(n)&=u+3v+1+j,\\
+ b(b(n))&=u+2v,\\
+ n-b(n)&=u+v,\qquad b(n-b(n))=v.
+\end{align*}
+Subtracting gives $a(n)=j+1$.
+
+For the descending part, set $n=3u+4v+j$, where $0\leq j<u$. The fifth, fourth, and first rows give
+\[
+ b(n)=2u+3v,\quad b(b(n))=u+2v,\quad
+ b(n-b(n))=b(u+v+j)=v+j.
+\]
+Thus $a(n)=u-j$.
+
+For the zero run, write $n=4u+4v+j$, with $0\leq j\leq2v$. There are two cases. If $j\leq v-u$, then
+\[
+ b(n)=2u+3v,\quad b(b(n))=u+2v,\quad
+ b(n-b(n))=b(2u+v+j)=u+v.
+\]
+Their difference is zero.
+
+If $j>v-u$, put $t=u+j-v$. Then $0<t\leq u+v$, and $n=3u+5v+t$. The sixth and fourth rows give
+\[
+ b(n)=2u+3v+t,\qquad b(b(n))=u+2v+t.
+\]
+Also $n-b(n)=u+2v$, whose value under $b$ is $u+v$ by the second row with offset $v-u$. Again the difference is zero.
+
+Finally,
+\[
+ S_{k+1}=2v+4(u+v)+1=Z_k+2v+1.
+\]
+The ascending formula for $k+1$ shows that this next term is $1$. The descending formula shows that the term immediately before $Z_k$ is also $1$. Therefore the intervening run consists of exactly $2v+1$ zeros.
+\end{proof}
+
+\section{Successive blocks and the formal target}
+The identity
+\[
+ S_{k+1}-S_k=2F_k+2F_{k+1}
+ =(2F_k-1)+(1+2F_{k+1})
+\]
+shows that each block starts immediately after the preceding zero run. Since $S_1=7$, induction gives
+\[
+ S_k=7+\sum_{i=1}^{k-1}\bigl((2F_i-1)+(1+2F_{i+1})\bigr).
+\]
+This is the definition \texttt{blockStart} in the registered Lean statement. The proof establishes its closed form in \texttt{block\_start}, derives the interval calculations in \texttt{linear\_shapes}, and combines them in \texttt{OMA.solution}.
+
+The accepted file is \texttt{upstream/proofs/oeis-a356995.lean}. It proves the result for every function $b:\mathbb N\to\mathbb N$ satisfying the initial condition and \eqref{eq:rec}. This quantification avoids adding an unproved closed-form description as a hypothesis.
+
+\section{Provenance}
+Peter Bala supplied both the underlying sequence theorem and the conjectural description of the derived sequence \cite{bala,oeis}. The Lean statement credits \texttt{alexandreeberhardt}. The formal proof was submitted by \texttt{CubeJerry} in pull request \#31971, with Codex and GPT-6.2 Astra recorded as the tools used \cite{pr}. This exposition was prepared with AI assistance from that accepted proof. The contribution described here is the exact derived-sequence block evaluation; the plateau-and-ramp theorem for $b$ is Bala's prior result.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} Peter Bala and the OEIS contributors, \emph{A356995}. \url{https://oeis.org/A356995}.
+\bibitem{bala} Peter Bala, \emph{Notes on A356988}, 27 September 2022. \url{https://oeis.org/A356988/a356988.pdf}.
+\bibitem{base} Peter Bala and the OEIS contributors, \emph{A356988}. \url{https://oeis.org/A356988}.
+\bibitem{pr} CubeJerry, \emph{Lean proof of A356995}, Left to Solve pull request \#31971, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/31971}.
+\end{thebibliography}
+\end{document}
