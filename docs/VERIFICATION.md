@@ -16,8 +16,13 @@ python3 scripts/check_lean.py --build
 
 `make check` runs the preparation and final command. Run `lake exe cache get`
 once beforehand to download the compiled Mathlib cache. The check script builds
-one proof at a time to limit memory use. A proof may still require several
-minutes and substantial RAM.
+one proof at a time to limit memory use. The Lake configuration also passes
+`-j1` and sets `Elab.async` to `false`; the standalone audit uses the same
+settings. This keeps the many kernel-checked certificate lemmas in A092925
+from elaborating concurrently and limits the memory consumed by parallel work.
+It does not change the archived source or the allowed axioms. A proof may still
+require several minutes and substantial RAM. Audit reports identify this
+configuration as the `serial-elaboration` phase.
 
 To check one result:
 

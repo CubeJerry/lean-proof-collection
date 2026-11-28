@@ -136,7 +136,7 @@ def audit(problem_id: str, statement: Path, proof: Path, build: bool, timeout: i
         f"import {module}\n\n"
         f"example : {target} := _root_.{theorem}\n"
         f"#print axioms _root_.{theorem}\n", encoding="utf-8")
-    result = run(["lake", "env", "lean", str(check_file.relative_to(ROOT))], timeout,
+    result = run(["lake", "env", "lean", "-j1", "-DElab.async=false", str(check_file.relative_to(ROOT))], timeout,
                  directory / f"{problem_id}.audit.log")
     if result.returncode:
         raise ValueError(f"{problem_id}: target/audit compilation failed\n{result.stdout[-8000:]}")
@@ -175,6 +175,9 @@ def main() -> int:
         temporary.write_text(json.dumps({
             "checked_at": datetime.now(timezone.utc).isoformat(),
             "allowed_axioms": sorted(ALLOWED_AXIOMS),
+            "verification_phase": "serial-elaboration",
+            "compiler_threads": 1,
+            "asynchronous_elaboration": False,
             "scope": "selected" if args.ids else "all",
             "requested_ids": args.ids or None,
             "status": state, "current": current, "results": results,
