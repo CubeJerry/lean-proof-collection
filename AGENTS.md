@@ -35,6 +35,14 @@ Preserve source bytes. The current collection pins Lean 4.33.1, Mathlib `0df444a
 - Record AI assistance exactly as disclosed in the accepted PR (agent and model); note that the exposition is AI-assisted. Keep original credit headers unchanged.
 - Use the existing mathematical style (`papers/proofcollection.sty`). Apply [no-ai-slop](https://github.com/petergyang/no-ai-slop/blob/main/skills/no-ai-slop/SKILL.md): concrete prose, no promotional claims, no generic filler or unnecessary decoration. Do not alter mathematical content for style.
 
+### Length and counterexamples
+
+- Match the length of each note to its mathematical substance, not to the size, runtime, or complexity of the Lean implementation. A complete proof can be brief; do not impose a minimum page count, abstract, or section structure.
+- For a direct counterexample, aim for a one-page note whenever the statement, exact witness, decisive verification, attribution, and references fit. State why the witness violates the conjecture, including any required hypotheses. Cite or link complete certificate data and reproducible verification rather than printing long tables or explaining routine computation. Do not turn elementary facts such as the proper-divisor test or Fermat's little theorem into separate lemmas.
+- Keep genuine mathematical insight about discovery: algebraic reductions, constructions, structural constraints, or search-space reductions that explain why a witness exists or how it was found. Include a discovery account only when supported by the original proof or search record; never invent a backstory. A longer note is justified when this material or the mathematical certification itself is substantial.
+- Omit Lean-specific implementation narration (tactics, recursion fuel, batching, evaluator internals, generic repeated squaring, routine casts or bookkeeping), unless a detail is indispensable to the mathematical argument. Keep implementation and performance details in the code, companion data, README or validation records.
+- Use [A092925](papers/oeis-a092925/main.pdf) as the model for a short computational counterexample with external certificates. [A294074](papers/oeis-a294074/main.pdf) is an example where additional length is justified by the mathematical reduction of the discovery search to divisors of a fixed integer and the nontrivial primality certificate. Preserve such explanatory substance, without padding.
+
 ## Update the index and evidence together
 
 1. Add the new entries to `catalogue.json` in sorted canonical-ID order, with all paths, proof/statement declarations, credits, AI disclosure, verdict, and any scope notes.

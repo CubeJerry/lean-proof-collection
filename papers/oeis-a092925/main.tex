@@ -1,124 +1,51 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
-\title{A zero in the falling-product prime sequence\\[0.4em]\large A certified counterexample to OEIS A092925}
+\title{A zero in the falling-product prime sequence\\[0.4em]\large OEIS A092925}
 \author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
 \begin{document}
 \maketitle
-\begin{abstract}
-For $n\geq3$, let $a(n)$ be the smallest prime among the integers $n(n-1)\cdots(n-k)-1$, where $0\leq k\leq n-2$, and set $a(n)=0$ if none is prime. We prove $a(1728)=0$, refuting the conjecture that every term of OEIS A092925 is positive. The proof checks all $1727$ candidates: $1107$ have a supplied proper divisor, and the remaining $620$ fail Fermat's congruence at base $2$. The complete certificate is retained both in Lean and as a machine-readable table accompanying this note.
-\end{abstract}
 
-\section{The precise claim}
-Amarnath Murthy introduced A092925 in 2004 and conjectured that the sequence has no zero term~\cite{oeis}. Define
+For $n\geq3$, let $a(n)$ be the smallest prime among
 \[
- P_{n,k}=\prod_{j=0}^{k}(n-j),\qquad N_{n,k}=P_{n,k}-1
- \quad(0\leq k\leq n-2).
+ n(n-1)\cdots(n-k)-1,\qquad 0\leq k\leq n-2,
 \]
-The first candidate is $n-1$; the last is $n!-1$. Including a final factor $1$ would repeat the last candidate. The convention in the formal statement therefore includes each falling-product prefix once, down to the factor $2$.
+with $a(n)=0$ if none is prime. Amarnath Murthy conjectured that
+$a(n)>0$ for every $n\geq3$~\cite{oeis}.
 
-\begin{theorem}\label{thm:main}
-For every $k\in\{0,\ldots,1726\}$, the integer
-\[
- N_k:=N_{1728,k}=1728\cdot1727\cdots(1728-k)-1
-\]
-is composite. Consequently $a(1728)=0$.
-\end{theorem}
+\textbf{Counterexample.} $a(1728)=0$.
 
-The theorem does not assert that $1728$ is the least zero. A first zero would require separate primality certificates for an eligible candidate at every earlier index.
-
-\section{Two compositeness certificates}
-\begin{lemma}[Proper-divisor certificate]\label{lem:factor}
-If $1<d<N$ and $N\equiv0\pmod d$, then $N$ is composite.
-\end{lemma}
 \begin{proof}
-A prime has no positive divisors other than $1$ and itself. The displayed inequalities exclude both possibilities for $d$.
-\end{proof}
-The certificate does not require $d$ itself to be prime.
-
-\begin{lemma}[Fermat certificate]\label{lem:fermat}
-If $N>1$ and $2^N\not\equiv2\pmod N$, then $N$ is composite.
-\end{lemma}
-\begin{proof}
-Fermat's little theorem gives $b^q\equiv b\pmod q$ for every prime $q$ and every integer $b$. Apply its contrapositive with $b=2$.
-\end{proof}
-Failure of this congruence is an unconditional compositeness certificate. Passing the congruence would not establish primality; no such inference is used here.
-
-\section{The finite certificate}
-The certificate is a list $(d_0,\ldots,d_{1726})$ of nonnegative integers. A positive value $d_k$ supplies a proper divisor of $N_k$. A zero requests the test in Lemma~\ref{lem:fermat}. For each index the checker verifies
-\begin{equation}\label{eq:checks}
- \begin{cases}
- 1<d_k<N_k\text{ and }N_k\bmod d_k=0,&d_k>0,\\
- 2^{N_k}\bmod N_k\ne 2\bmod N_k,&d_k=0.
- \end{cases}
-\end{equation}
-Every candidate satisfies $N_k\geq1727>1$.
-
-\begin{center}
-\begin{tabular}{lr}
-\toprule
-Certificate statistic & Value\\
-\midrule
-Candidate indices & $0,\ldots,1726$\\
-Proper-divisor certificates & $1107$\\
-Base-$2$ Fermat certificates & $620$\\
-Largest supplied divisor & $98506867$\\
-Bit length of $1728!-1$ & $16099$\\
-Bit length of $1728!/2-1$ & $16098$\\
-\bottomrule
-\end{tabular}
-\end{center}
-For example, the initial divisor entries are
+For each $0\leq k\leq1726$, put $N_k=1728\cdot1727\cdots(1728-k)-1$.
+All $1727$ candidates exceed one. The accompanying certificate assigns an
+integer $d_k\geq0$ to each candidate. Exact arithmetic verifies
 \[
- (d_0,d_1,d_2,d_3,d_4,d_5)=(11,5,5,127,181,17).
-\]
-The first Fermat certificate occurs at $k=14$. At the other endpoint, $d_{1726}=4457$ divides $1728!-1$; the preceding candidate $1728!/2-1$ uses a Fermat certificate.
-
-The complete list appears as the definition \texttt{A092925Certificate.certificates} in the archived Lean proof~\cite{proof}. The companion \path{certificates.csv} contains exactly the same $1727$ entries, with columns \texttt{k} and \texttt{divisor\_or\_zero}. The script \path{verify_certificates.py} checks that the table agrees with the Lean list, verifies the index range, and evaluates every test in~\eqref{eq:checks} using exact integer arithmetic. It uses Python's integer arithmetic, or GMP when \texttt{gmpy2} is installed; neither backend uses a probable-prime test.
-
-\section{Why the checker proves the theorem}
-\subsection{Computing the candidates without omissions}
-Start with $P=1$. At step $k$, replace $P$ by $P(1728-k)$ and test $P-1$ using $d_k$. Induction gives $P=P_{1728,k}$ after this update. Since the list has length $1727$, its entries cover every allowed index exactly once.
-
-The Lean proof separates these checks into $87$ blocks. Blocks $0$ through $85$ contain $20$ tests each; the last contains the remaining $7$. Block $j$ starts with the already-defined product of the first $20j$ factors. The theorem \texttt{checkDesc\_at\_offset} identifies this accumulator with the corresponding falling factorial. Thus the block division changes the computation's organisation without changing the integers being tested.
-
-\subsection{Exact modular exponentiation}
-The Fermat tests use repeated squaring. With enough recursion fuel, define
-\[
- M(a,b,m)=
  \begin{cases}
- 1\bmod m,&b=0,\\
- M(a,\lfloor b/2\rfloor,m)^2\bmod m,&b>0\text{ even},\\
- \bigl(M(a,\lfloor b/2\rfloor,m)^2a\bigr)\bmod m,&b\text{ odd}.
+ 1<d_k<N_k,\quad d_k\mid N_k,& d_k>0,\\
+ 2^{N_k}\not\equiv2\pmod{N_k},& d_k=0.
  \end{cases}
 \]
-Induction on the available fuel proves $M(a,b,m)=a^b\bmod m$ whenever $b<2^{\mathrm{fuel}}$. The induction step uses $b=2\lfloor b/2\rfloor$ or $b=2\lfloor b/2\rfloor+1$, together with the rules for multiplication modulo $m$.
+There are $1107$ proper-divisor certificates and $620$ Fermat witnesses.
+Both conditions imply compositeness, the second by Fermat's little theorem.
+Thus none of the candidates is prime, so $a(1728)=0$.
 
-The implementation uses fuel $17000$. Before each Fermat computation it also checks $N_k<2^{17000}$. Hence termination fuel never substitutes for an arithmetic assumption. The theorem \texttt{coreModPow\_eq} proves the recurrence correct, and \texttt{localCheck\_sound} applies Lemmas~\ref{lem:factor} and~\ref{lem:fermat} to its output.
+The full \href{https://github.com/CubeJerry/lean-proof-collection/blob/main/papers/oeis-a092925/certificates.csv}{certificate table}
+contains every index. The independent \href{https://github.com/CubeJerry/lean-proof-collection/blob/main/papers/oeis-a092925/verify_certificates.py}{verification script}
+checks agreement with the Lean certificate and verifies every condition above
+using exact integer arithmetic. All $1727$ checks passed. The
+\href{https://github.com/CubeJerry/lean-proof-collection/blob/main/upstream/proofs/oeis-a092925.lean}{Lean proof} establishes the same counterexample using kernel-checked certificates~\cite{proof}.
+\end{proof}
 
-Each individual certificate in~\eqref{eq:checks} is discharged by Lean's kernel evaluator. The accepted proof uses \texttt{decide +kernel}; it does not introduce an external computation axiom. Combining the checked blocks with \texttt{localCheck\_sound} yields
-\[
- \forall k<1727,\quad \neg\operatorname{Prime}(N_k).
-\]
-This proves the first assertion of Theorem~\ref{thm:main}. The set of eligible primes is therefore empty. The source sequence assigns $0$ to that case; in the Lean definition this is the infimum of the empty subset of $\mathbb N$. Thus $a(1728)=0$, completing the proof.
-
-\section{Source, discovery, and formalization}
-The source entry credits Murthy with the sequence and conjecture, Ray Chandler with additional early terms, and Charles R. Greathouse IV with the table through $n=899$ and the observation that $a(900)$ has $1576$ digits~\cite{oeis}. The search for the present witness began beyond that table. Its exploratory primality screens at other indices do not enter the argument above.
-
-The statement was formalised upstream by \texttt{R-Dson}. Jerry Jiaheng Chen submitted the counterexample and its Lean certificate with Codex assistance using GPT-6.2 Astra. Upstream pull request~34688 contains the accepted disproof~\cite{proof}. This AI-assisted exposition follows that file and its certificate data. The final declaration is \texttt{OMA.disproof}, proving the negation of the registered positive-term conjecture; the stronger intermediate declaration \texttt{zero\_value} gives the explicit zero at $1728$.
-
-To rerun the independent arithmetic check from the collection root, use:
-\begin{verbatim}
-python papers/oeis-a092925/verify_certificates.py
-\end{verbatim}
-The collection's Lean verification command separately checks the formal proof and audits the axioms on which its final declaration depends.
+We make no claim that $1728$ is the least zero. The search began beyond the
+previous table through $n=899$ supplied by Charles R. Greathouse IV;
+Ray Chandler also contributed early terms~\cite{oeis}.
+The formal statement credits \texttt{R-Dson}. The counterexample and formal proof
+were developed with Codex (GPT-6.2 Astra); this exposition also used AI assistance.
 
 \begin{thebibliography}{9}
 \bibitem{oeis}
-A. Murthy and the OEIS contributors, \emph{A092925: Smallest prime of the form $n(n-1)\cdots(n-k)-1$, or $0$ if no such prime exists}, The On-Line Encyclopedia of Integer Sequences, introduced 18 March 2004. \url{https://oeis.org/A092925}.
+A. Murthy and the OEIS contributors, \emph{A092925}, The On-Line Encyclopedia of Integer Sequences, 2004. \url{https://oeis.org/A092925}.
 \bibitem{proof}
 J.J.Chen, \emph{Disproof of A092925 at $n=1728$}, Left to Solve, pull request~34688, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/34688}.
-\bibitem{collection}
-J.J.Chen, \emph{Lean Proof Collection: A092925 certificate and exposition}. \url{https://github.com/CubeJerry/lean-proof-collection/tree/main/papers/oeis-a092925}.
 \end{thebibliography}
 \end{document}

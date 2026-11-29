@@ -10,6 +10,9 @@ The PDF states the precise result, hypotheses, and argument.
 
 - [Mathematical note (PDF)](main.pdf)
 - [LaTeX source](main.tex)
+- [Complete compositeness certificate table](certificates.csv)
+- [Independent arithmetic verification script](verify_certificates.py)
+- [Recorded certificate verification](../../docs/validation/a092925-certificates.json)
 - [Accepted Lean proof](../../upstream/proofs/oeis-a092925.lean)
 - [Registered Lean statement](../../upstream/statements/oeis-a092925.lean)
 - [Source and pull-request metadata](../../metadata/oeis-a092925.json)
