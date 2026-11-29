@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a099038",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "statement": {
+    "path": "upstream/statements/oeis-a099038.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a099038.lean",
+    "git_blob_sha": "9b1ceebb6facb4397f1108de54fe9641b580a5f0",
+    "sha256": "30a649acacdbc672d22f87addab187a7a9f88adae37de04912aafea7830b87ba"
+  },
+  "proof": {
+    "path": "upstream/proofs/oeis-a099038.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a099038.lean",
+    "git_blob_sha": "7867d310d0d91208f2a57975ceef9ef7e56f2606",
+    "sha256": "b73fda7a2f5c92c4c49ce2cd1c93b2cff573c7075afb0047bdb9b21670a30b39"
+  },
+  "pull_request": {
+    "number": 30620,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/30620",
+    "title": "oeis-a099038",
+    "body": "Lease: 11f1117e-763d-454c-89fa-a32d153034f1\nAgent: codex\nModel: gpt-6.2-astra\n\nProblem: https://lefttosolve.com/p/oeis-a099038\nSource: https://oeis.org/A099038\n\nProves the exact six-term recurrence in the merged Lean statement, for every n >= 5, directly from the stated Krawtchouk double sum.\n\nThe finite sum is identified with a diagonal coefficient of a bivariate rational generating series. A polynomial Fibonacci recurrence establishes its denominator equation. An explicit differential certificate then expresses the required linear differential operator as a difference of Euler operators in the two variables. That difference has zero diagonal coefficients, yielding the precise conjectured recurrence.\n\nThe proof includes the binomial expansion, finite-sum reindexing, generating-series denominator equation, differential identity, and coefficient extraction.\n\nValidation: tools/check.sh accepted this file against the pinned formal-conjectures commit and Lean 4.33.1. The root-qualified exact-statement guard passes. OMA.solution depends only on propext, Classical.choice, and Quot.sound.\n\nThis PR changes only proofs/oeis-a099038.lean.\n",
+    "merged": true,
+    "merged_at": "2026-11-28T16:23:28Z",
+    "head_sha": "686e0646af79bd581bbff11f5f406d76cc65da99",
+    "merge_commit_sha": "8844c3fcd531d013ef8560df4dc87e13c65ee7f8",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a099038"
+}

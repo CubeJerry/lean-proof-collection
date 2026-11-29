@@ -1,30 +1,26 @@
 {
-  "checked_at_utc": "2026-11-28 23:30:34 UTC",
+  "checked_at_utc": "2026-11-29 (UTC date; review commit 00:31:44 UTC)",
   "profile_url": "https://lefttosolve.com/a/CubeJerry",
-  "profile_source_ref": "turn285973912view0",
   "profile_counts": {
-    "statement_confirmed": 20,
-    "lean_proofs": 59
-  },
-  "contributors_counts": {
+    "statement_confirmed": 23,
     "lean_proofs": 59
   },
   "individual_page_counts": {
-    "known_result": 9,
-    "statement_confirmed": 20,
-    "statement_being_verified": 28,
+    "known_result": 16,
+    "statement_confirmed": 23,
+    "statement_being_verified": 18,
     "misstated_formal_version": 2
   },
   "new_confirmed_ids": [
-    "oeis-a107587",
-    "oeis-a156276",
-    "oeis-a362743"
+    "oeis-a099038",
+    "oeis-a152191",
+    "oeis-a241193"
   ],
   "excluded_at_user_request": [
     "mo-394327"
   ],
-  "eligible_collection_count": 19,
-  "notes": "The final profile and authoritative statement-review file agree at 20 confirmed results. Some individual pages still serve older pending-review content. The original 58-page audit is preserved in previous_audits. Routine/substantive labels were ignored; MO394327 remains excluded at the user's request.",
+  "eligible_collection_count": 22,
+  "notes": "The owner reported 23 on the live profile. Direct retrieval of the profile page was unavailable during this refresh; the pinned review JSON and 59 distinct merged proof records independently establish 23 confirmed, of which 22 are eligible. Prior known/flagged classifications are retained where no review record supersedes them. Routine/substantive labels were ignored.",
   "rows": [
     {
       "id": "oeis-a385252",
@@ -38,42 +34,48 @@
       "url": "https://lefttosolve.com/p/oeis-a395111",
       "source_ref": "turn733835376view1",
       "proof_pr": 26144,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a389425",
       "url": "https://lefttosolve.com/p/oeis-a389425",
       "source_ref": "turn733835376view2",
       "proof_pr": 26148,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a395088",
       "url": "https://lefttosolve.com/p/oeis-a395088",
       "source_ref": "turn733835376view3",
       "proof_pr": 26146,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a343913",
       "url": "https://lefttosolve.com/p/oeis-a343913",
       "source_ref": "turn733835376view4",
       "proof_pr": 26908,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a398920",
       "url": "https://lefttosolve.com/p/oeis-a398920",
       "source_ref": "turn442980262view0",
       "proof_pr": 27622,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a398343",
       "url": "https://lefttosolve.com/p/oeis-a398343",
       "source_ref": "turn442980262view1",
       "proof_pr": 29160,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a385590",
@@ -108,7 +110,8 @@
       "url": "https://lefttosolve.com/p/oeis-a105871",
       "source_ref": "turn358202190view3",
       "proof_pr": 29817,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "mse-4893052",
@@ -122,14 +125,16 @@
       "url": "https://lefttosolve.com/p/mo-394327",
       "source_ref": "turn442980262view3",
       "proof_pr": 30195,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a075077",
       "url": "https://lefttosolve.com/p/oeis-a075077",
       "source_ref": "turn999590799view1",
       "proof_pr": 30284,
-      "status": "statement_being_verified"
+      "status": "known_result",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a036766",
@@ -143,14 +148,16 @@
       "url": "https://lefttosolve.com/p/oeis-a050129",
       "source_ref": "turn999590799view2",
       "proof_pr": 30327,
-      "status": "statement_being_verified"
+      "status": "known_result",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a241193",
       "url": "https://lefttosolve.com/p/oeis-a241193",
       "source_ref": "turn999590799view3",
       "proof_pr": 30433,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "mo-395730",
@@ -171,56 +178,64 @@
       "url": "https://lefttosolve.com/p/oeis-a099038",
       "source_ref": "turn999590799view4",
       "proof_pr": 30620,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a400792",
       "url": "https://lefttosolve.com/p/oeis-a400792",
       "source_ref": "turn818516782view0",
       "proof_pr": 30649,
-      "status": "statement_being_verified"
+      "status": "known_result",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "mo-355011",
       "url": "https://lefttosolve.com/p/mo-355011",
       "source_ref": "turn818516782view1",
       "proof_pr": 30656,
-      "status": "statement_being_verified"
+      "status": "known_result",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "mo-498100",
       "url": "https://lefttosolve.com/p/mo-498100",
       "source_ref": "turn818516782view2",
       "proof_pr": 30663,
-      "status": "statement_being_verified"
+      "status": "known_result",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a284814",
       "url": "https://lefttosolve.com/p/oeis-a284814",
       "source_ref": "turn818516782view3",
       "proof_pr": 30796,
-      "status": "statement_being_verified"
+      "status": "known_result",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a400685",
       "url": "https://lefttosolve.com/p/oeis-a400685",
       "source_ref": "turn818516782view4",
       "proof_pr": 30806,
-      "status": "statement_being_verified"
+      "status": "known_result",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a152191",
       "url": "https://lefttosolve.com/p/oeis-a152191",
       "source_ref": "turn995397107view0",
       "proof_pr": 30965,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a107587",
       "url": "https://lefttosolve.com/p/oeis-a107587",
       "source_ref": "turn384538040view3",
       "proof_pr": 31271,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a156276",
@@ -229,7 +244,8 @@
       "proof_pr": 31514,
       "status": "statement_confirmed",
       "pending_page_source_ref": "turn995397107view1",
-      "verification_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/498c0beef34e775a1e5460df85ed5150a45c49d8/content/open_review.json"
+      "verification_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/498c0beef34e775a1e5460df85ed5150a45c49d8/content/open_review.json",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a362743",
@@ -238,42 +254,48 @@
       "proof_pr": 31851,
       "status": "statement_confirmed",
       "pending_page_source_ref": "turn995397107view2",
-      "verification_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/498c0beef34e775a1e5460df85ed5150a45c49d8/content/open_review.json"
+      "verification_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/498c0beef34e775a1e5460df85ed5150a45c49d8/content/open_review.json",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a356995",
       "url": "https://lefttosolve.com/p/oeis-a356995",
       "source_ref": "turn435360089view3",
       "proof_pr": 31971,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a356992",
       "url": "https://lefttosolve.com/p/oeis-a356992",
       "source_ref": "turn312998462view0",
       "proof_pr": 32099,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a345680",
       "url": "https://lefttosolve.com/p/oeis-a345680",
       "source_ref": "turn378733956view0",
       "proof_pr": 32901,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a294074",
       "url": "https://lefttosolve.com/p/oeis-a294074",
       "source_ref": "turn378733956view1",
       "proof_pr": 32976,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a219197",
       "url": "https://lefttosolve.com/p/oeis-a219197",
       "source_ref": "turn378733956view2",
       "proof_pr": 33262,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a380902",
@@ -287,28 +309,32 @@
       "url": "https://lefttosolve.com/p/oeis-a263660",
       "source_ref": "turn378733956view4",
       "proof_pr": 34589,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a092925",
       "url": "https://lefttosolve.com/p/oeis-a092925",
       "source_ref": "turn312998462view1",
       "proof_pr": 34688,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a250271",
       "url": "https://lefttosolve.com/p/oeis-a250271",
       "source_ref": "turn236005872view0",
       "proof_pr": 34993,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a368207",
       "url": "https://lefttosolve.com/p/oeis-a368207",
       "source_ref": "turn236005872view1",
       "proof_pr": 35120,
-      "status": "statement_confirmed"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
     },
     {
       "id": "oeis-a287130",
@@ -444,11 +470,8 @@
       "status": "statement_being_verified"
     }
   ],
-  "profile_observed_at_utc": "2026-11-28 23:30:34 UTC",
-  "audit_completed_at_utc": "2026-11-28 23:30:34 UTC",
   "contributors_url": "https://lefttosolve.com/contributors",
-  "contributors_source_ref": "turn331114826view0",
-  "method": "Rechecked the 29 previously pending pages and newly merged A224258, refreshed profile and contributors totals, then resolved stale individual-page statuses against the exact content/open_review.json blob imported by lib/outcome.ts. Verified both file hashes at the recorded repository commit. This is the final 20-confirmed/59-proof cutoff for the collection.",
+  "method": "Reconcile archived 59 problem IDs and distinct merged PRs with content/open_review.json at the exact review commit, using flagged > known > confirmed precedence from lib/outcome.ts. Retain existing known/flagged status when no authoritative review entry is present; no older confirmed result was removed.",
   "previous_audits": [
     {
       "checked_at_utc": "2026-11-28 23:10 UTC",
@@ -888,30 +911,747 @@
       "contributors_url": "https://lefttosolve.com/contributors",
       "contributors_source_ref": "turn974241894view1",
       "method": "Read every problem page linked in the profile (57), plus the newly merged A203286 page. Inspect the individual Statement check heading and result status. Profile totals and per-row labels lag behind individual reviews."
+    },
+    {
+      "checked_at_utc": "2026-11-28 23:30:34 UTC",
+      "profile_url": "https://lefttosolve.com/a/CubeJerry",
+      "profile_source_ref": "turn285973912view0",
+      "profile_counts": {
+        "statement_confirmed": 20,
+        "lean_proofs": 59
+      },
+      "contributors_counts": {
+        "lean_proofs": 59
+      },
+      "individual_page_counts": {
+        "known_result": 9,
+        "statement_confirmed": 20,
+        "statement_being_verified": 28,
+        "misstated_formal_version": 2
+      },
+      "new_confirmed_ids": [
+        "oeis-a107587",
+        "oeis-a156276",
+        "oeis-a362743"
+      ],
+      "excluded_at_user_request": [
+        "mo-394327"
+      ],
+      "eligible_collection_count": 19,
+      "notes": "The final profile and authoritative statement-review file agree at 20 confirmed results. Some individual pages still serve older pending-review content. The original 58-page audit is preserved in previous_audits. Routine/substantive labels were ignored; MO394327 remains excluded at the user's request.",
+      "rows": [
+        {
+          "id": "oeis-a385252",
+          "url": "https://lefttosolve.com/p/oeis-a385252",
+          "source_ref": "turn733835376view0",
+          "proof_pr": 25527,
+          "status": "known_result"
+        },
+        {
+          "id": "oeis-a395111",
+          "url": "https://lefttosolve.com/p/oeis-a395111",
+          "source_ref": "turn733835376view1",
+          "proof_pr": 26144,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a389425",
+          "url": "https://lefttosolve.com/p/oeis-a389425",
+          "source_ref": "turn733835376view2",
+          "proof_pr": 26148,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a395088",
+          "url": "https://lefttosolve.com/p/oeis-a395088",
+          "source_ref": "turn733835376view3",
+          "proof_pr": 26146,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a343913",
+          "url": "https://lefttosolve.com/p/oeis-a343913",
+          "source_ref": "turn733835376view4",
+          "proof_pr": 26908,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a398920",
+          "url": "https://lefttosolve.com/p/oeis-a398920",
+          "source_ref": "turn442980262view0",
+          "proof_pr": 27622,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a398343",
+          "url": "https://lefttosolve.com/p/oeis-a398343",
+          "source_ref": "turn442980262view1",
+          "proof_pr": 29160,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a385590",
+          "url": "https://lefttosolve.com/p/oeis-a385590",
+          "source_ref": "turn999590799view0",
+          "proof_pr": 29161,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a386314",
+          "url": "https://lefttosolve.com/p/oeis-a386314",
+          "source_ref": "turn358202190view0",
+          "proof_pr": 29244,
+          "status": "misstated_formal_version"
+        },
+        {
+          "id": "oeis-a377117",
+          "url": "https://lefttosolve.com/p/oeis-a377117",
+          "source_ref": "turn358202190view1",
+          "proof_pr": 29669,
+          "status": "misstated_formal_version"
+        },
+        {
+          "id": "oeis-a143862",
+          "url": "https://lefttosolve.com/p/oeis-a143862",
+          "source_ref": "turn358202190view2",
+          "proof_pr": 29812,
+          "status": "known_result"
+        },
+        {
+          "id": "oeis-a105871",
+          "url": "https://lefttosolve.com/p/oeis-a105871",
+          "source_ref": "turn358202190view3",
+          "proof_pr": 29817,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "mse-4893052",
+          "url": "https://lefttosolve.com/p/mse-4893052",
+          "source_ref": "turn358202190view4",
+          "proof_pr": 29943,
+          "status": "known_result"
+        },
+        {
+          "id": "mo-394327",
+          "url": "https://lefttosolve.com/p/mo-394327",
+          "source_ref": "turn442980262view3",
+          "proof_pr": 30195,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a075077",
+          "url": "https://lefttosolve.com/p/oeis-a075077",
+          "source_ref": "turn999590799view1",
+          "proof_pr": 30284,
+          "status": "known_result",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a036766",
+          "url": "https://lefttosolve.com/p/oeis-a036766",
+          "source_ref": "turn248500658view1",
+          "proof_pr": 30301,
+          "status": "known_result"
+        },
+        {
+          "id": "oeis-a050129",
+          "url": "https://lefttosolve.com/p/oeis-a050129",
+          "source_ref": "turn999590799view2",
+          "proof_pr": 30327,
+          "status": "known_result",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a241193",
+          "url": "https://lefttosolve.com/p/oeis-a241193",
+          "source_ref": "turn999590799view3",
+          "proof_pr": 30433,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "mo-395730",
+          "url": "https://lefttosolve.com/p/mo-395730",
+          "source_ref": "turn817749916view2",
+          "proof_pr": 30468,
+          "status": "known_result"
+        },
+        {
+          "id": "mo-165884",
+          "url": "https://lefttosolve.com/p/mo-165884",
+          "source_ref": "turn817749916view3",
+          "proof_pr": 30498,
+          "status": "known_result"
+        },
+        {
+          "id": "oeis-a099038",
+          "url": "https://lefttosolve.com/p/oeis-a099038",
+          "source_ref": "turn999590799view4",
+          "proof_pr": 30620,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a400792",
+          "url": "https://lefttosolve.com/p/oeis-a400792",
+          "source_ref": "turn818516782view0",
+          "proof_pr": 30649,
+          "status": "known_result",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "mo-355011",
+          "url": "https://lefttosolve.com/p/mo-355011",
+          "source_ref": "turn818516782view1",
+          "proof_pr": 30656,
+          "status": "known_result",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "mo-498100",
+          "url": "https://lefttosolve.com/p/mo-498100",
+          "source_ref": "turn818516782view2",
+          "proof_pr": 30663,
+          "status": "known_result",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a284814",
+          "url": "https://lefttosolve.com/p/oeis-a284814",
+          "source_ref": "turn818516782view3",
+          "proof_pr": 30796,
+          "status": "known_result",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a400685",
+          "url": "https://lefttosolve.com/p/oeis-a400685",
+          "source_ref": "turn818516782view4",
+          "proof_pr": 30806,
+          "status": "known_result",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a152191",
+          "url": "https://lefttosolve.com/p/oeis-a152191",
+          "source_ref": "turn995397107view0",
+          "proof_pr": 30965,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a107587",
+          "url": "https://lefttosolve.com/p/oeis-a107587",
+          "source_ref": "turn384538040view3",
+          "proof_pr": 31271,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a156276",
+          "url": "https://lefttosolve.com/p/oeis-a156276",
+          "source_ref": "github:content/open_review.json@498c0beef34e775a1e5460df85ed5150a45c49d8",
+          "proof_pr": 31514,
+          "status": "statement_confirmed",
+          "pending_page_source_ref": "turn995397107view1",
+          "verification_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/498c0beef34e775a1e5460df85ed5150a45c49d8/content/open_review.json",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a362743",
+          "url": "https://lefttosolve.com/p/oeis-a362743",
+          "source_ref": "github:content/open_review.json@498c0beef34e775a1e5460df85ed5150a45c49d8",
+          "proof_pr": 31851,
+          "status": "statement_confirmed",
+          "pending_page_source_ref": "turn995397107view2",
+          "verification_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/498c0beef34e775a1e5460df85ed5150a45c49d8/content/open_review.json",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a356995",
+          "url": "https://lefttosolve.com/p/oeis-a356995",
+          "source_ref": "turn435360089view3",
+          "proof_pr": 31971,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a356992",
+          "url": "https://lefttosolve.com/p/oeis-a356992",
+          "source_ref": "turn312998462view0",
+          "proof_pr": 32099,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a345680",
+          "url": "https://lefttosolve.com/p/oeis-a345680",
+          "source_ref": "turn378733956view0",
+          "proof_pr": 32901,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a294074",
+          "url": "https://lefttosolve.com/p/oeis-a294074",
+          "source_ref": "turn378733956view1",
+          "proof_pr": 32976,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a219197",
+          "url": "https://lefttosolve.com/p/oeis-a219197",
+          "source_ref": "turn378733956view2",
+          "proof_pr": 33262,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a380902",
+          "url": "https://lefttosolve.com/p/oeis-a380902",
+          "source_ref": "turn378733956view3",
+          "proof_pr": 33575,
+          "status": "known_result"
+        },
+        {
+          "id": "oeis-a263660",
+          "url": "https://lefttosolve.com/p/oeis-a263660",
+          "source_ref": "turn378733956view4",
+          "proof_pr": 34589,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a092925",
+          "url": "https://lefttosolve.com/p/oeis-a092925",
+          "source_ref": "turn312998462view1",
+          "proof_pr": 34688,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a250271",
+          "url": "https://lefttosolve.com/p/oeis-a250271",
+          "source_ref": "turn236005872view0",
+          "proof_pr": 34993,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a368207",
+          "url": "https://lefttosolve.com/p/oeis-a368207",
+          "source_ref": "turn236005872view1",
+          "proof_pr": 35120,
+          "status": "statement_confirmed",
+          "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json"
+        },
+        {
+          "id": "oeis-a287130",
+          "url": "https://lefttosolve.com/p/oeis-a287130",
+          "source_ref": "turn236005872view2",
+          "proof_pr": 35510,
+          "status": "known_result"
+        },
+        {
+          "id": "oeis-a337758",
+          "url": "https://lefttosolve.com/p/oeis-a337758",
+          "source_ref": "turn995397107view3",
+          "proof_pr": 36409,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a284545",
+          "url": "https://lefttosolve.com/p/oeis-a284545",
+          "source_ref": "turn995397107view4",
+          "proof_pr": 36460,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a027642",
+          "url": "https://lefttosolve.com/p/oeis-a027642",
+          "source_ref": "turn909051453view0",
+          "proof_pr": 36649,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a284350",
+          "url": "https://lefttosolve.com/p/oeis-a284350",
+          "source_ref": "turn909051453view1",
+          "proof_pr": 36733,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "mo-101886",
+          "url": "https://lefttosolve.com/p/mo-101886",
+          "source_ref": "turn909051453view2",
+          "proof_pr": 37486,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a168452",
+          "url": "https://lefttosolve.com/p/oeis-a168452",
+          "source_ref": "turn996122003view2",
+          "proof_pr": 37508,
+          "status": "known_result"
+        },
+        {
+          "id": "oeis-a284245",
+          "url": "https://lefttosolve.com/p/oeis-a284245",
+          "source_ref": "turn909051453view3",
+          "proof_pr": 38922,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a201089",
+          "url": "https://lefttosolve.com/p/oeis-a201089",
+          "source_ref": "turn909051453view4",
+          "proof_pr": 39527,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a344719",
+          "url": "https://lefttosolve.com/p/oeis-a344719",
+          "source_ref": "turn597484198view0",
+          "proof_pr": 39831,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a223840",
+          "url": "https://lefttosolve.com/p/oeis-a223840",
+          "source_ref": "turn597484198view1",
+          "proof_pr": 40005,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a224041",
+          "url": "https://lefttosolve.com/p/oeis-a224041",
+          "source_ref": "turn597484198view2",
+          "proof_pr": 41111,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a325597",
+          "url": "https://lefttosolve.com/p/oeis-a325597",
+          "source_ref": "turn597484198view3",
+          "proof_pr": 41131,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a224160",
+          "url": "https://lefttosolve.com/p/oeis-a224160",
+          "source_ref": "turn597484198view4",
+          "proof_pr": 41180,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "mo-220631",
+          "url": "https://lefttosolve.com/p/mo-220631",
+          "source_ref": "turn906404430view0",
+          "proof_pr": 41420,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a171775",
+          "url": "https://lefttosolve.com/p/oeis-a171775",
+          "source_ref": "turn906404430view1",
+          "proof_pr": 41387,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a224042",
+          "url": "https://lefttosolve.com/p/oeis-a224042",
+          "source_ref": "turn906404430view2",
+          "proof_pr": 41624,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a203286",
+          "url": "https://lefttosolve.com/p/oeis-a203286",
+          "source_ref": "turn906404430view3",
+          "proof_pr": 42460,
+          "status": "statement_being_verified"
+        },
+        {
+          "id": "oeis-a224258",
+          "url": "https://lefttosolve.com/p/oeis-a224258",
+          "source_ref": "turn906404430view4",
+          "proof_pr": 41952,
+          "status": "statement_being_verified"
+        }
+      ],
+      "profile_observed_at_utc": "2026-11-28 23:30:34 UTC",
+      "audit_completed_at_utc": "2026-11-28 23:30:34 UTC",
+      "contributors_url": "https://lefttosolve.com/contributors",
+      "contributors_source_ref": "turn331114826view0",
+      "method": "Rechecked the 29 previously pending pages and newly merged A224258, refreshed profile and contributors totals, then resolved stale individual-page statuses against the exact content/open_review.json blob imported by lib/outcome.ts. Verified both file hashes at the recorded repository commit. This is the final 20-confirmed/59-proof cutoff for the collection.",
+      "contributors_observed_at_utc": "2026-11-28 23:30:34 UTC",
+      "authoritative_review": {
+        "repository": "lefttosolve2/open-math-agents",
+        "repository_commit": "498c0beef34e775a1e5460df85ed5150a45c49d8",
+        "path": "content/open_review.json",
+        "git_blob_sha": "f6a4cca3cb539c10da266cea1ae0122f275fbfad",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/498c0beef34e775a1e5460df85ed5150a45c49d8/content/open_review.json",
+        "blob_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/f6a4cca3cb539c10da266cea1ae0122f275fbfad",
+        "outcome_logic": {
+          "path": "lib/outcome.ts",
+          "git_blob_sha": "1f9dcb3bc6d1cd50943618435d8da223c2973b51",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/498c0beef34e775a1e5460df85ed5150a45c49d8/lib/outcome.ts"
+        },
+        "confirmed_records": {
+          "oeis-a156276": {
+            "date": "2026-11-28",
+            "pr": 31514,
+            "state": "confirmed",
+            "evidence": [
+              "https://oeis.org/A156276",
+              "https://oeis.org/A156276"
+            ]
+          },
+          "oeis-a362743": {
+            "date": "2026-11-28",
+            "pr": 31851,
+            "state": "confirmed",
+            "evidence": [
+              "https://oeis.org/A362743",
+              "https://oeis.org/A362743",
+              "https://oeis.org/A362861"
+            ]
+          }
+        }
+      },
+      "final_refresh": {
+        "started_at_utc": "2026-11-28 23:25:04 UTC",
+        "completed_at_utc": "2026-11-28 23:30:34 UTC",
+        "previously_pending_pages_rechecked": 29,
+        "additional_merged_problem": "oeis-a224258",
+        "additional_merged_pr": 41952,
+        "newly_confirmed_since_previous_audit": [
+          "oeis-a156276",
+          "oeis-a362743"
+        ],
+        "cutoff": {
+          "confirmed_open_problems": 20,
+          "included_proofs": 19,
+          "all_lean_proofs": 59
+        },
+        "cached_page_conflict": "Individual pages for A156276 and A362743 still displayed pending review. The exact review JSON imported by the site contains both under confirmed, with neither under flagged or known. The refreshed profile agrees at 20 confirmed results.",
+        "scope_notes": {
+          "oeis-a156276": "The denominator recurrence is asserted as a(n+2)=100*a(n) for n>=2, equivalently a(n)=100*a(n-2) for n>=4. The earlier index n=3 fails.",
+          "oeis-a362743": "The result classifies six exceptions to sums of distinct values 4^a+5^b. It proves the first sentence of Conjecture 1; the additional no-summand-divides-another claim and Conjectures 2 and 3 are not included."
+        }
+      }
     }
   ],
-  "contributors_observed_at_utc": "2026-11-28 23:30:34 UTC",
   "authoritative_review": {
     "repository": "lefttosolve2/open-math-agents",
-    "repository_commit": "498c0beef34e775a1e5460df85ed5150a45c49d8",
+    "repository_commit": "9dec13580bdd6b5df7b90be4863885f12d130bd2",
     "path": "content/open_review.json",
-    "git_blob_sha": "f6a4cca3cb539c10da266cea1ae0122f275fbfad",
-    "url": "https://github.com/lefttosolve2/open-math-agents/blob/498c0beef34e775a1e5460df85ed5150a45c49d8/content/open_review.json",
-    "blob_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/f6a4cca3cb539c10da266cea1ae0122f275fbfad",
+    "git_blob_sha": "328f0ac91d40e0bd0e733dbd8b02781c7094d08e",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/content/open_review.json",
+    "blob_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/328f0ac91d40e0bd0e733dbd8b02781c7094d08e",
     "outcome_logic": {
       "path": "lib/outcome.ts",
       "git_blob_sha": "1f9dcb3bc6d1cd50943618435d8da223c2973b51",
-      "url": "https://github.com/lefttosolve2/open-math-agents/blob/498c0beef34e775a1e5460df85ed5150a45c49d8/lib/outcome.ts"
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/9dec13580bdd6b5df7b90be4863885f12d130bd2/lib/outcome.ts"
     },
     "confirmed_records": {
+      "mo-394327": {
+        "date": "2026-11-28",
+        "pr": 30195,
+        "state": "confirmed",
+        "evidence": [
+          "https://mathoverflow.net/questions/394327",
+          "https://math.stackexchange.com/questions/4155919",
+          "https://mathoverflow.net/questions/394327",
+          "https://math.stackexchange.com/questions/4155919"
+        ],
+        "note": "Disproof of the asker's claim (at most 3 positive, or positive integer, zeros for every t>1 and either order of shifts). Iosif Pinelis's answer proves it only for p<q<r with t>=1 and p>q>r with t>=2; the site counterexample lies in the gap: shifts 65>64>1, nodes x=1..4, where the evaluation determinant (user44143's comment) is 12 at t=1 and about -8.8e6 at t=3/2, so it vanishes at some t*~1.0236 and a nonzero kernel vector gives four integer zeros. I confirmed the determinant values and root numerically. The proof credits connoranderson's fork of this site's repo (same contributor pipeline), not an outside source. Second review: Genuine disproof of both parts (4 positive integer zeros), consistent with the partial positive answer."
+      },
+      "oeis-a092925": {
+        "date": "2026-11-28",
+        "pr": 34688,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A092925",
+          "https://oeis.org/A092925",
+          "https://oeis.org/A092926",
+          "https://oeis.org/A092925/b092925.txt"
+        ],
+        "note": "Disproof of 'no term is zero': for n=1728 every falling product 1728*1727*...*(1728-k)-1, k=0..1726, is composite (1107 explicit divisors and 620 base-2 Fermat witnesses, all kernel-checked), so a(1728)=0. Not a loophole: IsOfForm covers exactly the products ending at factor 2 (k=n-1 adds the factor 1 and repeats n!-1), matching the entry and data. Independent check: no base-3 probable prime among k<450. The entry's b-file stops at n=899; no earlier report of a zero found. Second review: A correct disproof (a(1728)=0) by a finite kernel-checked certificate. No earlier report of a zero term was found. Finite check: routine. My own independent recomputation did not finish (CPU-bound), so the numeric evidence is the Lean certificate alone."
+      },
+      "oeis-a099038": {
+        "date": "2026-11-28",
+        "pr": 30620,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A099038",
+          "https://oeis.org/A099038",
+          "origin/main 6fd10cfbb20434301999855ca7cfc0fb8923fde6: statements/oeis-a099038.lean, proofs/oeis-a099038.lean",
+          "Mathar's D-finite recurrence for the Krawtchouk diagonal sums is stated faithfully. A holonomic (creative-telescoping) identity; routine."
+        ],
+        "note": "Mathar's conjectured holonomic recurrence for n>=5 with the entry's double binomial sum as definition (natural-number subtraction guarded). Proof is a diagonal/rational-g.f. certificate with telescoping: a mechanical creative-telescoping type result. No prior proof found. Second review: Fidelity: the entry's double-sum formula as definition (C(m,j)=0 for j<0 handled); Mathar's order-5 holonomic recurrence for n>=5, the range where all terms exist. Prior (local sweep): A-number absent from trureturing file names (90,655, ls-tree at fetch), thatnealpatel tree, np/rb/trur id lists, Blanco Gomez bg.txt, joaquimmj paper + repo, Cohen paper/table, Kallat dir, blakestone tree, Munoz claims.json; absent from 28 isitsolved journal papers (2611.00206-00361, html+md) and iis_amap; no site proof of a sister entry with the same statement. Triviality: none."
+      },
+      "oeis-a105871": {
+        "date": "2026-11-28",
+        "pr": 29817,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A105871",
+          "https://oeis.org/A105871"
+        ],
+        "note": "Mathar's order-6 P-recurrence (n >= 6) is transcribed with expanded coefficients that I checked symbolically equal to the entry's, and the binomial-sum definition is verbatim. It holds numerically for n < 120. I found it in no proof collection (Blanco Gomez, Fried, Su, Athanor, iis). It is a creative-telescoping certificate, so routine. Second review: Faithful expansion of Mathar's 2015 recurrence, proved by creative telescoping. Routine holonomic identity."
+      },
+      "oeis-a107587": {
+        "date": "2026-11-28",
+        "pr": 31271,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A107587",
+          "https://oeis.org/A107587"
+        ],
+        "note": "Faithful: a(n) is defined by the entry's binomial-Catalan sum, and both Mathar recurrences are stated from the first index where all terms are defined (n >= 5 and n >= 4). The proof is creative telescoping with an explicit rational certificate, and the order-5 recurrence is derived from the order-4 one. Only Eremin's finite check (n <= 800) existed. Routine holonomic computation. Second review: Faithful and true. Holonomic recurrences for a binomial-Catalan sum, proved by a rational telescoping certificate: routine."
+      },
+      "oeis-a152191": {
+        "date": "2026-11-28",
+        "pr": 30965,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A152191",
+          "https://oeis.org/A101675",
+          "https://oeis.org/A152191",
+          "origin/main 6fd10cfbb20434301999855ca7cfc0fb8923fde6: statements/oeis-a152191.lean, proofs/oeis-a152191.lean",
+          "Mathar's closed form via Fibonacci and A101675 is proved exactly: the product factors as Chebyshev-type values at 1 and -3, each satisfying a short recurrence. The method is borrowed from the A152046 sister, but the statement is different. Routine."
+        ],
+        "note": "Mathar's closed form a(n) = (-1)^(n+1) F(n) A101675(n-1), n>0, for the trigonometric product is stated faithfully. 'round' is harmless, since the proof shows the product equals that integer exactly. The proof uses roots of unity, adapting a site proof of a different sequence (A152046). Only one of Mathar's three claims is formalized, but the g.f. and a(2n) = A108196(n-1) follow mechanically from it. No prior proof found. Second review: Fidelity: raw(n) = the product over k<=floor((n-1)/2); main claims round(raw n) = (-1)^(n+1) F(n) A101675(n-1) for n>0. Rounding is formally weaker than equality, but the proof proves raw n = Q_n(1)Q_n(-3) exactly (lemma raw_factor plus Q_at_one and Q_at_neg_three), so nothing is exploited. A101675 coded as period 6 (1,-1,-2,1,1,0), which matches its data. Proof header: method adapted from the site proof of neighbouring A152046 (a different product, whose conjecture Luschny noted is true in 2019); that is not the same statement. Prior (local sweep): A-number absent from trureturing file names (90,655, ls-tree at fetch), thatnealpatel tree, np/rb/trur id lists, Blanco Gomez bg.txt, joaquimmj paper + repo, Cohen paper/table, Kallat dir, blakestone tree, Munoz claims.json; absent from 28 isitsolved journal papers (2611.00206-00361, html+md) and iis_amap; no site proof of a sister entry with the same statement. Triviality: none."
+      },
       "oeis-a156276": {
         "date": "2026-11-28",
         "pr": 31514,
         "state": "confirmed",
         "evidence": [
           "https://oeis.org/A156276",
-          "https://oeis.org/A156276"
-        ]
+          "https://oeis.org/A156276",
+          "origin/main 6fd10cfbb20434301999855ca7cfc0fb8923fde6: statements/oeis-a156276.lean, proofs/oeis-a156276.lean",
+          "Dale's signature-(0,100) conjecture holds from a(4) on; the statement takes that range, the only one consistent with the data. Denominator pattern of 10^n E_n(1/10) is elementary; no prior proof found. Routine."
+        ],
+        "note": "Dale's 'linear recurrence with signature (0,100)' for the denominators of E_n(1/10) is stated from n = 4 on: a(3) = 250 is not 100*a(1) = 500, and it holds from a(4) on. A signature claim normally allows initial exceptions, so this is the faithful reading. The proof shows 10^n E_n(1/10) is an integer, 1 mod 5, with a fixed residue mod 8. Routine. Second review: Fidelity: entry has only Dale's comment 'linear recurrence with signature (0,100)'; data 1,5,100,250 shows a(3)=250!=100*a(1), so n>=4 is the only true reading; eulerAt recursion is the standard E_n definition. Prior (local sweep): A-number absent from trureturing file names (90,655, ls-tree at fetch), thatnealpatel tree, np/rb/trur id lists, Blanco Gomez bg.txt, joaquimmj paper + repo, Cohen paper/table, Kallat dir, blakestone tree, Munoz claims.json; absent from 28 isitsolved journal papers (2611.00206-00361, html+md) and iis_amap; no site proof of a sister entry with the same statement. Sister Euler(n,1/8),(1/16) site entries are different (Gladkovskii continued fractions). Numeric: exact Fractions, a(n+2)=100a(n) for 2<=n<78. Triviality: none."
+      },
+      "oeis-a219197": {
+        "date": "2026-11-28",
+        "pr": 33262,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A219197",
+          "https://github.com/Asakitan/oeis-a183161/blob/c5d741da486316dae89469804fd65b47b905ce38/PROOF.md",
+          "https://oeis.org/A219197",
+          "https://github.com/Asakitan/oeis-a183161/blob/c5d741da486316dae89469804fd65b47b905ce38/PROOF.md"
+        ],
+        "note": "Hanna-style conjecture that a(n) is never 3 mod 4 for the integral square root of A199033, stated faithfully (a(0) = 1 fixes the branch; every solution is quantified). My recomputation gives no counterexample for n < 600. The proof cites Chain.Ren's 2026-11-27 binary-automaton proof for the analogous A183161/A218622 but treats A219197 directly, with its own generating-function normalization and mod-4 Frobenius recursion. No public proof of A219197 itself was found. Second review: Hanna-type mod-4 conjecture, by a Frobenius-type self-recurrence mod 4. Related to, but not implied by, Ren's A183161 proof (cited in the header)."
+      },
+      "oeis-a241193": {
+        "date": "2026-11-28",
+        "pr": 30433,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A241193",
+          "https://arxiv.org/abs/1403.1723",
+          "https://oeis.org/A241193",
+          "origin/main 6fd10cfbb20434301999855ca7cfc0fb8923fde6: statements/oeis-a241193.lean, proofs/oeis-a241193.lean",
+          "Mathar's P-recurrence for the atomic-permutation count is stated faithfully. Creative-telescoping identity; routine."
+        ],
+        "note": "Mathar's order-3 P-recursive recurrence (n>=4) for the defining factorial sum is stated faithfully; the expanded polynomial coefficients equal Mathar's factored ones, and I checked the recurrence with exact rationals for n<40. The proof is a creative-telescoping certificate. No proof in the entry, Blanco Gomez, Fried or the local proof lists. Routine holonomic certificate. Second review: Fidelity: definition is the name's formula in Q (factorials with exact natural subtraction for k<=n); Mathar's recurrence for n>=4, coefficients expanded, and I checked each expansion (-(2n-1)(n-1)^2, 2(...), 3(...), -18(2n-5)(3n-8)(3n-7)). Prior (local sweep): A-number absent from trureturing file names (90,655, ls-tree at fetch), thatnealpatel tree, np/rb/trur id lists, Blanco Gomez bg.txt, joaquimmj paper + repo, Cohen paper/table, Kallat dir, blakestone tree, Munoz claims.json; absent from 28 isitsolved journal papers (2611.00206-00361, html+md) and iis_amap; no site proof of a sister entry with the same statement. Triviality: none."
+      },
+      "oeis-a250271": {
+        "date": "2026-11-28",
+        "pr": 34993,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A250271",
+          "https://oeis.org/A250277",
+          "https://oeis.org/A250271",
+          "https://oeis.org/A250277"
+        ],
+        "note": "Faithful: it counts 0..2 arrays of length n+1 for which some ±1 signing of the squared adjacent differences sums to 0, and the header's brute force matches the first 8 terms. Barker's g.f. and the closed form 5*3^(n-1) - (2^n-2)n for n > 1 are proved; Hardin's order-5 recurrence follows from the g.f. I found no proof in the parent A250277 or elsewhere. Routine. Second review: Faithful and true. Nothing prior. Routine."
+      },
+      "oeis-a263660": {
+        "date": "2026-11-28",
+        "pr": 34589,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A263660",
+          "https://oeis.org/A263660"
+        ],
+        "note": "Column 2 of A263666: Barker's g.f. and the even/odd closed forms for n>4, faithful (displacement <= 2, no three consecutive monotone). Proof is a bijection with an 80-state finite transition system; routine, no prior proof found. Second review: Faithful, with nothing prior found. A finite-state (transfer-matrix or polynomial) count: routine."
+      },
+      "oeis-a294074": {
+        "date": "2026-11-28",
+        "pr": 32976,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A294074",
+          "https://oeis.org/A294074"
+        ],
+        "note": "Wesolowski's criterion (p*2^k+1, p odd prime, k odd, is prime iff it divides (p+2)^(p*2^k)-1) is disproved with p = 639857297 (prime), k = 5. N = 20475433505 = 5*17*19*31*241*1697 is composite and (p+2)^(N-1) = 1 mod N; I rechecked this with sympy. N exceeds the entry's 10^10 verification range. No earlier counterexample found. Second review: Disproof by an explicit composite pseudoprime N=20475433505 (p=639857297, k=5), checked exactly. Finite check."
+      },
+      "oeis-a343913": {
+        "date": "2026-11-28",
+        "pr": 26908,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A343913",
+          "https://mathoverflow.net/questions/391894",
+          "https://oeis.org/A343913",
+          "https://mathoverflow.net/q/391894"
+        ],
+        "note": "Faithful to Sun's question (MO 391894, no answers). Infinitude is proved by an explicit Pell-type family x = d+y with 7d^2+17 = 12y(d+y), (d,y) -> (17d+12y, 7d+5y). I checked numerically that it gives the solutions m = 71, 34037, 16405581, 7907455823, ... with 2m^2-1 = x^4+y^4 and |x-y| > 1 (71 and 34037 are in the data). I found no prior answer. Second review: Faithful; a neat explicit Pell-orbit family (proof 40 lines) settles Sun's question. The family is visible in the b-file but no one had published it as far as found."
+      },
+      "oeis-a345680": {
+        "date": "2026-11-28",
+        "pr": 32901,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A345680",
+          "https://oeis.org/A345680"
+        ],
+        "note": "Faithful: f is the absolute alternating sum of squared digits (the sign of the LSD-first ordering does not matter), and the term set is those n whose orbit hits 0. The statement is runs of L consecutive terms for every L. The proof is a genuine synchronization argument: high-digit prefixes realize any signed weight, together with a finite merging certificate. No prior proof found. Second review: The Clifton College run conjecture, by a digit-prefix synchronisation argument with a finite certificate. Genuine."
+      },
+      "oeis-a356992": {
+        "date": "2026-11-28",
+        "pr": 32099,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A356992",
+          "https://oeis.org/A356988/a356988.pdf",
+          "https://arxiv.org/abs/2611.15815",
+          "https://oeis.org/A356992",
+          "https://oeis.org/A356988",
+          "https://oeis.org/A356988/a356988.pdf",
+          "https://arxiv.org/abs/2611.15815"
+        ],
+        "note": "Faithful: slowness, plateau heights L(k) (k>=3), ends A013655(k), starts 5 and 2F(k), and Fibonacci plateau heights of n-a(n) excluding the initial run of 1s. The left-out a(a(n)) claims are vague and contain typos. Bala's notes prove A356988's block formula and that A356992 is slow, but they call the Lucas heights conjectural, and Cloitre-Ma-Zhang do not treat A356992. Routine evaluation of the six-fold composition from Bala's block formula. Second review: Plateau structure proved from the recurrence; ingredients (b's block formula) were known from Bala's notes, but the A356992 plateau claims were still conjectural there."
+      },
+      "oeis-a356995": {
+        "date": "2026-11-28",
+        "pr": 31971,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A356995",
+          "https://oeis.org/A356988",
+          "https://oeis.org/A356988/a356988.pdf",
+          "https://oeis.org/A356995",
+          "https://oeis.org/A356988/a356988.pdf",
+          "https://arxiv.org/abs/2611.15815"
+        ],
+        "note": "The statement formalizes Bala's comment that from n=7 the sequence is blocks 1..F(k)..1 followed by exactly 1+2F(k+1) zeros, for every b satisfying A356988's nested recurrence (one exists). Block starts match the data. The zero-string length is labelled conjectural, and Bala's notes prove only the plateau/ramp structure of b, not this. The proof formalizes Bala's structure theorem and derives the A356995 blocks mechanically. Second review: Faithful and true. The proof formalizes Bala's published plateau theorem for A356988 and derives the zero-string length from it, a short consequence of facts already in the entry: routine."
       },
       "oeis-a362743": {
         "date": "2026-11-28",
@@ -921,29 +1661,99 @@
           "https://oeis.org/A362743",
           "https://oeis.org/A362743",
           "https://oeis.org/A362861"
-        ]
+        ],
+        "note": "Sun's Conjecture 1 (first sentence) says the only positive integers that are not sums of distinct numbers 4^a+5^b are 1,3,4,10,12,18. It is formalized faithfully: distinct values via a Finset, and n=0 is excluded. The proof is an interval-extension induction (adding 4^k+1, 4^k+5, 4^k+25 at each scale) plus finite certificates; this is the standard Birch-style completeness argument. The 'no summand divides another' part and Conjectures 2-3 are not claimed. I found no prior proof. Second review: Faithful (to the first sentence of Conjecture 1) and true. A finite subset-sum certificate plus the standard interval-extension induction: routine. The 'no summand divides another' part and Conjectures 2-3 remain open."
+      },
+      "oeis-a368207": {
+        "date": "2026-11-28",
+        "pr": 35120,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A368207",
+          "https://arxiv.org/abs/2210.07657",
+          "https://oeis.org/A067742",
+          "https://oeis.org/A368207",
+          "https://arxiv.org/abs/2210.07657"
+        ],
+        "note": "Faithful: Conj1 (2a(n) >= sigma(n), with equality iff there is no middle divisor in [sqrt(n/2), sqrt(2n))), Conj2 (a(n)/sigma(n) -> 1/2) and all three Chai Wah Wu prime-power formulas, scaled by 2. The proof classifies all index-n sublattices of Z^2, extending Bacher's index-p argument, which treats primes only (I checked the arXiv text). The header credits a site reduction PR #31996 and an internal desk note, which are not external prior art. I found no published proof of the von Brömssen/Wu conjectures (Exa, sister entries A368580/A368276/A368341/A368457). Substantive. Second review: A substantive result: the full set of Bacher-number conjectures, proved through a lattice-basis classification. The adapted pieces come from this site's own earlier desk work, not from external prior art. Not routine."
+      },
+      "oeis-a389425": {
+        "date": "2026-11-28",
+        "pr": 26148,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A389425",
+          "https://oeis.org/A199716",
+          "https://oeis.org/A389425",
+          "https://oeis.org/A199716"
+        ],
+        "note": "Sulaiman's conjecture (gaps of A199716 are 1 with natural density 1) is formalized faithfully. 'eligible' requires 6k-5 and 6k-1 to be composite (>1 and not prime), which reproduces 16, 20, 21, ... I found no prior proof. It is a routine consequence of the primes having density zero: the non-eligible k have density 0, so almost every eligible k is followed by an eligible k+1 (130-line proof). Second review: Density-1 claim follows from pi(x)=o(x); faithful, routine."
+      },
+      "oeis-a395088": {
+        "date": "2026-11-28",
+        "pr": 26146,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A395088",
+          "https://oeis.org/A026465",
+          "https://oeis.org/A395088"
+        ],
+        "note": "Smeets's run-length conjecture is stated faithfully. Every limit prefix u extends to a limit prefix 011 followed by, for each bit, a 0-run of length 3-2*a(i) and then 11. This encodes c(1)=1, c(n)=3-2a(n-2) and 1-runs of length 2. No earlier proof found. Routine: it follows from the morphism 0->011, 1->0 by induction on prefixes. Second review: Self-generating run structure of the fixed point of 0->011, 1->0; short morphism argument."
+      },
+      "oeis-a395111": {
+        "date": "2026-11-28",
+        "pr": 26144,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A395111",
+          "https://oeis.org/A087188",
+          "https://oeis.org/A395111",
+          "https://oeis.org/A087188"
+        ],
+        "note": "Disproof of Huber's Conjecture 1 (the value sets of A395111 and A087188 coincide). The statement bundles both conjectures, so refuting Conjecture 1 refutes the conjunction. The entry's own data gives a(44)=53. I recomputed both sequences: A087188 is nondecreasing from n=33 and never takes the value 53 (it jumps from 51 to 59). No earlier refutation found. Routine: one data term plus a monotonicity bound. Second review: Conjecture 1 (value sets coincide) is false and Conjecture 2 (density of a(n)=1 is 0) is proved; both parts are in the proof file. The disproof is a genuine value mismatch, not an index slip."
+      },
+      "oeis-a398343": {
+        "date": "2026-11-28",
+        "pr": 29160,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A398343",
+          "https://oeis.org/A398342",
+          "https://oeis.org/A398343",
+          "https://oeis.org/A398342"
+        ],
+        "note": "Pirc's conjecture that each value m occurs only finitely often is stated faithfully as finiteness of {k>0 : sum_{d|k} rad(d) = m*rad(k)}. Since sum_{d|p^e} rad(d) = 1+e*p, the condition is prod(1+e_p*p) = m*prod p. The proof bounds exponents and prime choices and uses a well-quasi-order argument. No earlier proof found. Second review: Finiteness of fibres of the radical-divisor quotient; no prior proof found."
+      },
+      "oeis-a398920": {
+        "date": "2026-11-28",
+        "pr": 27622,
+        "state": "confirmed",
+        "evidence": [
+          "https://oeis.org/A398920",
+          "https://oeis.org/A002133",
+          "https://oeis.org/A398920",
+          "https://oeis.org/A002133"
+        ],
+        "note": "Bevan's asymptotic a(n) = n^2 log^2 n/4 + O(n^2 log n) is stated faithfully. The substitution i=b, j=b+d turns the count into #{i<j, a, c >= 1 : ia+jc <= N}, which matches the entry's ab+bc+cd <= n. The proof is elementary harmonic-sum estimation. The leading term also follows from the classical Ingham/Estermann asymptotics for sum d(k)d(n-k). No earlier proof for this entry found. Routine. Second review: True and provable by a short argument from the A002133 g.f. plus the Dirichlet divisor estimate. New as a formal result, but easy."
       }
     }
   },
   "final_refresh": {
-    "started_at_utc": "2026-11-28 23:25:04 UTC",
-    "completed_at_utc": "2026-11-28 23:30:34 UTC",
-    "previously_pending_pages_rechecked": 29,
-    "additional_merged_problem": "oeis-a224258",
-    "additional_merged_pr": 41952,
+    "review_commit_time_utc": "2026-11-29T00:31:44Z",
     "newly_confirmed_since_previous_audit": [
-      "oeis-a156276",
-      "oeis-a362743"
+      "oeis-a099038",
+      "oeis-a152191",
+      "oeis-a241193"
     ],
     "cutoff": {
-      "confirmed_open_problems": 20,
-      "included_proofs": 19,
+      "confirmed_open_problems": 23,
+      "included_proofs": 22,
       "all_lean_proofs": 59
     },
-    "cached_page_conflict": "Individual pages for A156276 and A362743 still displayed pending review. The exact review JSON imported by the site contains both under confirmed, with neither under flagged or known. The refreshed profile agrees at 20 confirmed results.",
+    "profile_observation": "Owner reported 23; direct retrieval unavailable.",
     "scope_notes": {
-      "oeis-a156276": "The denominator recurrence is asserted as a(n+2)=100*a(n) for n>=2, equivalently a(n)=100*a(n-2) for n>=4. The earlier index n=3 fails.",
-      "oeis-a362743": "The result classifies six exceptions to sums of distinct values 4^a+5^b. It proves the first sentence of Conjecture 1; the additional no-summand-divides-another claim and Conjectures 2 and 3 are not included."
+      "oeis-a152191": "The registered target is the positive-index closed form after rounding; the proof actually establishes exact equality before rounding. Other OEIS claims are outside the registered target.",
+      "oeis-a241193": "The registered recurrence is for n >= 4 and follows from the given factorial sum, not an independent proof of its combinatorial interpretation."
     }
   }
 }

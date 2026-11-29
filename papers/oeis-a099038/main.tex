@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{A recurrence for the diagonal sums of a Krawtchouk triangle}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\hypersetup{pdftitle={A recurrence for the diagonal sums of a Krawtchouk triangle},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A099038}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the order-five polynomial-coefficient recurrence conjectured by R. J. Mathar for OEIS A099038. The defining double sum is a diagonal of a rational series in two variables. A differential certificate gives an exact identity whose diagonal coefficients yield the recurrence.
+\end{abstract}
+
+\section{Statement}
+Set
+\[
+ a_n=\sum_{k=0}^{\lfloor n/2\rfloor}\binom{n-k}{k}
+ \sum_{i=0}^n(-1)^i\binom{k}{i}\binom{n-2k}{k-i},
+\]
+with a binomial coefficient taken as zero outside its natural range. The sequence begins \(1,1,0,1,5,6,3,13,42\), as in the OEIS entry \cite{oeis}.
+
+\begin{theorem}
+For every integer \(n\geq 5\),
+\begin{align*}
+0={}&na_n-na_{n-1}+na_{n-2}+3(1-n)a_{n-3}\\
+ &+(13-5n)a_{n-4}+(n-3)a_{n-5}.
+\end{align*}
+\end{theorem}
+
+\section{A rational diagonal}
+For \(u,v\) in a commutative ring, write
+\[
+ F_n(u,v)=\sum_{k=0}^{\lfloor n/2\rfloor}
+             \binom{n-k}{k}u^{n-2k}v^k .
+\]
+Pascal's identity, with the out-of-range terms zero, gives
+\(F_0=1,\ F_1=u\), and \(F_{n+2}=uF_{n+1}+vF_n\).
+Define \(P_n(x)=F_n(x+x^2,x-x^2)\). The \(k\)-th summand of \(P_n\) is
+\[
+ \binom{n-k}{k}x^{n-k}(1+x)^{n-2k}(1-x)^k .
+\]
+Its coefficient at degree \(n\) is the prefactor times the coefficient
+at degree \(k\) of \((1+x)^{n-2k}(1-x)^k\). Expanding the two binomials
+shows that \([x^n]P_n(x)=a_n\).
+
+Let \(G(z,x)=\sum_{n\geq0}P_n(x)z^n\) in the formal series ring
+\(\mathbb Q[[z,x]]\). The initial values and recurrence for \(F_n\)
+give
+\[
+ qG=1,\qquad q=1-zx(1+x)-z^2x(1-x).
+\]
+Since \(q\) has constant term one, \(G=q^{-1}\). Thus
+\(a_n=[z^nx^n]G\). All subsequent operations are formal; no analytic
+convergence is needed.
+
+\section{Differential certificate}
+Put \(t=zx\), \(\Delta=x\partial_x-z\partial_z\), and
+\begin{align*}
+ d(t)&=1-2t+3t^2-6t^3+t^4,\\
+ N(z,x)&=2x-2z^2x^3+4z^2x^2-4z+2z^2x.
+\end{align*}
+The certificate is
+\begin{equation}\label{eq:certificate}
+ 2d(t)\partial_zG+xd'(t)G=x\Delta(NG).
+\end{equation}
+For completeness, here is a polynomial verification. Differentiating
+\(qG=1\) gives \(qG_z=-q_zG\) and \(qG_x=-q_xG\).
+After expanding the right-hand side of \eqref{eq:certificate},
+multiplying the difference of the two sides by \(q\) and using those
+relations, the remaining factor of \(G\) is
+\[
+ -\bigl(2d+xzN\bigr)q_z+x^2Nq_x+
+ q\bigl(xd'-x\Delta N\bigr).
+\]
+Substitution of the displayed polynomials makes this expression zero
+by expansion in \(z,x\). Since \(qG=1\), multiplication by \(q\) is
+injective, proving the certificate. This identity is verified by
+polynomial arithmetic in the Lean lemma \texttt{rational\_certificate}.
+
+Multiply \eqref{eq:certificate} by \(z(1+t)/2\).
+With \(U=z\partial_zG\) and \(E=NG\), this gives
+\[
+ A(t)U+B(t)G=\tfrac12t(1+t)\Delta E,
+\]
+where
+\begin{align*}
+ A(t)&=1-t+t^2-3t^3-5t^4+t^5,\\
+ B(t)&=-t+2t^2-6t^3-7t^4+2t^5.
+\end{align*}
+For any series \(H\), the coefficient of \(z^mx^m\) in \(\Delta H\)
+is \((m-m)[z^mx^m]H=0\). Multiplication by \(t^j\) merely shifts both
+indices equally. Hence the right-hand side has zero diagonal coefficients.
+
+\section{Extraction of the recurrence}
+If \(A_j,B_j\) are the coefficients of the preceding polynomials,
+the coefficient at \(z^nx^n\), for \(n\geq5\), is
+\[
+ \sum_{j=0}^5\bigl((n-j)A_j+B_j\bigr)a_{n-j}=0.
+\]
+The six coefficients, in order, are
+\[
+ n,\quad -n,\quad n,\quad 3-3n,\quad 13-5n,\quad n-3.
+\]
+This is precisely the claimed recurrence. The argument applies to
+every \(n\geq5\), so there is no finite verification cutoff.
+
+\section{Formal proof and attribution}
+The conjecture is attributed to Mathar in A099038 \cite{oeis}.
+The registered statement credits \texttt{hermitokatt}. The formal
+proof \cite{formal} defines the polynomial recurrence over a generic
+commutative ring, constructs the rational bivariate series, verifies
+the certificate and extracts its diagonal. Its final declaration is
+\texttt{OMA.solution}, of the exact type of the archived statement.
+The original Lean sources are included in the collection; the
+accepted upstream proof check passed. Jerry Jiaheng Chen submitted the
+proof with Codex (GPT-6.2 Astra) and prepared this exposition with AI
+assistance. The differential-certificate method belongs to the
+general theory of holonomic and diagonal series \cite{lipshitz}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., \emph{A099038}, including the conjecture of R. J. Mathar, 21 December 2014. \url{https://oeis.org/A099038}.
+\bibitem{lipshitz} L. Lipshitz, The diagonal of a D-finite power series is D-finite, \emph{J. Algebra} 113 (1988), 373--378.
+\bibitem{formal} J.J.Chen, \emph{Lean proof of A099038}, Left to Solve, pull request 30620, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/30620}.
+\end{thebibliography}
+\end{document}

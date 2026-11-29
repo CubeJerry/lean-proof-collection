@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{A recurrence for an atomic-permutation factorial sum}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\hypersetup{pdftitle={A recurrence for an atomic-permutation factorial sum},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A241193}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Mathar's order-three recurrence for the factorial sum in
+OEIS A241193. Reflection of the summation index gives a hypergeometric
+summand with simple ratios. An explicit rational certificate
+telescopes the four rows on their common support, and a separate
+boundary identity cancels the six remaining terms.
+\end{abstract}
+
+\section{Statement}
+For \(n\geq1\) define
+\[
+ a_n=\sum_{j=1}^{n}\frac{3n-j-1}{2n-j}
+        \frac{(3n-j-2)!}{((n-1)!)^2(n-j)!}.
+\]
+The sequence in A241193 begins \(1,11,181,3499,73501\).
+Let
+\begin{align*}
+ p_0(n)&=-(2n-1)(n-1)^2,\\
+ p_1(n)&=2(32n^3-131n^2+187n-94),\\
+ p_2(n)&=3(-86n^3+721n^2-1896n+1617),\\
+ p_3(n)&=-18(2n-5)(3n-8)(3n-7).
+\end{align*}
+
+\begin{theorem}
+For all integers \(n\geq4\),
+\[
+ \sum_{j=0}^3p_j(n)a_{n-j}=0.
+\]
+\end{theorem}
+This is the recurrence conjectured by R. J. Mathar in A241193
+\cite{oeis}. The lower bound \(n\geq4\) is required because the
+sequence has offset one.
+
+\section{Reflecting the sum}
+Set \(k=n-j\) in the defining sum. Then \(0\leq k<n\) and
+\[
+ a_n=\sum_{k=0}^{n-1}f(n,k),\qquad
+ f(n,k)=\frac{(2n+k-1)!}{(n+k)((n-1)!)^2k!}.
+\]
+Here the factorial step combines \(3n-j-1\) with
+\((3n-j-2)!\). The summand formula makes sense for all \(n\geq1\),
+\(k\geq0\), including indices outside the summation interval.
+Define
+\begin{align*}
+ u(n,k)&=\frac{(2n+k)(n+k)}{(k+1)(n+k+1)},\\
+ v(n,k)&=\frac{(n-1)^2(n+k)}
+ {(2n+k-1)(2n+k-2)(n+k-1)}.
+\end{align*}
+Cancellation of factorials yields
+\(f(n,k+1)=u(n,k)f(n,k)\) for \(n\geq1\) and
+\(f(n-1,k)=v(n,k)f(n,k)\) for \(n\geq2\).
+
+\section{The telescoping certificate}
+Write \(x^{\underline r}=\prod_{i=0}^{r-1}(x-i)\).
+The certificate is
+\begin{equation}\label{eq:R}
+ D(n,k)=(2n+k-1)^{\underline6}(n+k-1)^{\underline3},
+ \qquad R(n,k)=\frac{k(n+k)C(n,k)}{D(n,k)},
+\end{equation}
+with \(C(n,k)\) given explicitly in the appendix.
+All factors in \(D(n,k)\) and in the relevant ratios are positive
+for \(n\geq4,\ k\geq0\), including the ratios for \(n-1,n-2\)
+used below. The certificate satisfies
+\begin{align}
+ u(n,k)R(n,k+1)-R(n,k)
+ ={}&p_0(n)+p_1(n)v(n,k)\notag\\
+ &+p_2(n)v(n,k)v(n-1,k)\notag\\
+ &+p_3(n)v(n,k)v(n-1,k)v(n-2,k).
+ \label{eq:cert}
+\end{align}
+To verify it without manipulating factorials, define
+\begin{align*}
+ T_1&=(n-1)^2(n+k)(2n+k-3)^{\underline4}
+             (n+k-2)(n+k-3),\\
+ T_2&=((n-1)(n-2))^2(n+k)(2n+k-5)^{\underline2}
+             (n+k-1)(n+k-3),\\
+ T_3&=((n-1)(n-2)(n-3))^2(n+k)(n+k-1)(n+k-2).
+\end{align*}
+The products of the successive \(v\)'s are \(T_j/D\).
+On the left, substitution of \eqref{eq:R} cancels factors so that
+multiplication by \(D\) gives
+\begin{align*}
+ &(2n+k-6)(n+k-3)C(n,k+1)-k(n+k)C(n,k)\\
+ &\hspace{2em}=p_0D+p_1T_1+p_2T_2+p_3T_3.
+\end{align*}
+This is an equality of polynomials in \(n,k\), verified by expanding
+the coefficients in the appendix. It is the Lean lemma
+\texttt{poly\_cert}; the nonzero denominators justify reversing the
+clearing of fractions.
+
+Multiplying \eqref{eq:cert} by \(f(n,k)\) and applying the ratios gives
+\[
+ \sum_{j=0}^3p_j(n)f(n-j,k)=g(k+1)-g(k),
+ \qquad g(k)=f(n,k)R(n,k).
+\]
+Set \(m=n-3\). All four sums contain indices \(0,\ldots,m-1\).
+Summation on that common interval leaves \(g(m)-g(0)=g(m)\),
+because \(R(n,0)=0\).
+
+\section{Boundary cancellation}
+The remaining row lengths are \(m+3,m+2,m+1,m\).
+Consequently the full recurrence sum is \(f(n,m)\) times
+\begin{align*}
+ H(n)={}&R(n,m)\\
+ &+p_0(n)\bigl(1+u(n,m)+u(n,m)u(n,m+1)\bigr)\\
+ &+p_1(n)\bigl(v(n,m)+u(n,m)v(n,m+1)\bigr)\\
+ &+p_2(n)v(n,m)v(n-1,m).
+\end{align*}
+The six extra summands are exactly the three from the first row,
+two from the second, and one from the third. With \(m=n-3\),
+the rational expression \(H(n)\) is zero: substituting the displayed
+\(R,u,v,p_j\), clearing their nonzero denominators and expanding
+gives the zero polynomial. This second exact identity is
+\texttt{boundaryQ} in the archived Lean proof. It establishes
+the cancellation for every \(n\geq4\), including \(n=4\).
+Together with the telescoping sum, it proves the theorem.
+
+\section{Formal proof and attribution}
+The recurrence was proposed by R. J. Mathar in OEIS A241193
+\cite{oeis}. The sequence's combinatorial context is the atomic
+permutations studied by Fewster and Siemssen \cite{fewster}.
+This note proves the recurrence of the defining factorial sum;
+it does not independently rederive its combinatorial enumeration.
+The method is finite hypergeometric telescoping in the tradition of
+Gosper \cite{gosper}. The Lean statement credits \texttt{vivanpoddar}.
+The accepted proof \cite{formal} checks the index reflection, the
+ratio identities, both polynomial certificates and the finite-sum
+boundary calculation. Its final declaration is \texttt{OMA.solution}.
+Jerry Jiaheng Chen submitted the proof with Codex (GPT-6.2 Astra)
+and prepared this exposition with AI assistance.
+
+\appendix
+\section{Certificate coefficients}
+For a compact specification, write
+\[
+ C(n,k)=-\tfrac12(n-1)^2\sum_{r=0}^{8}b_r(n)k^r.
+\]
+The following coefficients are obtained directly from the Horner
+polynomial \texttt{certPoly} of the Lean file.
+\begin{align*}
+ b_8={}&2,\\
+ b_7={}&28n-53,\\
+ b_6={}&106n^2-481n+472,\\
+ b_5={}&-56n^3-254n^2+1248n-921,\\
+ b_4={}&-1126n^4+6504n^3-12951n^2+10709n-3567,\\
+ b_3={}&-2420n^5+17423n^4-41599n^3+28125n^2\\
+       &+23029n-27262,\\
+ b_2={}&-1602n^6+7439n^5+28813n^4-266845n^3\\
+       &+698978n^2-804260n+350841,\\
+ b_1={}&288n^7-14056n^6+151813n^5-748866n^4\\
+       &+2003546n^3-3015254n^2+2406909n-794556,\\
+ b_0={}&2(n-3)(n-2)(n-1)
+   (230n^5-3821n^4+22570n^3\\
+       &\hspace{8em}-61747n^2+79875n-39627).
+\end{align*}
+The polynomial and both identities are also recorded in the
+machine-checkable proof, so the certificate can be checked using
+exact rational arithmetic rather than numerical fitting.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., \emph{A241193}, including the conjecture of R. J. Mathar, 26 August 2014. \url{https://oeis.org/A241193}.
+\bibitem{fewster} C. J. Fewster and D. Siemssen, Enumerating permutations by their run structure, \emph{Electron. J. Combin.} 21(4) (2014), P4.18. \url{https://arxiv.org/abs/1403.1723}.
+\bibitem{gosper} R. W. Gosper, Jr., Decision procedure for indefinite hypergeometric summation, \emph{Proc. Natl. Acad. Sci. USA} 75 (1978), 40--42.
+\bibitem{formal} J.J.Chen, \emph{Lean proof of A241193}, Left to Solve, pull request 30433, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/30433}.
+\end{thebibliography}
+\end{document}

@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/regenerate-pdfs.yml'
+      - 'papers/**/main.tex'
+      - 'papers/proofcollection.sty'
+      - 'catalogue.json'
 
 permissions:
   contents: write
@@ -104,6 +107,6 @@ jobs:
           if git diff --cached --quiet; then
             echo 'No changes to commit.'
           else
-            git commit -m 'Regenerate all mathematical PDFs with updated author and references'
+            git commit -m 'Regenerate mathematical PDFs and record verification'
             git push origin HEAD:main
           fi

@@ -1,5 +1,7 @@
 # Updating the collection
 
+Read [AGENTS.md](AGENTS.md) for the complete inclusion, source, authorship, and verification rules.
+
 Each entry represents one source problem. A file may prove several claims, and
 a refutation may coexist with other positive results. Describe that scope in
 the note instead of counting its lemmas as separate solved problems.
@@ -23,8 +25,7 @@ the note instead of counting its lemmas as separate solved problems.
    requires Python 3.11 or later and Poppler's `pdfinfo`; it does not run Lean.
 
 Keep the count fields in `catalogue.json` consistent with
-`docs/validation/status-audit.json`. Individual problem-page statement reviews
-determine inclusion; a displayed profile total may lag behind those reviews.
+`docs/validation/status-audit.json`. The authoritative review JSON and statement reviews determine inclusion; displayed profile totals or individual pages may lag. See AGENTS.md for resolving discrepancies.
 Preserve any owner-requested exclusions in both records. Each per-paper
 `README.md` should link its PDF, TeX source, accepted proof, original statement,
 metadata, and `citation.bib`, and should identify prior work and AI assistance.

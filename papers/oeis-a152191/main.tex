@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Fibonacci numbers and a period-six trigonometric product}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{29 November 2026}
+\hypersetup{pdftitle={Fibonacci numbers and a period-six trigonometric product},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A152191}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The closed form in OEIS A152191 follows from two evaluations of a
+half-interval trigonometric product. A roots-of-unity factorization
+gives a recurrence on each parity class, identifying the factors as
+Fibonacci numbers and a signed period-six sequence. The unrounded
+product is already an integer.
+\end{abstract}
+
+\section{Statement}
+For \(n\geq1\) let \(m=\lfloor(n-1)/2\rfloor\) and set
+\[
+ R_n=\prod_{k=1}^{m}
+ \left(1+4\cos^2\frac{k\pi}{n}\right)
+ \left(1-4\sin^2\frac{k\pi}{n}\right).
+\]
+The empty product is one. Write \(F_n\) for Fibonacci numbers
+(\(F_0=0,F_1=1\)) and let \(c_j\) repeat the block
+\(1,-1,-2,1,1,0\) from index zero, as in A101675 \cite{coeff}.
+
+\begin{theorem}
+For every \(n>0\),
+\[
+ R_n=(-1)^{n+1}F_n c_{n-1}.
+\]
+In particular, rounding \(R_n\) to the nearest integer gives the
+closed form conjectured for A152191 \cite{oeis}.
+\end{theorem}
+
+\section{Factorization over roots of unity}
+Define the auxiliary product
+\[
+ Q_n(c)=\prod_{k=1}^{\lfloor(n-1)/2\rfloor}
+             \left(c+4\cos^2\frac{k\pi}{n}\right).
+\]
+The identity \(1-4\sin^2\theta=-3+4\cos^2\theta\)
+implies \(R_n=Q_n(1)Q_n(-3)\).
+
+Take \(\alpha,\beta\in\mathbb C\) with
+\(\alpha\beta=-1\) and \(c=\alpha^2+\beta^2-2\). Write
+\(\zeta=e^{2\pi i/n}\). Expanding and using
+\(\zeta^k+\zeta^{-k}=4\cos^2(k\pi/n)-2\), we obtain
+\[
+ c+4\cos^2\frac{k\pi}{n}
+ =(\alpha-\beta\zeta^k)(\alpha-\beta\zeta^{-k}).
+\]
+The primitive-root identity
+\[
+ \prod_{k=0}^{n-1}(\alpha-\beta\zeta^k)
+ =\alpha^n-\beta^n
+\]
+follows by factoring \(X^n-1\). For odd \(n\), the indices
+\(k\) and \(n-k\) with \(1\leq k\leq m\) cover every nonzero
+index once. For even \(n\), they omit only \(n/2\), whose factor
+is \(\alpha+\beta\). Index zero contributes \(\alpha-\beta\)
+in both cases. Consequently,
+\begin{equation}\label{eq:factor}
+ (\alpha-\beta)e_n Q_n(c)=\alpha^n-\beta^n,\qquad
+ e_n=\begin{cases}\alpha+\beta& n\text{ even},\\1& n\text{ odd}.
+ \end{cases}
+\end{equation}
+This includes \(n=1,2\), with no paired indices.
+
+\section{A recurrence on each parity class}
+Suppose additionally \(\alpha-\beta\ne0\) and
+\(\alpha+\beta\ne0\). The numbers \(\alpha^2,\beta^2\) are
+roots of \(X^2-(c+2)X+1\), since
+\(\alpha^2+\beta^2=c+2\) and \(\alpha^2\beta^2=1\).
+Therefore \(\alpha^n-\beta^n\) satisfies
+\[
+ s_{n+4}=(c+2)s_{n+2}-s_n.
+\]
+The nonzero multiplier on the left of \eqref{eq:factor} is
+constant within each parity class, so
+\begin{equation}\label{eq:recurrence}
+ Q_{n+4}(c)=(c+2)Q_{n+2}(c)-Q_n(c)\qquad(n\geq1).
+\end{equation}
+Direct evaluation gives
+\(Q_1(c)=Q_2(c)=1,\ Q_3(c)=c+1,\ Q_4(c)=c+2\).
+
+\subsection*{Evaluation at \(c=1\)}
+Choose
+\(\alpha=(1+\sqrt5)/2,\ \beta=(1-\sqrt5)/2\).
+Both conditions on sums and differences hold, and
+\(\alpha\beta=-1,\ \alpha^2+\beta^2=3\).
+The recurrence is \(Q_{n+4}=3Q_{n+2}-Q_n\).
+Fibonacci numbers obey the same recurrence: twice applying the
+ordinary recurrence gives \(F_{n+4}=3F_{n+2}-F_n\).
+Their first four positive-index values are \(1,1,2,3\),
+which agree with \(Q_n(1)\). Induction on each parity proves
+\(Q_n(1)=F_n\).
+
+\subsection*{Evaluation at \(c=-3\)}
+Take \(\alpha=(1+i\sqrt3)/2,\ \beta=(-1+i\sqrt3)/2\).
+Their product is \(-1\), their squared sum is \(-1\), and
+their sum and difference are nonzero. Now
+\[
+ Q_{n+4}(-3)=-Q_{n+2}(-3)-Q_n(-3).
+\]
+The signed coefficient \(s_n=(-1)^{n+1}c_{n-1}\) is periodic
+with block \(1,1,-2,-1,1,0\) for \(n=1,\ldots,6\).
+Checking the six residue classes establishes
+\(s_{n+4}=-s_{n+2}-s_n\). Its first four values agree with
+\(Q_n(-3)\). Again, parity induction gives \(Q_n(-3)=s_n\).
+
+Multiplying the two evaluations proves the theorem. Because its
+right-hand side is integral, rounding does not change it.
+
+\section{Formal proof and attribution}
+The closed form is attributed to R. J. Mathar in the OEIS entry
+\cite{oeis}. Only that closed form for positive \(n\), rather than
+every assertion in the entry, is the registered target.
+The Lean statement credits \texttt{Haruzame0}.
+The primitive-root factorization and interval-pairing method are
+adapted from the proof of the distinct sequence A152046 contributed
+by \texttt{rickmanelius} \cite{neighbor}; the parameter evaluations,
+parity recurrence and A152191 identity are supplied in the accepted
+formal proof \cite{formal}. The final theorem is
+\texttt{OMA.solution}; its supporting lemmas prove the exact real
+product equality before rounding. Jerry Jiaheng Chen submitted the
+proof with Codex (GPT-6.2 Astra) and prepared this exposition with AI
+assistance. The original Lean statement and proof are archived
+unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., \emph{A152191}, including the closed-form conjecture of R. J. Mathar. \url{https://oeis.org/A152191}.
+\bibitem{coeff} OEIS Foundation Inc., \emph{A101675}. \url{https://oeis.org/A101675}.
+\bibitem{neighbor} \texttt{rickmanelius}, \emph{Lean proof for A152046}, Left to Solve, pull request 12970. \url{https://github.com/lefttosolve2/open-math-agents/pull/12970}.
+\bibitem{formal} J.J.Chen, \emph{Lean proof of A152191}, Left to Solve, pull request 30965, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/30965}.
+\end{thebibliography}
+\end{document}

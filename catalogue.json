@@ -14,16 +14,16 @@
     "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68"
   },
   "status_counts": {
-    "individually_confirmed_results": 20,
-    "profile_displayed_results": 20,
-    "collection_entries": 19,
+    "individually_confirmed_results": 23,
+    "profile_displayed_results": 23,
+    "collection_entries": 22,
     "excluded": [
       {
         "id": "mo-394327",
         "reason": "Excluded at the owner's request; the original complete proof is credited to connoranderson."
       }
     ],
-    "note": "Counts describe source problems, not individual lemmas. The final refresh added A107587, A156276, and A362743. The profile and authoritative statement-review record agree at 20 confirmed results; stale individual page content is documented in the status audit. MO394327 remains excluded at the owner's request.",
+    "note": "23 confirmed source problems in the pinned review record; the owner reported the same profile total. A099038, A152191 and A241193 were added; MO394327 remains excluded. The 59 distinct proof records were reconciled against merged submissions. Routine/substantive labels do not affect inclusion.",
     "profile_total_proofs": 59
   },
   "status_audit_path": "docs/validation/status-audit.json",
@@ -54,6 +54,39 @@
         "proof_submitter": "CubeJerry",
         "statement_contributor": "R-Dson",
         "prior_work": "A. Murthy posed the conjecture; Ray Chandler and Charles R. Greathouse IV supplied earlier numerical data. The note gives the complete certificate at 1728 and makes no minimal-counterexample claim."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a099038",
+      "title": "A recurrence for the diagonal sums of a Krawtchouk triangle",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A099038",
+      "site_url": "https://lefttosolve.com/p/oeis-a099038",
+      "pr_number": 30620,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/30620",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a099038.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a099038.lean",
+        "statement": "upstream/statements/oeis-a099038.lean",
+        "metadata": "metadata/oeis-a099038.json",
+        "pdf": "papers/oeis-a099038/main.pdf",
+        "tex": "papers/oeis-a099038/main.tex",
+        "readme": "papers/oeis-a099038/README.md",
+        "citation": "papers/oeis-a099038/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "hermitokatt",
+        "prior_work": "R. J. Mathar proposed the recurrence; the proof uses a bivariate rational generating series and a differential creative-telescoping certificate."
       },
       "ai_assistance": {
         "proof_agent": "Codex",
@@ -128,6 +161,40 @@
       }
     },
     {
+      "id": "oeis-a152191",
+      "title": "Fibonacci numbers and a period-six trigonometric product",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A152191",
+      "site_url": "https://lefttosolve.com/p/oeis-a152191",
+      "pr_number": 30965,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/30965",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a152191.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a152191.lean",
+        "statement": "upstream/statements/oeis-a152191.lean",
+        "metadata": "metadata/oeis-a152191.json",
+        "pdf": "papers/oeis-a152191/main.pdf",
+        "tex": "papers/oeis-a152191/main.tex",
+        "readme": "papers/oeis-a152191/README.md",
+        "citation": "papers/oeis-a152191/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "Haruzame0",
+        "prior_work": "R. J. Mathar proposed the closed form; the roots-of-unity pairing method is adapted from rickmanelius's proof of the distinct sequence A152046 (PR 12970)."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      },
+      "scope_note": "The registered target is the positive-index closed form after rounding; the proof actually establishes exact equality before rounding. Other OEIS claims are outside the registered target."
+    },
+    {
       "id": "oeis-a156276",
       "title": "Denominators of Euler polynomials at one tenth",
       "verdict": "proved",
@@ -193,6 +260,40 @@
         "proof_model": "gpt-6.2-astra",
         "exposition": true
       }
+    },
+    {
+      "id": "oeis-a241193",
+      "title": "A recurrence for an atomic-permutation factorial sum",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-11-29",
+      "source_url": "https://oeis.org/A241193",
+      "site_url": "https://lefttosolve.com/p/oeis-a241193",
+      "pr_number": 30433,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/30433",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a241193.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a241193.lean",
+        "statement": "upstream/statements/oeis-a241193.lean",
+        "metadata": "metadata/oeis-a241193.json",
+        "pdf": "papers/oeis-a241193/main.pdf",
+        "tex": "papers/oeis-a241193/main.tex",
+        "readme": "papers/oeis-a241193/README.md",
+        "citation": "papers/oeis-a241193/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "vivanpoddar",
+        "prior_work": "R. J. Mathar proposed the recurrence; C. J. Fewster and D. Siemssen introduced atomic permutations. The proof uses a rational Gosper certificate and a six-term boundary identity."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      },
+      "scope_note": "The registered recurrence is for n >= 4 and follows from the given factorial sum, not an independent proof of its combinatorial interpretation."
     },
     {
       "id": "oeis-a250271",

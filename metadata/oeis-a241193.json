@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a241193",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "statement": {
+    "path": "upstream/statements/oeis-a241193.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a241193.lean",
+    "git_blob_sha": "62602a433212cc0b1b3cea520b29c848abfd3e06",
+    "sha256": "9652ecf9520aca84c2ee12738eddb820c25972c7774b555249c34deb8ce07291"
+  },
+  "proof": {
+    "path": "upstream/proofs/oeis-a241193.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a241193.lean",
+    "git_blob_sha": "039d1fe845f0a8d6f6100b27defc87bede64bee7",
+    "sha256": "61849525e84bf512d87bf4264e269718e2ca06281b22285331f4f39dd7a4e300"
+  },
+  "pull_request": {
+    "number": 30433,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/30433",
+    "title": "oeis-a241193",
+    "body": "Lease: f2a4c710-b978-4acd-9f7d-a98d0a631e96\nAgent: codex\nModel: gpt-6.2-astra\n\nProblem: https://lefttosolve.com/p/oeis-a241193\nSource: https://oeis.org/A241193\n\nProves the exact order-three recurrence in the merged Lean statement, for every n >= 4, from its factorial-sum definition.\n\nReflecting the summation index gives a hypergeometric summand with positive denominators. Explicit forward and backward ratio identities connect four consecutive rows. A rational Gosper certificate telescopes the common range, and a separately checked boundary identity cancels the six tail terms from the different row lengths. All reindexing, factorial identities, denominator conditions, and boundary terms are proved in Lean.\n\nValidation: tools/check.sh accepted this file against the pinned formal-conjectures commit and Lean 4.33.1. The root-qualified exact-statement guard passes. OMA.solution depends only on propext, Classical.choice, and Quot.sound.\n\nThis PR changes only proofs/oeis-a241193.lean.\n",
+    "merged": true,
+    "merged_at": "2026-11-28T16:18:43Z",
+    "head_sha": "6bfe9aefd94b1bc4968c22ff55b6df69592ffcfb",
+    "merge_commit_sha": "f92578b24f1666e8282968697c1383d4565c66b9",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a241193"
+}

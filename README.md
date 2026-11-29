@@ -4,15 +4,18 @@ A collection of Lean proofs and disproofs of conjectures, with a mathematical no
 
 ## Results
 
-**19 results: 16 proofs and 3 refutations**
+**22 results: 19 proofs and 3 refutations**
 
 | Conjecture | Result | Proof |
 |---|---|---|
 | [A092925](papers/oeis-a092925/README.md): No zero in the falling-product prime sequence | FALSE | [PDF](papers/oeis-a092925/main.pdf) · [Lean](upstream/proofs/oeis-a092925.lean) |
+| [A099038](papers/oeis-a099038/README.md): Order-five recurrence for Krawtchouk diagonal sums | TRUE | [PDF](papers/oeis-a099038/main.pdf) · [Lean](upstream/proofs/oeis-a099038.lean) |
 | [A105871](papers/oeis-a105871/README.md): Order-six recurrence for a binomial sum | TRUE | [PDF](papers/oeis-a105871/main.pdf) · [Lean](upstream/proofs/oeis-a105871.lean) |
 | [A107587](papers/oeis-a107587/README.md): Two recurrences for even Motzkin paths | TRUE | [PDF](papers/oeis-a107587/main.pdf) · [Lean](upstream/proofs/oeis-a107587.lean) |
+| [A152191](papers/oeis-a152191/README.md): Fibonacci and period-six formula for a trigonometric product | TRUE | [PDF](papers/oeis-a152191/main.pdf) · [Lean](upstream/proofs/oeis-a152191.lean) |
 | [A156276](papers/oeis-a156276/README.md): Euler polynomial denominator recurrence (n ≥ 4) | TRUE | [PDF](papers/oeis-a156276/main.pdf) · [Lean](upstream/proofs/oeis-a156276.lean) |
 | [A219197](papers/oeis-a219197/README.md): Binomial diagonal square root: no coefficient congruent to 3 mod 4 | TRUE | [PDF](papers/oeis-a219197/main.pdf) · [Lean](upstream/proofs/oeis-a219197.lean) |
+| [A241193](papers/oeis-a241193/README.md): Order-three recurrence for an atomic-permutation factorial sum | TRUE | [PDF](papers/oeis-a241193/main.pdf) · [Lean](upstream/proofs/oeis-a241193.lean) |
 | [A250271](papers/oeis-a250271/README.md): Ternary words with a zero signed sum of squared differences | TRUE | [PDF](papers/oeis-a250271/main.pdf) · [Lean](upstream/proofs/oeis-a250271.lean) |
 | [A263660](papers/oeis-a263660/README.md): Alternating permutations with displacement at most two | TRUE | [PDF](papers/oeis-a263660/main.pdf) · [Lean](upstream/proofs/oeis-a263660.lean) |
 | [A294074](papers/oeis-a294074/README.md): Primality criterion for $p2^k+1$ | FALSE | [PDF](papers/oeis-a294074/main.pdf) · [Lean](upstream/proofs/oeis-a294074.lean) |
@@ -32,9 +35,9 @@ TRUE means the registered statement was proved; FALSE means it was refuted. The 
 
 ## Scope
 
-This is a snapshot of the confirmed statements on [Left to Solve](https://lefttosolve.com/a/CubeJerry) as of 29 November 2026 (Melbourne time). At the recorded cutoff, 20 of 59 proof records had confirmed statement reviews. MO394327 is excluded because its complete proof was supplied by another contributor. Pending statement reviews and already-known results are outside the collection.
+This is a snapshot of the confirmed statements on [Left to Solve](https://lefttosolve.com/a/CubeJerry) as of 29 November 2026 (Melbourne time). At the recorded cutoff, 23 of 59 proof records had confirmed statement reviews. MO394327 is excluded because its complete proof was supplied by another contributor. Pending statement reviews and already-known results are outside the collection.
 
-All 19 original submissions passed the upstream `check-proof` workflow before merging. The archived statements and proofs match the pinned upstream snapshot byte for byte. For A395088, the original accepted submission is also retained alongside the later shortened upstream proof. See the [statement-review audit](docs/validation/status-audit.json) and [upstream CI audit](docs/validation/upstream-ci-audit.json) for the records. Statement review checks fidelity to the original question; Lean checks the formal derivation. Neither establishes historical priority.
+All 22 original submissions passed the upstream `check-proof` workflow before merging. The archived statements and proofs match the pinned upstream snapshot byte for byte. For A395088, the original accepted submission is also retained alongside the later shortened upstream proof. See the [statement-review audit](docs/validation/status-audit.json) and [upstream CI audit](docs/validation/upstream-ci-audit.json) for the records. Statement review checks fidelity to the original question; Lean checks the formal derivation. Neither establishes historical priority.
 
 ## Repository layout
 

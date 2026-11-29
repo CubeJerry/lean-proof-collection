@@ -1,6 +1,6 @@
 # Validation record
 
-All 19 results passed the collection's Lean build, exact-statement check, and
+The initial 19 results passed the collection's Lean build, exact-statement check, and
 transitive axiom audit at commit
 [`3482be7f4f544a1318326a9dc926fa24ae6ca251`](https://github.com/CubeJerry/lean-proof-collection/commit/3482be7f4f544a1318326a9dc926fa24ae6ca251).
 The [Lean workflow](https://github.com/CubeJerry/lean-proof-collection/actions/runs/46203543637)
@@ -10,7 +10,7 @@ both completed successfully on 29 November 2026 in Melbourne.
 ## Formal verification
 
 [`ci-replay.json`](ci-replay.json) joins the seven CI reports and checks their
-coverage against the catalogue. Every result appears exactly once. The theorem
+coverage against the original 19-entry catalogue. Every result appears exactly once. The theorem
 names, root-qualified targets, proof hashes, and statement hashes match the
 archived sources and metadata. Every reported axiom belongs to the allowed set
 `propext`, `Classical.choice`, and `Quot.sound`; none depends on `sorryAx`.
@@ -29,13 +29,18 @@ A092925's complete build and audit took 865.435 seconds in this run. Its proof
 contains 1,727 kernel-checked certificates. The compiler used one worker and
 disabled asynchronous elaboration; the original proof bytes were unchanged.
 
+## Collection refresh
+
+A099038, A152191 and A241193 were added after the initial 19-result replay. Their original upstream checks passed and their archived proof blobs match the merged submissions. The historical 19-result replay below does not cover these additions; consult the new Lean workflow run for their standalone verification.
+
 ## Other checks
 
 | Record | Scope |
 |---|---|
-| [`status-audit.json`](status-audit.json) | The final inclusion audit: 20 confirmed source problems, with MO394327 excluded at the owner's request. |
+| [`status-audit.json`](status-audit.json) | The latest inclusion audit: 23 confirmed source problems, with MO394327 excluded at the owner's request. |
 | [`upstream-ci-audit.json`](upstream-ci-audit.json) | The original accepted submissions' workflow results and their relationship to the archived snapshot. |
 | [`pdf-review.json`](pdf-review.json) | Source and PDF hashes, page counts, and visual review of all 75 pages across the 19 notes. |
+| [`pdf-regeneration.json`](pdf-regeneration.json) | Rebuilt PDF hashes, author checks and render records for the latest completed regeneration. |
 | [`a092925-certificates.json`](a092925-certificates.json) | An independent arithmetic check of all 1,727 witnesses used in the A092925 refutation. |
 | [`local-replay.json`](local-replay.json) | Local diagnostic attempts, including six completed results and resource-limited or interrupted runs. The complete 19-result verification is recorded in the CI reports above. |
 

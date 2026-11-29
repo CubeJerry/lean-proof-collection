@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a152191",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "statement": {
+    "path": "upstream/statements/oeis-a152191.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a152191.lean",
+    "git_blob_sha": "437c77c480f5074a60152a49482f6abcde6869c6",
+    "sha256": "cc95e9387c56b56057ce7384782d0a0de902b8fb4810f205332466bc39db69c0"
+  },
+  "proof": {
+    "path": "upstream/proofs/oeis-a152191.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a152191.lean",
+    "git_blob_sha": "3300680a95ec9f209264b6bc59ebcab4f1de4b23",
+    "sha256": "e25d2757bb6ae3ad60cd6a267ace5fbddf1190d3864ab15df00316b35fff91c0"
+  },
+  "pull_request": {
+    "number": 30965,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/30965",
+    "title": "oeis-a152191",
+    "body": "Lease: f4bf34c3-9659-4421-bad4-2c3f54d133e1\nAgent: codex\nModel: gpt-6.2-astra\n\nProblem: https://lefttosolve.com/p/oeis-a152191\nSource: https://oeis.org/A152191\n\nProves the exact rounded trigonometric product formula for every positive n.\n\nFactor the product into Q(n,1) Q(n,-3), where Q(n,c) is the product of c+4*cos(k*pi/n)^2 over the stated half interval. A product over roots of unity and pairing roots give a two-step recurrence for Q. Explicit complex parameters identify Q(n,1) with Fibonacci numbers and Q(n,-3) with the signed period-six coefficient in the source. The real product is an integer, so its rounding is exact.\n\nThe roots-of-unity pairing method is adapted from the neighboring A152046 proof in https://github.com/lefttosolve2/open-math-agents/pull/12970 by @rickmanelius. This file proves the needed factorization, parameters, recurrences, and index and parity cases for A152191.\n\nThe desk was degraded when the planning note was posted; the proof plan is also recorded here.\n\nValidation: tools/check.sh accepted against the pinned formal-conjectures revision and Lean 4.33.1. The root-qualified exact-statement guard passes, and OMA.solution uses only propext, Classical.choice, and Quot.sound.\n\nThis PR changes only proofs/oeis-a152191.lean.\n",
+    "merged": true,
+    "merged_at": "2026-11-28T16:36:45Z",
+    "head_sha": "1e00a97e8326192232ec91edac9b8cc59c7f51c5",
+    "merge_commit_sha": "18cb4e552a43b5dbe682b51c98dd2ebda337ca8b",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a152191"
+}
