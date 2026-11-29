@@ -31,7 +31,7 @@ A collection of Lean proofs and disproofs of conjectures, with a mathematical no
 | [A398343](papers/oeis-a398343/README.md): Finite fibres of the radical-divisor quotient | TRUE | [PDF](papers/oeis-a398343/main.pdf) · [Lean](upstream/proofs/oeis-a398343.lean) |
 | [A398920](papers/oeis-a398920/README.md): Counting positive solutions of $ab+bc+cd\le N$ | TRUE | [PDF](papers/oeis-a398920/main.pdf) · [Lean](upstream/proofs/oeis-a398920.lean) |
 
-TRUE means the registered statement was proved; FALSE means it was refuted. The conjecture links lead to the original question, statement, submission and attribution. A395111 refutes the conjunction of two claims; its density-zero claim is true. A362743 covers only the first sentence of Sun's Conjecture 1.
+TRUE means the registered statement was proved; FALSE means it was refuted. The conjecture links lead to the original question, statement, submission and attribution. 
 
 ## Scope
 
