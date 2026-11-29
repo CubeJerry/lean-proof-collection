@@ -94,10 +94,6 @@ Pass a problem identifier to `build_pdfs.py` to rebuild one note. Each note give
 
 ## Citation and licensing
 
-**Collection citation:** J.J.Chen (2026). *Lean Proof Collection*. Zenodo. [10.5281/zenodo.24641205](https://doi.org/10.5281/zenodo.24641205).
-
-Use [CITATION.cff](CITATION.cff) for machine-readable citation metadata, or the `citation.bib` in each paper directory to cite an individual note. The Zenodo DOI identifies the collection, not each individual paper. When citing a particular version, retain its version-specific DOI or commit and the original problem and proof references. See [archiving guidance](docs/ARCHIVING.md).
-
-New tooling and metadata use the MIT licence; original expository text uses CC BY 4.0. Archived upstream files retain their original rights and attribution. See [LICENSE.md](LICENSE.md) and [THIRD_PARTY.md](THIRD_PARTY.md).
+**Collection citation:** Chen JJH (2026). *Lean Proof Collection*. Zenodo. [10.5281/zenodo.24641205](https://doi.org/10.5281/zenodo.24641205).
 
 For corrections or new entries, see [CONTRIBUTING.md](CONTRIBUTING.md).
