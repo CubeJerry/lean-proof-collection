@@ -1,9 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{Ternary words with a zero signed sum of squared differences\\[0.4em]\large Enumeration and generating function for OEIS A250271}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
-\hypersetup{pdftitle={Ternary words with a zero signed sum of squared differences},pdfauthor={Jerry Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A250271},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A250271}}
+\hypersetup{pdftitle={Ternary words with a zero signed sum of squared differences},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A250271},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A250271}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -101,10 +101,10 @@ The length-two path-count vector equals $U+W+Y$. Induction consequently gives th
 The sums over the three initial states are $4,2,-8,-4,15$, respectively. Substitution gives Theorem~\ref{thm:count}. The declarations \texttt{signedSumZero\_iff}, \texttt{card\_accepted}, \texttt{count\_formula}, and \texttt{generating\_function} record these steps. The final \texttt{OMA.solution} proves both conjuncts of the registered target \cite{formal}.
 
 \section{Source and contribution record}
-R.H. Hardin supplied the sequence, and Colin Barker proposed the formula and generating function in November 2018 \cite{oeis}. The registered Lean statement was contributed by \texttt{VashaTS}. The accepted proof was developed and submitted under \texttt{CubeJerry} using Codex with \texttt{gpt-6.2-astra}. The pull request acknowledges \texttt{physbuzz}'s independently posted generating-function lemma while recording that the submitted implementation used the submitting team's independently completed code \cite{formal}. Jerry Chen prepared this exposition with AI assistance. The direct enumeration in Section~2 is an explanatory derivation from the formally proved sign criterion; the archived source uses the finite-state calculation described above.
+R.H. Hardin supplied the sequence, and Colin Barker proposed the formula and generating function in November 2018 \cite{oeis}. The registered Lean statement was contributed by \texttt{VashaTS}. The accepted proof was developed and submitted by Jerry Jiaheng Chen using Codex with \texttt{gpt-6.2-astra}. The pull request acknowledges \texttt{physbuzz}'s independently posted generating-function lemma while recording that the submitted implementation used the submitting team's independently completed code \cite{formal}. Jerry Jiaheng Chen prepared this exposition with AI assistance. The direct enumeration in Section~2 is an explanatory derivation from the formally proved sign criterion; the archived source uses the finite-state calculation described above.
 
 \begin{thebibliography}{9}
 \bibitem{oeis} R.H. Hardin, \emph{OEIS A250271: Ternary arrays admitting a zero signed sum of squared adjacent differences}, with conjectures of Colin Barker, 12 November 2018. \url{https://oeis.org/A250271}.
-\bibitem{formal} CubeJerry, \emph{Lean proof of A250271}, Left to Solve, pull request 34993, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/34993}. Archived proof: \texttt{upstream/proofs/oeis-a250271.lean}; statement: \texttt{upstream/statements/oeis-a250271.lean}.
+\bibitem{formal} J.J.Chen, \emph{Lean proof of A250271}, Left to Solve, pull request 34993, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/34993}. Archived proof: \texttt{upstream/proofs/oeis-a250271.lean}; statement: \texttt{upstream/statements/oeis-a250271.lean}.
 \end{thebibliography}
 \end{document}

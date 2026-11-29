@@ -30,7 +30,7 @@ The original problem is [OEIS A343913](https://oeis.org/A343913); its [Left to S
 
 Zhi-Wei Sun posed the infinitude conjecture. The proof constructs a growing family through a Pell-type transformation and verifies its identities directly.
 
-The registered Lean statement credits `luciusacarr`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `luciusacarr`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2-astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

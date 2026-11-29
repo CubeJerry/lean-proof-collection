@@ -1,9 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{Two questions about radical-constrained partitions\\[0.4em]\large A missing value and a density-zero theorem for OEIS A395111}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
-\hypersetup{pdftitle={Two questions about radical-constrained partitions},pdfauthor={Jerry Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A395111},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A395111}}
+\hypersetup{pdftitle={Two questions about radical-constrained partitions},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A395111},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A395111}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -146,13 +146,13 @@ Multiplying a density-zero set by a fixed positive integer preserves density zer
 \section{Formalization and provenance}
 The formal development first proves the recurrence-based results and then identifies each recurrence with the cardinality of the corresponding finite set of partitions. The declarations \texttt{radicalWays\_card} and \texttt{squareWays\_card} establish that bridge. The theorem \texttt{original\_partition\_results} combines the counterexample with the density-zero statement directly for those partition sets. The final \texttt{OMA.disproof} refutes the conjunction registered by Left to Solve; its status does not negate the separate theorem \texttt{density\_zero} \cite{formal}.
 
-Huber supplied the sequence and both conjectures \cite{oeis}. The auxiliary squarefree-part count is OEIS A087188 \cite{squarefree}. The proof uses Bertrand's postulate, existence of arbitrarily large primes congruent to one, and squarefree decomposition as supplied by Mathlib. The statement and accepted proof were submitted by \texttt{CubeJerry} with Codex; the pull request records the model declaration. Jerry Chen prepared this exposition with AI assistance. The elementary arguments above explain the accepted formal development and distinguish the two conjectures throughout.
+Huber supplied the sequence and both conjectures \cite{oeis}. The auxiliary squarefree-part count is OEIS A087188 \cite{squarefree}. The proof uses Bertrand's postulate, existence of arbitrarily large primes congruent to one, and squarefree decomposition as supplied by Mathlib. The statement and accepted proof were submitted by Jerry Jiaheng Chen with Codex; the pull request records the model declaration. Jerry Jiaheng Chen prepared this exposition with AI assistance. The elementary arguments above explain the accepted formal development and distinguish the two conjectures throughout.
 
 \begin{thebibliography}{9}
 \small
 \bibitem{oeis} Felix Huber, \emph{A395111: Distinct-part partitions with prescribed radical sum}, The On-Line Encyclopedia of Integer Sequences, 15 April 2026. \url{https://oeis.org/A395111}.
 \bibitem{squarefree} The OEIS Foundation, \emph{A087188: Partitions into distinct squarefree parts}. \url{https://oeis.org/A087188}.
-\bibitem{formal} CubeJerry, \emph{Lean disproof and density theorem for A395111}, Left to Solve, pull request 26144, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/26144}. Archived source: \texttt{upstream/proofs/oeis-a395111.lean}.
+\bibitem{formal} J.J.Chen, \emph{Lean disproof and density theorem for A395111}, Left to Solve, pull request 26144, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/26144}. Archived source: \texttt{upstream/proofs/oeis-a395111.lean}.
 \bibitem{bertrand} The Mathlib contributors, \emph{Bertrand's postulate}. \href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Bertrand.lean}{Mathlib, revision \texttt{0df444a3}}.
 \bibitem{primeone} The Mathlib contributors, \emph{Primes congruent to one}. \href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/PrimesCongruentOne.lean}{Mathlib, revision \texttt{0df444a3}}.
 \end{thebibliography}

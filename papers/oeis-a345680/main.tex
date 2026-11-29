@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{Consecutive integers reaching zero under an alternating digit map\\\large A proof of the conjecture in OEIS A345680}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
 \begin{document}
 \maketitle
@@ -116,7 +116,7 @@ Long consecutive runs under digit iteration have been studied for happy numbers 
 
 The accepted proof, \texttt{upstream/proofs/oeis-a345680.lean}, defines \texttt{g}, \texttt{delta}, and \texttt{Good}. The lemmas \texttt{g\_concat}, \texttt{g\_surjective}, and \texttt{good\_of\_image\_of\_digits} implement the prefix and lifting arguments. The abstract finite-set argument is \texttt{A345680Synchronize.all\_good}; \texttt{OMA.solution} applies it to a finite interval.
 
-The Lean statement credits \texttt{rpabani}. The proof was submitted by \texttt{CubeJerry} in pull request \#32901, which records Codex with GPT-6.2 Astra and states that the argument and code were developed independently of the related papers \cite{pr}. This exposition was prepared with AI assistance from that accepted proof. The related finite-set constructions are cited for their mathematical antecedents.
+The Lean statement credits \texttt{rpabani}. The proof was submitted by Jerry Jiaheng Chen in pull request \#32901, which records Codex with GPT-6.2 Astra and states that the argument and code were developed independently of the related papers \cite{pr}. This exposition was prepared with AI assistance from that accepted proof. The related finite-set constructions are cited for their mathematical antecedents.
 
 \appendix
 \section{The two-offset certificate}\label{sec:table}
@@ -127,6 +127,6 @@ Each group of three columns records $(d,c_1(d),c_2(d))$. All entries are nonnega
 \bibitem{oeis} The OEIS contributors, \emph{A345680}. \url{https://oeis.org/A345680}.
 \bibitem{chase} Zachary Chase, \emph{On the iterates of digit maps}, Integers \textbf{18} (2018), paper A86. \url{https://math.colgate.edu/~integers/s86/s86.pdf}.
 \bibitem{grundman} Helen G. Grundman, \emph{Closing an open problem on negative base happy numbers}, The Fibonacci Quarterly \textbf{62}, no.~2 (2024), 125--129. \url{https://www.mathstat.dal.ca/FQ/Papers/62-2/grundman11162023.pdf}.
-\bibitem{pr} CubeJerry, \emph{Lean proof of A345680}, Left to Solve pull request \#32901, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/32901}.
+\bibitem{pr} J.J.Chen, \emph{Lean proof of A345680}, Left to Solve pull request \#32901, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/32901}.
 \end{thebibliography}
 \end{document}

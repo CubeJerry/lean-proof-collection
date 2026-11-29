@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{Finite fibres of the radical-divisor quotient\\\large A proof of the conjecture in OEIS A398343}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
 \begin{document}
 \maketitle
@@ -103,12 +103,12 @@ The argument proves finiteness without giving an explicit upper bound for the la
 \section{Formal proof and provenance}
 The accepted Lean file is \texttt{upstream/proofs/oeis-a398343.lean}; the registered statement is archived under \texttt{upstream/statements}. The proof's main components are \texttt{sumrad\_prod}, \texttt{divisor\_bounds}, and \texttt{finite\_prime\_choices}. The last uses Mathlib's finite-antichain theorem for well-quasi-orders \cite{mathlib}. The final theorem is \texttt{OMA.solution}.
 
-The problem and its finite-occurrence conjecture come from the OEIS contributors. The formal statement and proof were submitted under \texttt{CubeJerry}; the proof pull request is \#29160 \cite{pr}. The submission records Codex with GPT-6 as the proof-development tool. This exposition was prepared with AI assistance from the accepted proof. The algebraic factorisation and the classical antichain lemma are credited separately from the proof of this specific finiteness claim.
+The problem and its finite-occurrence conjecture come from the OEIS contributors. The formal statement and proof were submitted by Jerry Jiaheng Chen; the proof pull request is \#29160 \cite{pr}. The submission records Codex with GPT-6 as the proof-development tool. This exposition was prepared with AI assistance from the accepted proof. The algebraic factorisation and the classical antichain lemma are credited separately from the proof of this specific finiteness claim.
 
 \begin{thebibliography}{9}
 \bibitem{oeis} \v{Z}iga Pirc and the OEIS contributors, \emph{A398343}, with a computational factorisation by Amiram Eldar. \url{https://oeis.org/A398343}.
 \bibitem{inputs} The OEIS contributors, \emph{A398342: integers for which the radical-divisor quotient is integral}. \url{https://oeis.org/A398342}.
 \bibitem{mathlib} The Mathlib contributors, \emph{Well-quasi-orders}, revision \texttt{0df444a3}. \url{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Order/WellQuasiOrder.lean}.
-\bibitem{pr} CubeJerry, \emph{Lean proof of A398343}, Left to Solve pull request \#29160, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/29160}.
+\bibitem{pr} J.J.Chen, \emph{Lean proof of A398343}, Left to Solve pull request \#29160, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/29160}.
 \end{thebibliography}
 \end{document}

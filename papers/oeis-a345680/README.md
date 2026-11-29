@@ -30,7 +30,7 @@ The original problem is [OEIS A345680](https://oeis.org/A345680); its [Left to S
 
 The OEIS entry supplies the problem. Zachary Chase and Helen G. Grundman developed related digit-map and finite-set synchronization methods; the note explains why their hypotheses do not directly cover this signed-weight map.
 
-The registered Lean statement credits `rpabani`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `rpabani`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2-astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

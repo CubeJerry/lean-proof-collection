@@ -30,7 +30,7 @@ The original problem is [OEIS A368207](https://oeis.org/A368207); its [Left to S
 
 Roland Bacher supplied the lattice-counting background; Pontus von Brömssen and Chai Wah Wu posed the conjectures. rgoldman73-dev supplied the correction formula, conditional reduction, and balanced-basis uniqueness helper. Those components are reused with attribution; the final proof supplies their missing hypotheses.
 
-The registered Lean statement credits `pyaf`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `pyaf`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2-astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

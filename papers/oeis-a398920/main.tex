@@ -1,9 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{Counting positive solutions of $ab+bc+cd\leq N$\\[0.4em]\large The asymptotic conjecture for OEIS A398920}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
-\hypersetup{pdftitle={Counting positive solutions of ab + bc + cd <= N},pdfauthor={Jerry Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A398920},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A398920}}
+\hypersetup{pdftitle={Counting positive solutions of ab + bc + cd <= N},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A398920},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A398920}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -115,11 +115,11 @@ For $N\geq3$ we have $L\geq1$ and $H_N\leq2L$, so the right side is at most $(11
 \section{Formal statement and source credits}
 The registered Lean definition uses zero-based indices for \eqref{eq:count}. Its function \texttt{triangle N i j} is the inner floor sum. The declarations \texttt{triangle\_estimate}, \texttt{square\_identity}, \texttt{total\_area\_error}, and \texttt{solution} follow the estimates above. The file also defines the actual positive quadruples, constructs \texttt{quadEquiv}, and proves \texttt{count\_original\_quadruples}; the theorem \texttt{original\_quadruples\_asymptotic} consequently states the result directly for $Q(N)$ \cite{formal}.
 
-David Bevan introduced the sequence and proposed the asymptotic formula in A398920 \cite{oeis}. The proof uses elementary floor estimates and harmonic-number bounds; the Lean development imports the latter from Mathlib \cite{mathlib}. The statement and accepted proof were submitted under \texttt{CubeJerry}, with Codex and the model declaration recorded in the pull request. Jerry Chen prepared this exposition with AI assistance. The accompanying Lean proof is the machine-checked artifact; this prose is an explanatory derivation.
+David Bevan introduced the sequence and proposed the asymptotic formula in A398920 \cite{oeis}. The proof uses elementary floor estimates and harmonic-number bounds; the Lean development imports the latter from Mathlib \cite{mathlib}. The statement and accepted proof were submitted by Jerry Jiaheng Chen, with Codex and the model declaration recorded in the pull request. Jerry Jiaheng Chen prepared this exposition with AI assistance. The accompanying Lean proof is the machine-checked artifact; this prose is an explanatory derivation.
 
 \begin{thebibliography}{9}
 \bibitem{oeis} David Bevan, \emph{A398920: Number of solutions of the Diophantine inequality $ab+bc+cd\leq n$}, The On-Line Encyclopedia of Integer Sequences, 14 August 2026. \url{https://oeis.org/A398920}.
-\bibitem{formal} CubeJerry, \emph{Lean proof of A398920}, Left to Solve, pull request 27622, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/27622}. Archived proof: \texttt{upstream/proofs/oeis-a398920.lean}.
+\bibitem{formal} J.J.Chen, \emph{Lean proof of A398920}, Left to Solve, pull request 27622, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/27622}. Archived proof: \texttt{upstream/proofs/oeis-a398920.lean}.
 \bibitem{mathlib} The Mathlib contributors, \emph{Harmonic-number bounds}, Mathlib, revision \texttt{0df444a3}. \url{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Harmonic/Bounds.lean}.
 \end{thebibliography}
 \end{document}

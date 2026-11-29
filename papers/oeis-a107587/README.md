@@ -30,7 +30,7 @@ The original problem is [OEIS A107587](https://oeis.org/A107587); its [Left to S
 
 Paul Barry supplied the OEIS entry and Richard J. Mathar the recurrence conjectures. Gennady Eremin supplied the even-index Catalan sum, numerical checks through 800, and a 2021 generating-function paper; Sergey Kirgizov is credited for the related path interpretation and generating-function work.
 
-The registered Lean statement credits `sntntHb`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `sntntHb`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2-astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

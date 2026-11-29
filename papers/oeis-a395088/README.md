@@ -33,7 +33,7 @@ The pinned upstream snapshot contains the shortened proof from [commit a0936df](
 
 A. H. M. Smeets supplied the morphic sequence and run-length conjecture. The note derives the run description from a finite-word identity and prefix extension.
 
-The registered Lean statement credits `CubeJerry`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits Jerry Jiaheng Chen. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2 astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

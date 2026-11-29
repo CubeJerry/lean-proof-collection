@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{A zero in the falling-product prime sequence\\[0.4em]\large A certified counterexample to OEIS A092925}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
 \begin{document}
 \maketitle
@@ -105,7 +105,7 @@ This proves the first assertion of Theorem~\ref{thm:main}. The set of eligible p
 \section{Source, discovery, and formalization}
 The source entry credits Murthy with the sequence and conjecture, Ray Chandler with additional early terms, and Charles R. Greathouse IV with the table through $n=899$ and the observation that $a(900)$ has $1576$ digits~\cite{oeis}. The search for the present witness began beyond that table. Its exploratory primality screens at other indices do not enter the argument above.
 
-The statement was formalised upstream by \texttt{R-Dson}. Jerry Chen (\texttt{CubeJerry}) submitted the counterexample and its Lean certificate with Codex assistance using GPT-6.2 Astra. Upstream pull request~34688 contains the accepted disproof~\cite{proof}. This AI-assisted exposition follows that file and its certificate data. The final declaration is \texttt{OMA.disproof}, proving the negation of the registered positive-term conjecture; the stronger intermediate declaration \texttt{zero\_value} gives the explicit zero at $1728$.
+The statement was formalised upstream by \texttt{R-Dson}. Jerry Jiaheng Chen submitted the counterexample and its Lean certificate with Codex assistance using GPT-6.2 Astra. Upstream pull request~34688 contains the accepted disproof~\cite{proof}. This AI-assisted exposition follows that file and its certificate data. The final declaration is \texttt{OMA.disproof}, proving the negation of the registered positive-term conjecture; the stronger intermediate declaration \texttt{zero\_value} gives the explicit zero at $1728$.
 
 To rerun the independent arithmetic check from the collection root, use:
 \begin{verbatim}
@@ -117,8 +117,8 @@ The collection's Lean verification command separately checks the formal proof an
 \bibitem{oeis}
 A. Murthy and the OEIS contributors, \emph{A092925: Smallest prime of the form $n(n-1)\cdots(n-k)-1$, or $0$ if no such prime exists}, The On-Line Encyclopedia of Integer Sequences, introduced 18 March 2004. \url{https://oeis.org/A092925}.
 \bibitem{proof}
-J. Chen (\texttt{CubeJerry}), \emph{Disproof of A092925 at $n=1728$}, Left to Solve, pull request~34688, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/34688}.
+J.J.Chen, \emph{Disproof of A092925 at $n=1728$}, Left to Solve, pull request~34688, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/34688}.
 \bibitem{collection}
-J. Chen, \emph{Lean Proof Collection: A092925 certificate and exposition}. \url{https://github.com/CubeJerry/lean-proof-collection/tree/main/papers/oeis-a092925}.
+J.J.Chen, \emph{Lean Proof Collection: A092925 certificate and exposition}. \url{https://github.com/CubeJerry/lean-proof-collection/tree/main/papers/oeis-a092925}.
 \end{thebibliography}
 \end{document}

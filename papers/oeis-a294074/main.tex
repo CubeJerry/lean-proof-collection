@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{A counterexample to a primality criterion\\for numbers of the form $p2^k+1$\\[0.4em]\large OEIS A294074}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
 \begin{document}
 \maketitle
@@ -101,13 +101,13 @@ The discovery search factored this fixed integer and examined divisors $N\equiv3
 \section{Formal proof and contributions}
 The archived Lean file is \path{upstream/proofs/oeis-a294074.lean}. Its lemmas \texttt{prime\_3076237} and \texttt{prime\_p} certify the two larger primes; \texttt{small\_power} checks the exponent-$32$ congruence; and \texttt{passes\_of\_small\_power} lifts it to exponent $32p$. The final declaration \texttt{OMA.disproof} proves the negation of the exact registered statement. The proof was accepted in upstream pull request~32976~\cite{proof}.
 
-Wesolowski supplied the sequence and the conjecture~\cite{oeis}. The counterexample, certificate construction, and Lean submission are credited upstream to Jerry Chen (\texttt{CubeJerry}), with Codex assistance using GPT-6.2 Astra. This exposition was prepared with AI assistance from the accepted formal proof. The source statement, proof, and upstream commit identifiers are retained in the collection; the repository's verification command checks that the final theorem uses no admitted proof.
+Wesolowski supplied the sequence and the conjecture~\cite{oeis}. The counterexample, certificate construction, and Lean submission are credited upstream to Jerry Jiaheng Chen, with Codex assistance using GPT-6.2 Astra. This exposition was prepared with AI assistance from the accepted formal proof. The source statement, proof, and upstream commit identifiers are retained in the collection; the repository's verification command checks that the final theorem uses no admitted proof.
 
 \begin{thebibliography}{9}
 \bibitem{oeis}
 A. Wesolowski, \emph{A294074: Primes of the form $p2^k+1$, where $p$ is an odd prime and $k$ is odd}, The On-Line Encyclopedia of Integer Sequences, 7 February 2018. \url{https://oeis.org/A294074}.
 \bibitem{proof}
-J. Chen (\texttt{CubeJerry}), \emph{Disproof of the A294074 primality criterion}, Left to Solve, pull request~32976, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/32976}.
+J.J.Chen, \emph{Disproof of the A294074 primality criterion}, Left to Solve, pull request~32976, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/32976}.
 \bibitem{mathlib}
 The Mathlib contributors, \emph{Mathlib: Lucas primality criterion}, pinned revision \texttt{0df444a360eaa60ab8c11dca51a86af692955474}. \url{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}.
 \end{thebibliography}

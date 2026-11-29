@@ -1,9 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{Zero runs in the fixed point of $0\mapsto011$, $1\mapsto0$\\[0.4em]\large A proof of the run-length conjecture for OEIS A395088}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
-\hypersetup{pdftitle={Zero runs in the fixed point of the morphism 0 -> 011, 1 -> 0},pdfauthor={Jerry Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A395088},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A395088}}
+\hypersetup{pdftitle={Zero runs in the fixed point of the morphism 0 -> 011, 1 -> 0},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Natural-language exposition and formal proof: OEIS-A395088},pdfkeywords={Lean 4, formal proof, OEIS, OEIS-A395088}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -96,10 +96,10 @@ Starting from the empty word and applying Lemma~\ref{lem:extend} gives admissibl
 \section{Formalization and provenance}
 The archived statement represents zero and one by Boolean values. Its predicate \texttt{LimitPrefix} means that a word occurs as a prefix of some iterate. The two conjuncts of its target assert existence of prefixes of every length and closure of admissible prefixes under \texttt{predicted}. In the proof file, \texttt{growth}, \texttt{extend}, \texttt{double\_expand}, and \texttt{predicted\_prefix} are the formal counterparts of the arguments above. The final declaration \texttt{OMA.solution} has the exact registered target type \cite{formal}.
 
-Smeets supplied the sequence and conjectured run description \cite{oeis}. The Lean statement and proof were submitted by the GitHub account \texttt{CubeJerry}, using Codex with the model declaration recorded in the pull request. Jerry Chen assembled this exposition with AI assistance. The mathematical argument here explains the accepted Lean proof; the PDF itself is not checked by the Lean kernel.
+Smeets supplied the sequence and conjectured run description \cite{oeis}. The Lean statement and proof were submitted by Jerry Jiaheng Chen, using Codex with the model declaration recorded in the pull request. Jerry Jiaheng Chen assembled this exposition with AI assistance. The mathematical argument here explains the accepted Lean proof; the PDF itself is not checked by the Lean kernel.
 
 \begin{thebibliography}{9}
 \bibitem{oeis} A.H.M. Smeets, \emph{A395088: Fixed point of the morphism $0\to011$, $1\to0$}, The On-Line Encyclopedia of Integer Sequences, 11 April 2026. \url{https://oeis.org/A395088}.
-\bibitem{formal} CubeJerry, \emph{Lean proof of A395088}, Left to Solve, pull request 26146, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/26146}. Exact sources are archived in this collection under \texttt{upstream/statements/oeis-a395088.lean} and \texttt{upstream/proofs/oeis-a395088.lean}.
+\bibitem{formal} J.J.Chen, \emph{Lean proof of A395088}, Left to Solve, pull request 26146, merged 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/26146}. Exact sources are archived in this collection under \texttt{upstream/statements/oeis-a395088.lean} and \texttt{upstream/proofs/oeis-a395088.lean}.
 \end{thebibliography}
 \end{document}

@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{A lattice-counting proof of the\\Bacher-number conjectures\\[0.4em]\large OEIS A368207}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
 \begin{document}
 \maketitle
@@ -215,7 +215,7 @@ The even case includes $m=0$.
 \section{Formalization and contributions}
 The accepted file \path{upstream/proofs/oeis-a368207.lean} contains the whole argument. The namespaces \texttt{A368207Lattice}, \texttt{A368207Axes}, and \texttt{A368207AxisCard} implement the lattice and overlap classifications. \texttt{A368207Boundary} performs the finite factor-pair arithmetic; \texttt{A368207DivisorLimit} proves~\eqref{eq:tau} and the divisor limit. The final lattice identity is \texttt{A368207Final.divisor\_identity}. The declaration \texttt{OMA.solution} proves the conjunction of all registered conjectures~\cite{proof}.
 
-Bacher's lattice approach supplies the background for the two basis types~\cite{bacher}. The conjectures are attributed to von Br\"omssen and Wu in the source entry~\cite{oeis}. The contributor \texttt{pyaf} supplied the registered statement. The contributor \texttt{rgoldman73-dev} proposed the general correction formula, proved the conditional reduction, and supplied the balanced-basis uniqueness helper in desk note~151612~\cite{reduction}. Those Lean components are included with attribution in the accepted proof. Jerry Chen (\texttt{CubeJerry}) assembled the completed argument, including the missing lattice classification and an elementary divisor bound, with Codex assistance using GPT-6.2 Astra~\cite{proof}. The earlier reduction's hypotheses are proved, rather than assumed, by the final file.
+Bacher's lattice approach supplies the background for the two basis types~\cite{bacher}. The conjectures are attributed to von Br\"omssen and Wu in the source entry~\cite{oeis}. The contributor \texttt{pyaf} supplied the registered statement. The contributor \texttt{rgoldman73-dev} proposed the general correction formula, proved the conditional reduction, and supplied the balanced-basis uniqueness helper in desk note~151612~\cite{reduction}. Those Lean components are included with attribution in the accepted proof. Jerry Jiaheng Chen assembled the completed argument, including the missing lattice classification and an elementary divisor bound, with Codex assistance using GPT-6.2 Astra~\cite{proof}. The earlier reduction's hypotheses are proved, rather than assumed, by the final file.
 
 This exposition was prepared with AI assistance from that accepted proof. It reorganises the argument into the two counts $I$ and $J$ and states the reused contributions explicitly. The repository retains the upstream files, source hashes, and pull-request metadata so the exposition can be checked against the formal artifact.
 
@@ -227,6 +227,6 @@ R. Bacher, \emph{A Quixotic Proof of Fermat's Two Squares Theorem for Prime Numb
 \bibitem{reduction}
 \texttt{rgoldman73-dev}, \emph{Reduction of the A368207 conjectures to an explicit divisor identity and a divisor-count limit}, Left to Solve, pull request~31996, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/31996}. Balanced-basis uniqueness helper: associated desk note~151612, reproduced with credit in~\cite{proof}.
 \bibitem{proof}
-J. Chen (\texttt{CubeJerry}), \emph{Proof of the registered Bacher-number conjectures}, Left to Solve, pull request~35120, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/35120}.
+J.J.Chen, \emph{Proof of the registered Bacher-number conjectures}, Left to Solve, pull request~35120, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/35120}.
 \end{thebibliography}
 \end{document}

@@ -156,7 +156,7 @@ def check_entry(entry: dict, catalogue: dict, reviewed: dict) -> int:
                 f"{problem_id}: missing LaTeX input {name}")
     bib = files["citation"].read_text(encoding="utf-8")
     require(f"@misc{{chen2026{problem_id[5:]}," in bib and
-            "author = {Chen, Jerry}" in bib and "year = {2026}" in bib and
+            "author = {Chen, J. J.}" in bib and "year = {2026}" in bib and
             f"version = {{{catalogue['version']}}}" in bib and problem_id in bib,
             f"{problem_id}: citation fields do not match the record")
     require(bib.count("{") == bib.count("}"), f"{problem_id}: unbalanced BibTeX braces")

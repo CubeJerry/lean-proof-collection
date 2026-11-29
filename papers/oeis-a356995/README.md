@@ -30,7 +30,7 @@ The original problem is [OEIS A356995](https://oeis.org/A356995); its [Left to S
 
 Peter Bala supplied the underlying sequence theorem and the derived-sequence conjecture. The prior plateau-and-ramp theorem from Notes on A356988 is credited separately from the derived block evaluation.
 
-The registered Lean statement credits `alexandreeberhardt`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `alexandreeberhardt`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2-astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

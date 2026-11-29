@@ -30,7 +30,7 @@ The original problem is [OEIS A105871](https://oeis.org/A105871); its [Left to S
 
 Richard J. Mathar proposed the recurrence. R. William Gosper, Jr., and Doron Zeilberger developed the hypergeometric certificate method used here.
 
-The registered Lean statement credits `vivanpoddar`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `vivanpoddar`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2-astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

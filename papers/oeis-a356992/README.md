@@ -30,7 +30,7 @@ The original problem is [OEIS A356992](https://oeis.org/A356992); its [Left to S
 
 Peter Bala's Notes on A356988 supplies the underlying plateau-and-ramp theorem and a prior slowness result. These are distinguished from the derived-sequence evaluation and complete plateau classification.
 
-The registered Lean statement credits `alexandreeberhardt`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `alexandreeberhardt`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2-astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

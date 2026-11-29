@@ -30,7 +30,7 @@ The original problem is [OEIS A156276](https://oeis.org/A156276); its [Left to S
 
 N. J. A. Sloane entered A156276 on 7 November 2009; Harvey P. Dale stated the recurrence conjecture and supplied accompanying computation on 17 April 2024. The Euler-polynomial generating function is classical, as recorded in NIST DLMF 24.2.8.
 
-The registered Lean statement credits `sntntHb`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `sntntHb`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `GPT-6 Astra Pro`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

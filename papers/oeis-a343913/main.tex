@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{An infinite family of quartic representations\\\large A proof of the infinitude conjecture in OEIS A343913}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
 \begin{document}
 \maketitle
@@ -107,11 +107,11 @@ The identity $11^2-30\cdot2^2=1$ explains preservation of this quadratic form. T
 \section{Formal proof and provenance}
 The accepted file \texttt{upstream/proofs/oeis-a343913.lean} first proves that, for every natural bound $B$, a triple exists with $m>B$. Its lemma \texttt{unbounded\_triples} performs the transformation above. The final theorem \texttt{OMA.solution} converts this unboundedness into infinitude of the registered set.
 
-The conjecture is due to Zhi-Wei Sun, as recorded in the OEIS entry \cite{oeis}. The Lean statement credits \texttt{luciusacarr}; the proof was submitted by \texttt{CubeJerry} in pull request \#26908 \cite{pr}. The submission records Codex with GPT-6.2 Astra. This exposition was prepared with AI assistance from the accepted proof. The Pell transformation is the mechanism of this construction; a classification of all solutions of the associated conic is not required.
+The conjecture is due to Zhi-Wei Sun, as recorded in the OEIS entry \cite{oeis}. The Lean statement credits \texttt{luciusacarr}; the proof was submitted by Jerry Jiaheng Chen in pull request \#26908 \cite{pr}. The submission records Codex with GPT-6.2 Astra. This exposition was prepared with AI assistance from the accepted proof. The Pell transformation is the mechanism of this construction; a classification of all solutions of the associated conic is not required.
 
 \begin{thebibliography}{9}
 \bibitem{oeis} Zhi-Wei Sun and the OEIS contributors, \emph{A343913}, created 3 May 2021. \url{https://oeis.org/A343913}.
-\bibitem{pr} CubeJerry, \emph{Lean proof of A343913}, Left to Solve pull request \#26908, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/26908}.
+\bibitem{pr} J.J.Chen, \emph{Lean proof of A343913}, Left to Solve pull request \#26908, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/26908}.
 \bibitem{source} Left to Solve contributors, \emph{Registered statement and accepted proof of A343913}. \url{https://lefttosolve.com/p/oeis-a343913}.
 \end{thebibliography}
 \end{document}

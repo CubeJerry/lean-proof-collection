@@ -30,7 +30,7 @@ The original problem is [OEIS A219197](https://oeis.org/A219197); its [Left to S
 
 Paul D. Hanna posed the conjecture; Ilya Gutkovskiy supplied the A199033 diagonal formula. Chain.Ren's earlier A183161/A218622 proof is acknowledged as related work on a different binomial sum.
 
-The registered Lean statement credits `luciusacarr`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `luciusacarr`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2-astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

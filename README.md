@@ -1,6 +1,6 @@
 # Lean Proof Collection
 
-A collection of Lean proofs and disproofs of conjectures, with a mathematical note for each result. Maintained by [Jerry Chen (CubeJerry)](https://github.com/CubeJerry).
+A collection of Lean proofs and disproofs of conjectures, with a mathematical note for each result. Maintained by [Jerry Jiaheng Chen](https://github.com/CubeJerry).
 
 ## Results
 
@@ -89,7 +89,7 @@ Pass a problem identifier to `build_pdfs.py` to rebuild one note. Each note give
 
 ## Citation and licensing
 
-Use [CITATION.cff](CITATION.cff) to cite the collection, or the `citation.bib` in each paper directory to cite an individual note. Cite a specific commit or archived release and retain the original problem and proof references. See [archiving guidance](docs/ARCHIVING.md). No DOI has been assigned at this snapshot.
+Cite the collection as J.J.Chen using [CITATION.cff](CITATION.cff), or the `citation.bib` in each paper directory to cite an individual note. Cite a specific commit or archived release and retain the original problem and proof references. See [archiving guidance](docs/ARCHIVING.md). No DOI has been assigned at this snapshot.
 
 New tooling and metadata use the MIT licence; original expository text uses CC BY 4.0. Archived upstream files retain their original rights and attribution. See [LICENSE.md](LICENSE.md) and [THIRD_PARTY.md](THIRD_PARTY.md).
 

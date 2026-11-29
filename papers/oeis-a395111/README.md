@@ -30,7 +30,7 @@ The original problem is [OEIS A395111](https://oeis.org/A395111); its [Left to S
 
 Felix Huber posed both conjectures. The range equality is refuted, while the separate density-zero conjecture is proved. The proof uses Bertrand's postulate, primes congruent to one, and squarefree decomposition through Mathlib.
 
-The registered Lean statement credits `CubeJerry`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits Jerry Jiaheng Chen. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2 astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

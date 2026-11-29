@@ -30,7 +30,7 @@ The original problem is [OEIS A092925](https://oeis.org/A092925); its [Left to S
 
 A. Murthy posed the conjecture; Ray Chandler and Charles R. Greathouse IV supplied earlier numerical data. The note gives the complete certificate at 1728 and makes no minimal-counterexample claim.
 
-The registered Lean statement credits `R-Dson`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `R-Dson`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2-astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{Lucas plateaus in the nested sequence A356992}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
 \begin{document}
 \maketitle
@@ -153,12 +153,12 @@ The slopes have exchanged roles. The values immediately outside each $[E_k,S_{k+
 \section{Formal proof and provenance}
 The accepted file \texttt{upstream/proofs/oeis-a356992.lean} proves all five clauses of the registered target: slowness, plateau heights, ends and starts for $a$, and noninitial plateau heights for $n-a(n)$. The seven-region evaluation is in \texttt{composition\_plateau} and \texttt{composition\_ramp}. The subsequent classification is proved from the endpoint formulas in \texttt{consequences}. The final theorem is \texttt{OMA.solution}.
 
-The plateau-and-ramp theorem for $b$ is Peter Bala's prior work. Bala's notes also prove slowness for this derived sequence while leaving its Lucas plateau heights conjectural \cite{bala}. The explicit evaluation and maximality argument above resolve the registered plateau claims. The Lean statement credits \texttt{alexandreeberhardt}; \texttt{CubeJerry} submitted the formal proof in pull request \#32099, recording Codex with GPT-6.2 Astra \cite{pr}. This exposition was prepared with AI assistance from the accepted proof.
+The plateau-and-ramp theorem for $b$ is Peter Bala's prior work. Bala's notes also prove slowness for this derived sequence while leaving its Lucas plateau heights conjectural \cite{bala}. The explicit evaluation and maximality argument above resolve the registered plateau claims. The Lean statement credits \texttt{alexandreeberhardt}; Jerry Jiaheng Chen submitted the formal proof in pull request \#32099, recording Codex with GPT-6.2 Astra \cite{pr}. This exposition was prepared with AI assistance from the accepted proof.
 
 \begin{thebibliography}{9}
 \bibitem{oeis} Peter Bala and the OEIS contributors, \emph{A356992}. \url{https://oeis.org/A356992}.
 \bibitem{bala} Peter Bala, \emph{Notes on A356988}, 27 September 2022. \url{https://oeis.org/A356988/a356988.pdf}.
 \bibitem{ends} The OEIS contributors, \emph{A013655}. \url{https://oeis.org/A013655}.
-\bibitem{pr} CubeJerry, \emph{Lean proof of A356992}, Left to Solve pull request \#32099, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/32099}.
+\bibitem{pr} J.J.Chen, \emph{Lean proof of A356992}, Left to Solve pull request \#32099, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/32099}.
 \end{thebibliography}
 \end{document}

@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{../proofcollection}
 \title{Fibonacci blocks and exact zero runs in A356995}
-\author{Jerry Chen\\\small Exposition and formal-proof collection}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
 \date{29 November 2026}
 \begin{document}
 \maketitle
@@ -118,12 +118,12 @@ This is the definition \texttt{blockStart} in the registered Lean statement. The
 The accepted file is \texttt{upstream/proofs/oeis-a356995.lean}. It proves the result for every function $b:\mathbb N\to\mathbb N$ satisfying the initial condition and \eqref{eq:rec}. This quantification avoids adding an unproved closed-form description as a hypothesis.
 
 \section{Provenance}
-Peter Bala supplied both the underlying sequence theorem and the conjectural description of the derived sequence \cite{bala,oeis}. The Lean statement credits \texttt{alexandreeberhardt}. The formal proof was submitted by \texttt{CubeJerry} in pull request \#31971, with Codex and GPT-6.2 Astra recorded as the tools used \cite{pr}. This exposition was prepared with AI assistance from that accepted proof. The contribution described here is the exact derived-sequence block evaluation; the plateau-and-ramp theorem for $b$ is Bala's prior result.
+Peter Bala supplied both the underlying sequence theorem and the conjectural description of the derived sequence \cite{bala,oeis}. The Lean statement credits \texttt{alexandreeberhardt}. The formal proof was submitted by Jerry Jiaheng Chen in pull request \#31971, with Codex and GPT-6.2 Astra recorded as the tools used \cite{pr}. This exposition was prepared with AI assistance from that accepted proof. The contribution described here is the exact derived-sequence block evaluation; the plateau-and-ramp theorem for $b$ is Bala's prior result.
 
 \begin{thebibliography}{9}
 \bibitem{oeis} Peter Bala and the OEIS contributors, \emph{A356995}. \url{https://oeis.org/A356995}.
 \bibitem{bala} Peter Bala, \emph{Notes on A356988}, 27 September 2022. \url{https://oeis.org/A356988/a356988.pdf}.
 \bibitem{base} Peter Bala and the OEIS contributors, \emph{A356988}. \url{https://oeis.org/A356988}.
-\bibitem{pr} CubeJerry, \emph{Lean proof of A356995}, Left to Solve pull request \#31971, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/31971}.
+\bibitem{pr} J.J.Chen, \emph{Lean proof of A356995}, Left to Solve pull request \#31971, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/31971}.
 \end{thebibliography}
 \end{document}

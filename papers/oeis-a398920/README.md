@@ -30,7 +30,7 @@ The original problem is [OEIS A398920](https://oeis.org/A398920); its [Left to S
 
 David Bevan supplied the sequence and conjectured asymptotic. The proof uses elementary floor estimates and harmonic-number bounds, with the latter supplied by Mathlib.
 
-The registered Lean statement credits `CubeJerry`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits Jerry Jiaheng Chen. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

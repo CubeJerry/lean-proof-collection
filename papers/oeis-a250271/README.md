@@ -30,7 +30,7 @@ The original problem is [OEIS A250271](https://oeis.org/A250271); its [Left to S
 
 R. H. Hardin supplied the sequence and Colin Barker the conjectures. The submission acknowledges physbuzz's independent generating-function lemma while recording that the submitted implementation used independently completed code.
 
-The registered Lean statement credits `VashaTS`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `VashaTS`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `gpt-6.2-astra`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

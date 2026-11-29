@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "Lean Proof Collection",
-  "author": "Jerry Chen",
+  "author": "Jerry Jiaheng Chen",
   "repository_url": "https://github.com/CubeJerry/lean-proof-collection",
   "version": "0.1.0",
   "checked_on": "2026-11-29",
@@ -50,7 +50,7 @@
         "citation": "papers/oeis-a092925/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "R-Dson",
         "prior_work": "A. Murthy posed the conjecture; Ray Chandler and Charles R. Greathouse IV supplied earlier numerical data. The note gives the complete certificate at 1728 and makes no minimal-counterexample claim."
@@ -83,7 +83,7 @@
         "citation": "papers/oeis-a105871/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "vivanpoddar",
         "prior_work": "Richard J. Mathar proposed the recurrence. R. William Gosper, Jr., and Doron Zeilberger developed the hypergeometric certificate method used here."
@@ -116,7 +116,7 @@
         "citation": "papers/oeis-a107587/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "sntntHb",
         "prior_work": "Paul Barry supplied the OEIS entry and Richard J. Mathar the recurrence conjectures. Gennady Eremin supplied the even-index Catalan sum, numerical checks through 800, and a 2021 generating-function paper; Sergey Kirgizov is credited for the related path interpretation and generating-function work."
@@ -149,7 +149,7 @@
         "citation": "papers/oeis-a156276/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "sntntHb",
         "prior_work": "N. J. A. Sloane entered A156276 on 7 November 2009; Harvey P. Dale stated the recurrence conjecture and supplied accompanying computation on 17 April 2024. The Euler-polynomial generating function is classical, as recorded in NIST DLMF 24.2.8."
@@ -183,7 +183,7 @@
         "citation": "papers/oeis-a219197/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "luciusacarr",
         "prior_work": "Paul D. Hanna posed the conjecture; Ilya Gutkovskiy supplied the A199033 diagonal formula. Chain.Ren's earlier A183161/A218622 proof is acknowledged as related work on a different binomial sum."
@@ -216,7 +216,7 @@
         "citation": "papers/oeis-a250271/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "VashaTS",
         "prior_work": "R. H. Hardin supplied the sequence and Colin Barker the conjectures. The submission acknowledges physbuzz's independent generating-function lemma while recording that the submitted implementation used independently completed code."
@@ -249,7 +249,7 @@
         "citation": "papers/oeis-a263660/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "VashaTS",
         "prior_work": "R. H. Hardin supplied the sequence and Colin Barker the formulas. The note gives the complete 80-state certificate used to prove them."
@@ -282,7 +282,7 @@
         "citation": "papers/oeis-a294074/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": null,
         "prior_work": "Arkadiusz Wesolowski proposed the criterion. The counterexample uses the Lucas primality criterion implemented in Mathlib; the note gives all required arithmetic certificates."
@@ -315,7 +315,7 @@
         "citation": "papers/oeis-a343913/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "luciusacarr",
         "prior_work": "Zhi-Wei Sun posed the infinitude conjecture. The proof constructs a growing family through a Pell-type transformation and verifies its identities directly."
@@ -348,7 +348,7 @@
         "citation": "papers/oeis-a345680/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "rpabani",
         "prior_work": "The OEIS entry supplies the problem. Zachary Chase and Helen G. Grundman developed related digit-map and finite-set synchronization methods; the note explains why their hypotheses do not directly cover this signed-weight map."
@@ -381,7 +381,7 @@
         "citation": "papers/oeis-a356992/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "alexandreeberhardt",
         "prior_work": "Peter Bala's Notes on A356988 supplies the underlying plateau-and-ramp theorem and a prior slowness result. These are distinguished from the derived-sequence evaluation and complete plateau classification."
@@ -414,7 +414,7 @@
         "citation": "papers/oeis-a356995/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "alexandreeberhardt",
         "prior_work": "Peter Bala supplied the underlying sequence theorem and the derived-sequence conjecture. The prior plateau-and-ramp theorem from Notes on A356988 is credited separately from the derived block evaluation."
@@ -447,7 +447,7 @@
         "citation": "papers/oeis-a362743/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "niclorusso",
         "prior_work": "Zhi-Wei Sun supplied the sequence and conjectures on 1 May 2023. Krgrocon posted a separate proof of general eventual completeness for Conjecture 2 in the statement-PR discussion; that result does not determine the exact six exceptions, and its code was not used in the accepted proof."
@@ -481,7 +481,7 @@
         "citation": "papers/oeis-a368207/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "pyaf",
         "prior_work": "Roland Bacher supplied the lattice-counting background; Pontus von Brömssen and Chai Wah Wu posed the conjectures. rgoldman73-dev supplied the correction formula, conditional reduction, and balanced-basis uniqueness helper. Those components are reused with attribution; the final proof supplies their missing hypotheses."
@@ -514,7 +514,7 @@
         "citation": "papers/oeis-a389425/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "CubeJerry",
         "prior_work": "The OEIS entry records the conjecture and a prime-sparsity heuristic. The proof makes the counting argument precise and uses the classical Chebyshev estimate through Mathlib."
@@ -547,7 +547,7 @@
         "citation": "papers/oeis-a395088/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "CubeJerry",
         "prior_work": "A. H. M. Smeets supplied the morphic sequence and run-length conjecture. The note derives the run description from a finite-word identity and prefix extension."
@@ -580,7 +580,7 @@
         "citation": "papers/oeis-a395111/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "CubeJerry",
         "prior_work": "Felix Huber posed both conjectures. The range equality is refuted, while the separate density-zero conjecture is proved. The proof uses Bertrand's postulate, primes congruent to one, and squarefree decomposition through Mathlib."
@@ -614,7 +614,7 @@
         "citation": "papers/oeis-a398343/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "CubeJerry",
         "prior_work": "Žiga Pirc and the OEIS contributors supplied the conjecture; Amiram Eldar supplied a computational factorization. The proof uses the classical finite-antichain result for well-quasi-orders through Mathlib."
@@ -647,7 +647,7 @@
         "citation": "papers/oeis-a398920/citation.bib"
       },
       "credits": {
-        "exposition_author": "Jerry Chen",
+        "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "CubeJerry",
         "prior_work": "David Bevan supplied the sequence and conjectured asymptotic. The proof uses elementary floor estimates and harmonic-number bounds, with the latter supplied by Mathlib."

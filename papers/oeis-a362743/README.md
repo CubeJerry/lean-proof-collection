@@ -31,7 +31,7 @@ The original problem is [OEIS A362743](https://oeis.org/A362743); its [Left to S
 
 Zhi-Wei Sun supplied the sequence and conjectures on 1 May 2023. Krgrocon posted a separate proof of general eventual completeness for Conjecture 2 in the statement-PR discussion; that result does not determine the exact six exceptions, and its code was not used in the accepted proof.
 
-The registered Lean statement credits `niclorusso`. Jerry Chen prepared this exposition and submitted the completed formal proof under `CubeJerry`. The note gives detailed references and identifies reused results and constructions.
+The registered Lean statement credits `niclorusso`. Jerry Jiaheng Chen prepared this exposition and submitted the completed formal proof. The note gives detailed references and identifies reused results and constructions.
 
 The upstream submission records assistance from OpenAI Codex using `GPT-6 Astra Pro`. This exposition was also prepared with AI assistance. The Lean kernel checks the formal proof; the prose explains the argument and its provenance.
 

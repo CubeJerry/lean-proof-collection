@@ -5,7 +5,7 @@ repository documentation are available under the [MIT license](LICENSES/MIT.txt)
 
 The original exposition text in `papers/*/main.tex` and the corresponding PDFs
 is available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
-Attribute that exposition to Jerry Chen and retain the mathematical references
+Attribute that exposition to Jerry Jiaheng Chen and retain the mathematical references
 and contribution statements. This grant covers the new exposition text; it
 does not replace the terms attached to third-party material.
 
