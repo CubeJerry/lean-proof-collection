@@ -1,156 +1,96 @@
 # Lean Proof Collection
 
-[![Lean proofs](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/verify.yml/badge.svg)](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/verify.yml)
-[![Notes and catalogue](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/papers.yml/badge.svg)](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/papers.yml)
+A collection of Lean proofs and disproofs of conjectures, with a mathematical note for each result. Maintained by [Jerry Chen (CubeJerry)](https://github.com/CubeJerry).
 
-Accepted Lean proofs and refutations, with a mathematical note for each result.
-Maintained by [Jerry Chen (CubeJerry)](https://github.com/CubeJerry).
+## Results
 
-The collection contains **19 results: 16 proofs and 3 refutations**. Each entry
-has its original Lean statement, the accepted proof, a referenced exposition in
-LaTeX and PDF, and the upstream submission record. The source files from the pinned upstream snapshot are preserved
-byte for byte. The original accepted A395088 submission is also preserved
-separately because upstream later shortened its proof. The notes explain the arguments and identify earlier constructions,
-reused formal work, and AI assistance.
+**19 results: 16 proofs and 3 refutations**
 
-## Read the notes
+| Conjecture | Result | Proof |
+|---|---|---|
+| [A092925](papers/oeis-a092925/README.md): No zero in the falling-product prime sequence | FALSE | [PDF](papers/oeis-a092925/main.pdf) · [Lean](upstream/proofs/oeis-a092925.lean) |
+| [A105871](papers/oeis-a105871/README.md): Order-six recurrence for a binomial sum | TRUE | [PDF](papers/oeis-a105871/main.pdf) · [Lean](upstream/proofs/oeis-a105871.lean) |
+| [A107587](papers/oeis-a107587/README.md): Two recurrences for even Motzkin paths | TRUE | [PDF](papers/oeis-a107587/main.pdf) · [Lean](upstream/proofs/oeis-a107587.lean) |
+| [A156276](papers/oeis-a156276/README.md): Euler polynomial denominator recurrence (n ≥ 4) | TRUE | [PDF](papers/oeis-a156276/main.pdf) · [Lean](upstream/proofs/oeis-a156276.lean) |
+| [A219197](papers/oeis-a219197/README.md): Binomial diagonal square root: no coefficient congruent to 3 mod 4 | TRUE | [PDF](papers/oeis-a219197/main.pdf) · [Lean](upstream/proofs/oeis-a219197.lean) |
+| [A250271](papers/oeis-a250271/README.md): Ternary words with a zero signed sum of squared differences | TRUE | [PDF](papers/oeis-a250271/main.pdf) · [Lean](upstream/proofs/oeis-a250271.lean) |
+| [A263660](papers/oeis-a263660/README.md): Alternating permutations with displacement at most two | TRUE | [PDF](papers/oeis-a263660/main.pdf) · [Lean](upstream/proofs/oeis-a263660.lean) |
+| [A294074](papers/oeis-a294074/README.md): Primality criterion for $p2^k+1$ | FALSE | [PDF](papers/oeis-a294074/main.pdf) · [Lean](upstream/proofs/oeis-a294074.lean) |
+| [A343913](papers/oeis-a343913/README.md): Infinite family of quartic representations | TRUE | [PDF](papers/oeis-a343913/main.pdf) · [Lean](upstream/proofs/oeis-a343913.lean) |
+| [A345680](papers/oeis-a345680/README.md): Consecutive integers reaching zero under an alternating digit map | TRUE | [PDF](papers/oeis-a345680/main.pdf) · [Lean](upstream/proofs/oeis-a345680.lean) |
+| [A356992](papers/oeis-a356992/README.md): Lucas plateaus in the nested sequence | TRUE | [PDF](papers/oeis-a356992/main.pdf) · [Lean](upstream/proofs/oeis-a356992.lean) |
+| [A356995](papers/oeis-a356995/README.md): Fibonacci blocks and exact zero runs | TRUE | [PDF](papers/oeis-a356995/main.pdf) · [Lean](upstream/proofs/oeis-a356995.lean) |
+| [A362743](papers/oeis-a362743/README.md): Six exceptions to sums of distinct $4^a+5^b$ (Conjecture 1, first sentence) | TRUE | [PDF](papers/oeis-a362743/main.pdf) · [Lean](upstream/proofs/oeis-a362743.lean) |
+| [A368207](papers/oeis-a368207/README.md): Bacher-number conjectures | TRUE | [PDF](papers/oeis-a368207/main.pdf) · [Lean](upstream/proofs/oeis-a368207.lean) |
+| [A389425](papers/oeis-a389425/README.md): Unit gaps have density one | TRUE | [PDF](papers/oeis-a389425/main.pdf) · [Lean](upstream/proofs/oeis-a389425.lean) |
+| [A395088](papers/oeis-a395088/README.md): Zero runs in the fixed point of 0 → 011, 1 → 0 | TRUE | [PDF](papers/oeis-a395088/main.pdf) · [Lean](upstream/proofs/oeis-a395088.lean) |
+| [A395111](papers/oeis-a395111/README.md): Equality of partition-count ranges and density zero | FALSE | [PDF](papers/oeis-a395111/main.pdf) · [Lean](upstream/proofs/oeis-a395111.lean) |
+| [A398343](papers/oeis-a398343/README.md): Finite fibres of the radical-divisor quotient | TRUE | [PDF](papers/oeis-a398343/main.pdf) · [Lean](upstream/proofs/oeis-a398343.lean) |
+| [A398920](papers/oeis-a398920/README.md): Counting positive solutions of $ab+bc+cd\le N$ | TRUE | [PDF](papers/oeis-a398920/main.pdf) · [Lean](upstream/proofs/oeis-a398920.lean) |
 
-Each result page links to its PDF, LaTeX source, citation, statement, and provenance.
-“Refuted” refers to the exact registered conjecture. Some refutation files also
-establish positive results, as explained in their notes.
+TRUE means the registered statement was proved; FALSE means it was refuted. The conjecture links lead to the original question, statement, submission and attribution. A395111 refutes the conjunction of two claims; its density-zero claim is true. A362743 covers only the first sentence of Sun's Conjecture 1.
 
-| Problem | Mathematical note | Result | Files |
-|---|---|---|---|
-| [A092925](https://oeis.org/A092925) | A zero in the falling-product prime sequence | refuted | [PDF](papers/oeis-a092925/main.pdf) · [Lean](upstream/proofs/oeis-a092925.lean) · [Record](papers/oeis-a092925/README.md) |
-| [A105871](https://oeis.org/A105871) | An order-six recurrence for a binomial sum | proved | [PDF](papers/oeis-a105871/main.pdf) · [Lean](upstream/proofs/oeis-a105871.lean) · [Record](papers/oeis-a105871/README.md) |
-| [A107587](https://oeis.org/A107587) | Two recurrences for even Motzkin paths | proved | [PDF](papers/oeis-a107587/main.pdf) · [Lean](upstream/proofs/oeis-a107587.lean) · [Record](papers/oeis-a107587/README.md) |
-| [A156276](https://oeis.org/A156276) | Denominators of Euler polynomials at one tenth | proved | [PDF](papers/oeis-a156276/main.pdf) · [Lean](upstream/proofs/oeis-a156276.lean) · [Record](papers/oeis-a156276/README.md) |
-| [A219197](https://oeis.org/A219197) | A square root of a binomial diagonal with no coefficient equal to three modulo four | proved | [PDF](papers/oeis-a219197/main.pdf) · [Lean](upstream/proofs/oeis-a219197.lean) · [Record](papers/oeis-a219197/README.md) |
-| [A250271](https://oeis.org/A250271) | Ternary words with a zero signed sum of squared differences | proved | [PDF](papers/oeis-a250271/main.pdf) · [Lean](upstream/proofs/oeis-a250271.lean) · [Record](papers/oeis-a250271/README.md) |
-| [A263660](https://oeis.org/A263660) | Alternating permutations with displacement at most two | proved | [PDF](papers/oeis-a263660/main.pdf) · [Lean](upstream/proofs/oeis-a263660.lean) · [Record](papers/oeis-a263660/README.md) |
-| [A294074](https://oeis.org/A294074) | A counterexample to a primality criterion for numbers of the form p2^k+1 | refuted | [PDF](papers/oeis-a294074/main.pdf) · [Lean](upstream/proofs/oeis-a294074.lean) · [Record](papers/oeis-a294074/README.md) |
-| [A343913](https://oeis.org/A343913) | An infinite family of quartic representations | proved | [PDF](papers/oeis-a343913/main.pdf) · [Lean](upstream/proofs/oeis-a343913.lean) · [Record](papers/oeis-a343913/README.md) |
-| [A345680](https://oeis.org/A345680) | Consecutive integers reaching zero under an alternating digit map | proved | [PDF](papers/oeis-a345680/main.pdf) · [Lean](upstream/proofs/oeis-a345680.lean) · [Record](papers/oeis-a345680/README.md) |
-| [A356992](https://oeis.org/A356992) | Lucas plateaus in the nested sequence A356992 | proved | [PDF](papers/oeis-a356992/main.pdf) · [Lean](upstream/proofs/oeis-a356992.lean) · [Record](papers/oeis-a356992/README.md) |
-| [A356995](https://oeis.org/A356995) | Fibonacci blocks and exact zero runs in A356995 | proved | [PDF](papers/oeis-a356995/main.pdf) · [Lean](upstream/proofs/oeis-a356995.lean) · [Record](papers/oeis-a356995/README.md) |
-| [A362743](https://oeis.org/A362743) | The six exceptions to distinct sums of 4^a+5^b | proved | [PDF](papers/oeis-a362743/main.pdf) · [Lean](upstream/proofs/oeis-a362743.lean) · [Record](papers/oeis-a362743/README.md) |
-| [A368207](https://oeis.org/A368207) | A lattice-counting proof of the Bacher-number conjectures | proved | [PDF](papers/oeis-a368207/main.pdf) · [Lean](upstream/proofs/oeis-a368207.lean) · [Record](papers/oeis-a368207/README.md) |
-| [A389425](https://oeis.org/A389425) | Unit gaps have density one in A389425 | proved | [PDF](papers/oeis-a389425/main.pdf) · [Lean](upstream/proofs/oeis-a389425.lean) · [Record](papers/oeis-a389425/README.md) |
-| [A395088](https://oeis.org/A395088) | Zero runs in the fixed point of 0 -> 011, 1 -> 0 | proved | [PDF](papers/oeis-a395088/main.pdf) · [Lean](upstream/proofs/oeis-a395088.lean) · [Record](papers/oeis-a395088/README.md) |
-| [A395111](https://oeis.org/A395111) | Two questions about radical-constrained partitions | refuted | [PDF](papers/oeis-a395111/main.pdf) · [Lean](upstream/proofs/oeis-a395111.lean) · [Record](papers/oeis-a395111/README.md) |
-| [A398343](https://oeis.org/A398343) | Finite fibres of the radical-divisor quotient | proved | [PDF](papers/oeis-a398343/main.pdf) · [Lean](upstream/proofs/oeis-a398343.lean) · [Record](papers/oeis-a398343/README.md) |
-| [A398920](https://oeis.org/A398920) | Counting positive solutions of ab + bc + cd <= N | proved | [PDF](papers/oeis-a398920/main.pdf) · [Lean](upstream/proofs/oeis-a398920.lean) · [Record](papers/oeis-a398920/README.md) |
+## Scope
 
-The machine-readable index is [catalogue.json](catalogue.json). The individual
-notes carry their bibliographies; [THIRD_PARTY.md](THIRD_PARTY.md) describes the
-collection's source provenance.
+This is a snapshot of the confirmed statements on [Left to Solve](https://lefttosolve.com/a/CubeJerry) as of 29 November 2026 (Melbourne time). At the recorded cutoff, 20 of 59 proof records had confirmed statement reviews. MO394327 is excluded because its complete proof was supplied by another contributor. Pending statement reviews and already-known results are outside the collection.
 
-## Scope and status
+All 19 original submissions passed the upstream `check-proof` workflow before merging. The archived statements and proofs match the pinned upstream snapshot byte for byte. For A395088, the original accepted submission is also retained alongside the later shortened upstream proof. See the [statement-review audit](docs/validation/status-audit.json) and [upstream CI audit](docs/validation/upstream-ci-audit.json) for the records. Statement review checks fidelity to the original question; Lean checks the formal derivation. Neither establishes historical priority.
 
-The selection uses [Left to Solve](https://lefttosolve.com/a/CubeJerry)'s
-confirmed statement reviews. At the final 29 November 2026 check, its profile
-and authoritative review record agreed on **20 confirmed results among 59 proof
-records** associated with CubeJerry. The collection contains 19 of those results.
-MO394327 is omitted at the maintainer's request because its complete proof was
-supplied by another contributor.
+## Repository layout
 
-The final refresh added A107587, A156276, and A362743. Some individual problem
-pages still displayed older review statuses; the
-[status audit](docs/validation/status-audit.json) records the discrepancies,
-the authoritative review source, and the exact check time. Accepted submissions
-still awaiting statement review are outside this snapshot.
-
-A site's statement review is evidence about the match between a formal target
-and its source question. The Lean checks below establish the formal derivation.
-The notes and submission records document attribution; inclusion in this
-collection does not by itself establish historical priority.
-
-## Upstream verification
-
-All 19 original submissions were merged after their `check-proof` workflow
-passed. The [upstream CI audit](docs/validation/upstream-ci-audit.json) links
-those exact workflow runs and records proof blob comparisons. Eighteen archived
-proofs match their original PR files byte for byte; A395088 uses the shortened
-upstream snapshot, with the original submission retained in its result folder.
-The collection's own Lean workflow is a separate reproducibility check.
-
-## Reproduce the Lean proofs
-
-The environment is pinned to:
-
-| Component | Version |
+| Path | Contents |
 |---|---|
-| Lean | `4.33.1` |
-| Mathlib | `0df444a360eaa60ab8c11dca51a86af692955474` |
-| Archived upstream snapshot | `25c70e1ba4000351536f93e1ef91cb33d2f65c68` |
+| `upstream/statements/` | Original Lean statements |
+| `upstream/proofs/` | Accepted Lean proofs and disproofs from the pinned snapshot |
+| `papers/<id>/` | PDF, LaTeX, BibTeX, references and supporting certificates where needed |
+| `metadata/` | Per-result provenance, statement review and contribution records |
+| [catalogue.json](catalogue.json) | Machine-readable result index |
+| `scripts/` | Build and verification tools |
+| `docs/` | Verification, archiving and audit records |
 
-Install [Elan](https://github.com/leanprover/elan), Git, and Python 3.11 or newer.
-From the repository root:
+## Verify the Lean proofs
+
+[![Lean proofs](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/verify.yml/badge.svg)](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/verify.yml)
+
+The repository pins Lean `4.33.1`, Mathlib commit [`0df444a3`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474) and the [upstream snapshot `25c70e1b`](https://github.com/lefttosolve2/open-math-agents/commit/25c70e1ba4000351536f93e1ef91cb33d2f65c68).
+
+Install [Elan](https://github.com/leanprover/elan), Git and Python 3.11 or later.
 
 ```sh
+git clone https://github.com/CubeJerry/lean-proof-collection.git
+cd lean-proof-collection
 python3 scripts/prepare_lean.py
 lake exe cache get
 python3 scripts/check_lean.py --build
 ```
 
-To check a single result, append its identifier:
+To verify a single result:
 
 ```sh
 python3 scripts/check_lean.py --build oeis-a294074
 ```
 
-The checker builds each proof separately, compares its final theorem with the
-exact archived target, and inspects its transitive axiom dependencies. Only
-`propext`, `Classical.choice`, and `Quot.sound` are accepted. It rejects
-`sorryAx` and other added axioms. The original statement templates contain
-upstream `sorry` placeholders; the final submitted proofs must be independent
-of those placeholders.
+The checker builds each proof independently, checks the final theorem against the exact archived statement (or its negation), and audits its transitive axiom dependencies. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The original statement templates contain `sorry` placeholders; the submitted proofs must not depend on them.
 
-Proofs retain their upstream declaration names, including `OMA.solution` and
-`OMA.disproof`. They are independent modules and should be imported one at a
-time. Large computational certificates can take several minutes and substantial
-memory to check. [Verification details](docs/VERIFICATION.md) explain the source
-layout, audit logs, and GitHub Actions workflow.
+The upstream proofs share declaration names (`OMA.solution` or `OMA.disproof`), so import them separately. Some large certificates require substantial memory and time. See [verification details](docs/VERIFICATION.md) for the module layout, logs and CI configuration.
 
-## Build the PDFs
+## Build the mathematical notes
 
-Install `latexmk`, Latin Modern (`lmodern` on Debian/Ubuntu), and TeX Live with the `latex-extra`, `science`, and
-`fonts-recommended` collections, then run:
+[![Notes and catalogue](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/papers.yml/badge.svg)](https://github.com/CubeJerry/lean-proof-collection/actions/workflows/papers.yml)
+
+The PDFs are checked in. To rebuild them, install `latexmk`, Latin Modern (`lmodern` on Debian/Ubuntu) and TeX Live with the `latex-extra`, `science` and `fonts-recommended` collections. Install Poppler for the catalogue check.
 
 ```sh
 python3 scripts/build_pdfs.py
-```
-
-Pass an identifier to rebuild one note. The PDF and its LaTeX source live together
-under `papers/<id>/`; the shared style is `papers/proofcollection.sty`.
-The notes use numbered statements, proofs, references, and links to the accepted
-formal artifacts. Complete finite certificates are supplied as appendices or
-companion data where needed.
-
-Check the catalogue, source hashes, and required files with:
-
-```sh
 python3 scripts/check_collection.py
 ```
 
-## Cite and archive
+Pass a problem identifier to `build_pdfs.py` to rebuild one note. Each note gives the mathematical argument, references, formal proof link and any reused constructions or AI assistance.
 
-[CITATION.cff](CITATION.cff) describes the collection. Each result has its own
-`citation.bib`, so a mathematical note can be cited separately. For a stable
-reference, cite the relevant repository commit or an archived release and retain
-the original problem and proof references.
+## Citation and licensing
 
-[Archiving guidance](docs/ARCHIVING.md) explains collection releases and separate
-Zenodo records for individual notes. No DOI has been assigned to this repository
-or its notes in this snapshot.
+Use [CITATION.cff](CITATION.cff) to cite the collection, or the `citation.bib` in each paper directory to cite an individual note. Cite a specific commit or archived release and retain the original problem and proof references. See [archiving guidance](docs/ARCHIVING.md). No DOI has been assigned at this snapshot.
 
-## Contributions and licensing
+New tooling and metadata use the MIT licence; original expository text uses CC BY 4.0. Archived upstream files retain their original rights and attribution. See [LICENSE.md](LICENSE.md) and [THIRD_PARTY.md](THIRD_PARTY.md).
 
-[CONTRIBUTING.md](CONTRIBUTING.md) describes how to add or correct an entry.
-Please include the exact affected statement and a source when reporting a
-mathematical or attribution error.
-
-New collection tooling and metadata use the MIT licence. Original expository
-text uses CC BY 4.0. Archived upstream files retain their existing rights and
-attribution; they are not relicensed by this repository. See
-[LICENSE.md](LICENSE.md) and [THIRD_PARTY.md](THIRD_PARTY.md) for the scope.
+For corrections or new entries, see [CONTRIBUTING.md](CONTRIBUTING.md).
