@@ -1,0 +1,109 @@
+name: Regenerate committed PDFs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/regenerate-pdfs.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regenerate-pdfs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX and PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-science texlive-fonts-recommended poppler-utils
+      - name: Rebuild all mathematical notes from source
+        run: python3 scripts/build_pdfs.py
+      - name: Check regenerated PDFs and record their provenance
+        run: |
+          python3 scripts/check_collection.py
+          python3 - <<'PY'
+          import datetime
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+
+          catalogue = json.loads(Path("catalogue.json").read_text())
+          old_audit = json.loads(Path("docs/validation/pdf-review.json").read_text())
+          old_pages = {d["id"]: d["pages"] for d in old_audit["documents"]}
+          style = Path("papers/proofcollection.sty")
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          documents = []
+          render_dir = Path(os.environ["RUNNER_TEMP"]) / "pdf-previews"
+          render_dir.mkdir(exist_ok=True)
+          for entry in catalogue["entries"]:
+              path = Path(entry["paths"]["pdf"])
+              tex = Path(entry["paths"]["tex"])
+              info = subprocess.check_output(["pdfinfo", str(path)], text=True)
+              text = subprocess.check_output(["pdftotext", str(path), "-"], text=True)
+              compact = re.sub(r"\s+", "", text)
+              author = re.search(r"^Author:\s*(.+)$", info, re.M)
+              pages = int(re.search(r"^Pages:\s*(\d+)$", info, re.M).group(1))
+              if not author or "Jerry Jiaheng Chen" not in author.group(1):
+                  raise SystemExit(f"{path}: incorrect PDF author metadata: {author}")
+              if "JerryJiahengChen" not in compact or "J.J.Chen" not in compact:
+                  raise SystemExit(f"{path}: missing visible full name or abbreviated reference")
+              if pages < 1:
+                  raise SystemExit(f"{path}: empty PDF")
+              subprocess.run(["pdftoppm", "-scale-to", "800", "-png", str(path),
+                              str(render_dir / entry["id"])], check=True)
+              documents.append({
+                  "id": entry["id"], "pdf": str(path), "pages": pages,
+                  "previous_reviewed_pages": old_pages.get(entry["id"]),
+                  "pdf_author": author.group(1),
+                  "pdf_sha256": digest(path),
+                  "source_sha256": {str(tex): digest(tex), str(style): digest(style)},
+                  "full_author_and_reference_verified": True,
+                  "rendered": True
+              })
+              print(f"{entry['id']}: {pages} pages; author and reference verified")
+          assert len(documents) == len(catalogue["entries"])
+          audit = {
+              "checked_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "source_commit": os.environ["GITHUB_SHA"],
+              "workflow_run": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              "method": "Recompiled every manuscript with latexmk, ran the collection checker, checked PDF metadata and extracted text, and rendered all pages with Poppler. Visual inspection is not claimed for this regeneration.",
+              "document_count": len(documents),
+              "total_pages": sum(d["pages"] for d in documents),
+              "previous_visual_review": "docs/validation/pdf-review.json (previous PDF versions)",
+              "documents": documents
+          }
+          Path("docs/validation/pdf-regeneration.json").write_text(json.dumps(audit, indent=2) + "\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-pdfs-and-previews
+          path: |
+            papers/*/main.pdf
+            docs/validation/pdf-regeneration.json
+            ${{ runner.temp }}/pdf-previews/*.png
+          if-no-files-found: error
+      - name: Commit regenerated PDFs and audit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add papers/*/main.pdf docs/validation/pdf-regeneration.json
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+          else
+            git commit -m 'Regenerate all mathematical PDFs with updated author and references'
+            git push origin HEAD:main
+          fi
