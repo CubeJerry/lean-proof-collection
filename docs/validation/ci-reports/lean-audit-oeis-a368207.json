@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-11-28T23:53:07.870866+00:00",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verification_phase": "serial-elaboration",
+  "compiler_threads": 1,
+  "asynchronous_elaboration": false,
+  "scope": "selected",
+  "requested_ids": [
+    "oeis-a368207"
+  ],
+  "status": "passed",
+  "current": null,
+  "results": [
+    {
+      "id": "oeis-a368207",
+      "module": "ProofCollection.P_oeis_a368207",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a368207.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "1947ed58e2ef632272189122a817b301e65f801186314a3fee75f7417baabafc",
+      "statement_sha256": "a666a84caeec46057c82a90c4b858542262d31a883f63e8af27ea9e45a1f47d1",
+      "seconds": 49.134
+    }
+  ]
+}

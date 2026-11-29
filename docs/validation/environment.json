@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-11-28T23:06:06.079105+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": [
+    {
+      "name": "mathlib",
+      "expected_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "observed_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "matches": true
+    },
+    {
+      "name": "plausible",
+      "expected_commit": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "observed_commit": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "matches": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_commit": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "observed_commit": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "matches": true
+    },
+    {
+      "name": "importGraph",
+      "expected_commit": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "observed_commit": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "matches": true
+    },
+    {
+      "name": "proofwidgets",
+      "expected_commit": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "observed_commit": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "matches": true
+    },
+    {
+      "name": "aesop",
+      "expected_commit": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "observed_commit": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "matches": true
+    },
+    {
+      "name": "Qq",
+      "expected_commit": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "observed_commit": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "matches": true
+    },
+    {
+      "name": "batteries",
+      "expected_commit": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "observed_commit": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "matches": true
+    },
+    {
+      "name": "Cli",
+      "expected_commit": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "observed_commit": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "matches": true
+    }
+  ],
+  "all_match": true,
+  "local_runtime": {
+    "observed_at": "2026-11-28T23:35:06.929826+00:00",
+    "visible_memory_bytes": 10451427328,
+    "visible_swap_bytes": 0,
+    "notes": [
+      "This records the local replay environment; it does not describe the GitHub Actions runner.",
+      "A092925 compiler terminated with exit code 137 after its statement compiled. The build log reports no Lean theorem or type error. This is consistent with a resource-related kill, but the operating system cause was not directly recorded."
+    ]
+  },
+  "serial_phase": {
+    "started_at": "2026-11-28T23:52:18.783593+00:00",
+    "compiler_threads": 1,
+    "asynchronous_elaboration": false,
+    "lakefile_sha256": "dff5de7230739cb36f8e5b868194c83c82ede0f9746e5be8908dec6c32b08344",
+    "reason": "Prioritize a source-identical A092925 retry with serialized certificate elaboration after the first compiler process was killed."
+  }
+}

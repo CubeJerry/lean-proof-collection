@@ -1,0 +1,7 @@
+⚠ [2737/2738] Built OMAStatements.S_oeis_a398920 (1.7s)
+warning: OMAStatements/S_oeis_a398920.lean:26:8: declaration uses `sorry`
+⚠ [2738/2738] Built ProofCollection.P_oeis_a398920 (8.6s)
+warning: ProofCollection/P_oeis_a398920.lean:267:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully (2738 jobs).

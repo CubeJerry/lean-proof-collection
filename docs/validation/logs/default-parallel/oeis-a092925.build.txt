@@ -1,0 +1,8 @@
+⚠ [8706/8707] Built OMAStatements.S_oeis_a092925 (140s)
+warning: OMAStatements/S_oeis_a092925.lean:31:8: declaration uses `sorry`
+✖ [8707/8707] Building ProofCollection.P_oeis_a092925 (773s)
+trace: .> LEAN_PATH=/workspace/one-fc/.lake/packages/Cli/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/batteries/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/Qq/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/aesop/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/plausible/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f4cbc4af67b6/lean-proof-collection/.lake/build/lib/lean /home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /workspace/scratch/f4cbc4af67b6/lean-proof-collection/ProofCollection/P_oeis_a092925.lean -o /workspace/scratch/f4cbc4af67b6/lean-proof-collection/.lake/build/lib/lean/ProofCollection/P_oeis_a092925.olean -i /workspace/scratch/f4cbc4af67b6/lean-proof-collection/.lake/build/lib/lean/ProofCollection/P_oeis_a092925.ilean -c /workspace/scratch/f4cbc4af67b6/lean-proof-collection/.lake/build/ir/ProofCollection/P_oeis_a092925.c --setup /workspace/scratch/f4cbc4af67b6/lean-proof-collection/.lake/build/ir/ProofCollection/P_oeis_a092925.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- ProofCollection.P_oeis_a092925
+error: build failed

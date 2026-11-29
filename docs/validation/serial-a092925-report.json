@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-28T23:52:18.881492+00:00",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verification_phase": "serial-elaboration",
+  "compiler_threads": 1,
+  "asynchronous_elaboration": false,
+  "scope": "selected",
+  "requested_ids": [
+    "oeis-a092925"
+  ],
+  "status": "interrupted",
+  "current": null,
+  "results": [],
+  "unfinished_id": "oeis-a092925",
+  "interrupted_at": "2026-11-29T00:08:41.771835+00:00",
+  "interruption_reason": "Stopped on the coordinating agent's instruction after GitHub Actions run 46203543637 completed all 19 proof checks successfully (A092925 job 141160943104). The local retry did not finish and is not recorded as a passed or failed Lean check."
+}

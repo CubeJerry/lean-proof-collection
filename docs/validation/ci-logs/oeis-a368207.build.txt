@@ -1,0 +1,14 @@
+⚠ [8706/8707] Built OMAStatements.S_oeis_a368207 (3.5s)
+warning: OMAStatements/S_oeis_a368207.lean:56:8: declaration uses `sorry`
+⚠ [8707/8707] Built ProofCollection.P_oeis_a368207 (38s)
+warning: ProofCollection/P_oeis_a368207.lean:213:21: This simp argument is unused:
+  Int.mul_emod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.add_emod, hrmod, hRmod] at hm
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ProofCollection/P_oeis_a368207.lean:452:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully (8707 jobs).

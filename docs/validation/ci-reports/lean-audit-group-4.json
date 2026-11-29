@@ -1,0 +1,80 @@
+{
+  "checked_at": "2026-11-28T23:56:18.180358+00:00",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verification_phase": "serial-elaboration",
+  "compiler_threads": 1,
+  "asynchronous_elaboration": false,
+  "scope": "selected",
+  "requested_ids": [
+    "oeis-a389425",
+    "oeis-a395088",
+    "oeis-a395111",
+    "oeis-a398343"
+  ],
+  "status": "passed",
+  "current": null,
+  "results": [
+    {
+      "id": "oeis-a389425",
+      "module": "ProofCollection.P_oeis_a389425",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a389425.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "20b2d9de9402cd344ec9e796cf6d58a050e68201caf0ac350f31e7b9c188782c",
+      "statement_sha256": "8adadc7509118929b74a743038900cd86e9d1ef6ace7eee3335b1cc174e684b5",
+      "seconds": 17.51
+    },
+    {
+      "id": "oeis-a395088",
+      "module": "ProofCollection.P_oeis_a395088",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a395088.main",
+      "axioms": [
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "ceed5dd649c60f8fadb30a20935f3a016836816a74c33880c50b99e89c78af23",
+      "statement_sha256": "86367de6f3b2c57ba05eb57b46e6510ce3eff38338244713aac6309b915bd515",
+      "seconds": 15.412
+    },
+    {
+      "id": "oeis-a395111",
+      "module": "ProofCollection.P_oeis_a395111",
+      "theorem": "OMA.disproof",
+      "target": "\u00ac (type_of% @_root_.OMA.S_oeis_a395111.main)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "80e31e74aa3519462ecb9c7c49634f1b63773754cf5fe1b39d57d4101c5ef688",
+      "statement_sha256": "69cd765ee5184bb7a7834c0e5c3c5504a43dba2afda8239da0646be8d1d11b15",
+      "seconds": 25.309
+    },
+    {
+      "id": "oeis-a398343",
+      "module": "ProofCollection.P_oeis_a398343",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a398343.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "19279f7d30f5bb6f84cc06982cb143c7ff8f31d593e4921da0566fdac5fddcf9",
+      "statement_sha256": "2cddb42acafb07bd5a7bd7164d04006eac71f34ec9e9c3a2a8c8fc189d9c9241",
+      "seconds": 5.401
+    }
+  ]
+}

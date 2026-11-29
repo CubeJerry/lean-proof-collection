@@ -1,0 +1,113 @@
+{
+  "checked_at": "2026-11-28T23:49:58.090674+00:00",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "selected",
+  "requested_ids": [
+    "oeis-a092925",
+    "oeis-a105871",
+    "oeis-a219197",
+    "oeis-a250271",
+    "oeis-a263660",
+    "oeis-a343913",
+    "oeis-a345680",
+    "oeis-a356992",
+    "oeis-a356995",
+    "oeis-a368207",
+    "oeis-a389425",
+    "oeis-a395088",
+    "oeis-a395111",
+    "oeis-a398343",
+    "oeis-a398920"
+  ],
+  "status": "interrupted",
+  "current": null,
+  "results": [
+    {
+      "id": "oeis-a092925",
+      "status": "failed",
+      "reason": "oeis-a092925: build failed\n\u26a0 [8706/8707] Built OMAStatements.S_oeis_a092925 (140s)\nwarning: OMAStatements/S_oeis_a092925.lean:31:8: declaration uses `sorry`\n\u2716 [8707/8707] Building ProofCollection.P_oeis_a092925 (773s)\ntrace: .> LEAN_PATH=/workspace/one-fc/.lake/packages/Cli/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/batteries/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/Qq/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/aesop/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/plausible/.lake/build/lib/lean:/workspace/one-fc/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f4cbc4af67b6/lean-proof-collection/.lake/build/lib/lean /home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /workspace/scratch/f4cbc4af67b6/lean-proof-collection/ProofCollection/P_oeis_a092925.lean -o /workspace/scratch/f4cbc4af67b6/lean-proof-collection/.lake/build/lib/lean/ProofCollection/P_oeis_a092925.olean -i /workspace/scratch/f4cbc4af67b6/lean-proof-collection/.lake/build/lib/lean/ProofCollection/P_oeis_a092925.ilean -c /workspace/scratch/f4cbc4af67b6/lean-proof-collection/.lake/build/ir/ProofCollection/P_oeis_a092925.c --setup /workspace/scratch/f4cbc4af67b6/lean-proof-collection/.lake/build/ir/ProofCollection/P_oeis_a092925.setup.json --json\nerror: Lean exited with code 137\nSome required targets logged failures:\n- ProofCollection.P_oeis_a092925\nerror: build failed\n"
+    },
+    {
+      "id": "oeis-a105871",
+      "module": "ProofCollection.P_oeis_a105871",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a105871.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "16c6159b32a2a03c38349cc1989a2008453d6e4dbef770b009d615402e818221",
+      "statement_sha256": "ecefb5f130fa8d6e8d827d25c0a2af2dbd165bf6a6fc45e99a9d7ba0b775d91a",
+      "seconds": 386.119
+    },
+    {
+      "id": "oeis-a219197",
+      "module": "ProofCollection.P_oeis_a219197",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a219197.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "5f4fc5aafdc503117072b82ef19b7675f0cc8ccbc93b888c612489566642568e",
+      "statement_sha256": "475180bc7dfc67c7456bf993cc348dc3a57c5dbfe5276209f83a3056fdc44044",
+      "seconds": 392.243
+    },
+    {
+      "id": "oeis-a250271",
+      "module": "ProofCollection.P_oeis_a250271",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a250271.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "f1e421973f68a684428cce671eccb2967e6261b9f5bd0d0f206e214f8bb8a881",
+      "statement_sha256": "b36f7a4bf0f5f72a306220947f9a2d2b7f961cb05eadc768ee3563c3625c4566",
+      "seconds": 390.887
+    },
+    {
+      "id": "oeis-a263660",
+      "module": "ProofCollection.P_oeis_a263660",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a263660.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "2534280a11a2bae513e7960727d362336a6d43e2c5c6df079edd85ba475dfe17",
+      "statement_sha256": "4e5aaa6ff54fe9742978da38bfe862baa319afc8e40ca212f87af9770a0aa6b2",
+      "seconds": 400.603
+    },
+    {
+      "id": "oeis-a343913",
+      "module": "ProofCollection.P_oeis_a343913",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a343913.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "15d0d79bc73f5e82278c14f171f9028f27a296b6cee152e0e7893efd4cd59ebc",
+      "statement_sha256": "1e23707e1ead3232df94ae8662027d87874c469057062b71a0637c6dd51fa027",
+      "seconds": 397.015
+    }
+  ],
+  "interrupted_at": "2026-11-28T23:52:18.778874+00:00",
+  "interruption_reason": "Stopped after A343913 passed to prioritize A092925 under serial elaboration. The unfinished next proof is not a failed check.",
+  "unfinished_id": "oeis-a345680"
+}

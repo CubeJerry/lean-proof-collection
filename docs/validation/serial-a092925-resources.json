@@ -1,0 +1,957 @@
+{
+  "scope": "Local A092925 serial-elaboration retry",
+  "measurement_note": "Process RSS can include shared pages; summed RSS is not unique physical memory. MemAvailable is read from the local runtime.",
+  "peak_single_process_rss_bytes": 3264729088,
+  "peak_sum_process_rss_bytes": 3751763968,
+  "minimum_mem_available_bytes": 5610254336,
+  "samples": [
+    {
+      "observed_at": "2026-11-28T23:53:26.339805+00:00",
+      "progress_updated_at": "2026-11-28T23:53:18.892323+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 60.01,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.49,
+          "resident_bytes": 524357632
+        },
+        {
+          "pid": 67,
+          "state": "S",
+          "cpu_seconds": 17.72,
+          "resident_bytes": 2463379456
+        }
+      ],
+      "mem_available_bytes": 6571110400
+    },
+    {
+      "observed_at": "2026-11-28T23:53:46.341404+00:00",
+      "progress_updated_at": "2026-11-28T23:53:38.894586+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 80.01,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.5,
+          "resident_bytes": 526323712
+        },
+        {
+          "pid": 67,
+          "state": "S",
+          "cpu_seconds": 24.32,
+          "resident_bytes": 2421977088
+        }
+      ],
+      "mem_available_bytes": 6567776256
+    },
+    {
+      "observed_at": "2026-11-28T23:54:06.342375+00:00",
+      "progress_updated_at": "2026-11-28T23:53:58.896691+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 100.01,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.51,
+          "resident_bytes": 529338368
+        },
+        {
+          "pid": 67,
+          "state": "S",
+          "cpu_seconds": 31.06,
+          "resident_bytes": 2396516352
+        }
+      ],
+      "mem_available_bytes": 6580887552
+    },
+    {
+      "observed_at": "2026-11-28T23:54:26.343316+00:00",
+      "progress_updated_at": "2026-11-28T23:54:18.899699+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 120.01,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.53,
+          "resident_bytes": 531042304
+        },
+        {
+          "pid": 67,
+          "state": "S",
+          "cpu_seconds": 36.87,
+          "resident_bytes": 3033911296
+        }
+      ],
+      "mem_available_bytes": 6399934464
+    },
+    {
+      "observed_at": "2026-11-28T23:54:46.344701+00:00",
+      "progress_updated_at": "2026-11-28T23:54:38.910781+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 140.02,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.69,
+          "resident_bytes": 531075072
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 2.77,
+          "resident_bytes": 1527640064
+        }
+      ],
+      "mem_available_bytes": 6620676096
+    },
+    {
+      "observed_at": "2026-11-28T23:55:06.345829+00:00",
+      "progress_updated_at": "2026-11-28T23:54:58.912183+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 160.02,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.7,
+          "resident_bytes": 530681856
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 9.39,
+          "resident_bytes": 1976758272
+        }
+      ],
+      "mem_available_bytes": 6614863872
+    },
+    {
+      "observed_at": "2026-11-28T23:55:26.346666+00:00",
+      "progress_updated_at": "2026-11-28T23:55:18.914264+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 180.03,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.71,
+          "resident_bytes": 523341824
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 14.33,
+          "resident_bytes": 1825566720
+        }
+      ],
+      "mem_available_bytes": 6607314944
+    },
+    {
+      "observed_at": "2026-11-28T23:55:46.347638+00:00",
+      "progress_updated_at": "2026-11-28T23:55:38.915806+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 200.03,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.72,
+          "resident_bytes": 522424320
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 20.79,
+          "resident_bytes": 2452819968
+        }
+      ],
+      "mem_available_bytes": 6594342912
+    },
+    {
+      "observed_at": "2026-11-28T23:56:06.348638+00:00",
+      "progress_updated_at": "2026-11-28T23:55:58.917218+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 220.03,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.72,
+          "resident_bytes": 500404224
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 27.64,
+          "resident_bytes": 2438795264
+        }
+      ],
+      "mem_available_bytes": 6584479744
+    },
+    {
+      "observed_at": "2026-11-28T23:56:26.349484+00:00",
+      "progress_updated_at": "2026-11-28T23:56:18.918792+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 240.03,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.73,
+          "resident_bytes": 502894592
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 34.74,
+          "resident_bytes": 2425679872
+        }
+      ],
+      "mem_available_bytes": 6589935616
+    },
+    {
+      "observed_at": "2026-11-28T23:56:46.350558+00:00",
+      "progress_updated_at": "2026-11-28T23:56:38.920326+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 260.03,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.74,
+          "resident_bytes": 487034880
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 40.93,
+          "resident_bytes": 3264729088
+        }
+      ],
+      "mem_available_bytes": 6351597568
+    },
+    {
+      "observed_at": "2026-11-28T23:57:06.351521+00:00",
+      "progress_updated_at": "2026-11-28T23:56:58.922547+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 280.04,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.76,
+          "resident_bytes": 490180608
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 54.17,
+          "resident_bytes": 2437902336
+        }
+      ],
+      "mem_available_bytes": 6248026112
+    },
+    {
+      "observed_at": "2026-11-28T23:57:26.352355+00:00",
+      "progress_updated_at": "2026-11-28T23:57:18.925364+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 300.04,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.77,
+          "resident_bytes": 472616960
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 74.1,
+          "resident_bytes": 2433073152
+        }
+      ],
+      "mem_available_bytes": 6200303616
+    },
+    {
+      "observed_at": "2026-11-28T23:57:46.353232+00:00",
+      "progress_updated_at": "2026-11-28T23:57:38.926936+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 320.04,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.78,
+          "resident_bytes": 471830528
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 94.01,
+          "resident_bytes": 2451144704
+        }
+      ],
+      "mem_available_bytes": 6150643712
+    },
+    {
+      "observed_at": "2026-11-28T23:58:06.357274+00:00",
+      "progress_updated_at": "2026-11-28T23:57:58.928468+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 340.04,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.79,
+          "resident_bytes": 471830528
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 113.92,
+          "resident_bytes": 2463264768
+        }
+      ],
+      "mem_available_bytes": 6104748032
+    },
+    {
+      "observed_at": "2026-11-28T23:58:26.358097+00:00",
+      "progress_updated_at": "2026-11-28T23:58:18.930173+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 360.04,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.8,
+          "resident_bytes": 466849792
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 133.78,
+          "resident_bytes": 2449391616
+        }
+      ],
+      "mem_available_bytes": 6044184576
+    },
+    {
+      "observed_at": "2026-11-28T23:58:46.361311+00:00",
+      "progress_updated_at": "2026-11-28T23:58:38.931756+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 380.04,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.81,
+          "resident_bytes": 467636224
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 153.75,
+          "resident_bytes": 2474905600
+        }
+      ],
+      "mem_available_bytes": 6015672320
+    },
+    {
+      "observed_at": "2026-11-28T23:59:06.362244+00:00",
+      "progress_updated_at": "2026-11-28T23:58:58.934568+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 400.05,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.82,
+          "resident_bytes": 428445696
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 173.7,
+          "resident_bytes": 2348408832
+        }
+      ],
+      "mem_available_bytes": 6000775168
+    },
+    {
+      "observed_at": "2026-11-28T23:59:26.365377+00:00",
+      "progress_updated_at": "2026-11-28T23:59:18.941843+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 420.05,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.83,
+          "resident_bytes": 421761024
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 193.65,
+          "resident_bytes": 2353455104
+        }
+      ],
+      "mem_available_bytes": 6006206464
+    },
+    {
+      "observed_at": "2026-11-28T23:59:46.366236+00:00",
+      "progress_updated_at": "2026-11-28T23:59:38.943700+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 440.06,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.83,
+          "resident_bytes": 421761024
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 213.58,
+          "resident_bytes": 2417758208
+        }
+      ],
+      "mem_available_bytes": 5968850944
+    },
+    {
+      "observed_at": "2026-11-29T00:00:06.367203+00:00",
+      "progress_updated_at": "2026-11-28T23:59:58.946618+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 460.06,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.85,
+          "resident_bytes": 365006848
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 233.48,
+          "resident_bytes": 2233307136
+        }
+      ],
+      "mem_available_bytes": 5928939520
+    },
+    {
+      "observed_at": "2026-11-29T00:00:26.368179+00:00",
+      "progress_updated_at": "2026-11-29T00:00:18.950782+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 480.06,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.86,
+          "resident_bytes": 347705344
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 253.42,
+          "resident_bytes": 2197757952
+        }
+      ],
+      "mem_available_bytes": 5888532480
+    },
+    {
+      "observed_at": "2026-11-29T00:00:46.369226+00:00",
+      "progress_updated_at": "2026-11-29T00:00:38.954658+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 500.07,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.87,
+          "resident_bytes": 347705344
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 273.3,
+          "resident_bytes": 2166218752
+        }
+      ],
+      "mem_available_bytes": 5914001408
+    },
+    {
+      "observed_at": "2026-11-29T00:01:06.370311+00:00",
+      "progress_updated_at": "2026-11-29T00:00:58.957311+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 520.07,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.87,
+          "resident_bytes": 347705344
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 293.25,
+          "resident_bytes": 2089054208
+        }
+      ],
+      "mem_available_bytes": 5899849728
+    },
+    {
+      "observed_at": "2026-11-29T00:01:26.371549+00:00",
+      "progress_updated_at": "2026-11-29T00:01:18.960358+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 540.07,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.88,
+          "resident_bytes": 347705344
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 313.14,
+          "resident_bytes": 2077302784
+        }
+      ],
+      "mem_available_bytes": 5882044416
+    },
+    {
+      "observed_at": "2026-11-29T00:01:46.372661+00:00",
+      "progress_updated_at": "2026-11-29T00:01:38.962005+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 560.07,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.9,
+          "resident_bytes": 347705344
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 333.07,
+          "resident_bytes": 2092707840
+        }
+      ],
+      "mem_available_bytes": 5799952384
+    },
+    {
+      "observed_at": "2026-11-29T00:02:06.374901+00:00",
+      "progress_updated_at": "2026-11-29T00:01:58.963722+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 580.08,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.91,
+          "resident_bytes": 338399232
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 353.02,
+          "resident_bytes": 2151342080
+        }
+      ],
+      "mem_available_bytes": 5836062720
+    },
+    {
+      "observed_at": "2026-11-29T00:02:26.376520+00:00",
+      "progress_updated_at": "2026-11-29T00:02:18.966394+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 600.08,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.91,
+          "resident_bytes": 325160960
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 372.93,
+          "resident_bytes": 1998577664
+        }
+      ],
+      "mem_available_bytes": 5863063552
+    },
+    {
+      "observed_at": "2026-11-29T00:02:46.377812+00:00",
+      "progress_updated_at": "2026-11-29T00:02:38.969536+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 620.08,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.93,
+          "resident_bytes": 325160960
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 392.84,
+          "resident_bytes": 2001846272
+        }
+      ],
+      "mem_available_bytes": 5728165888
+    },
+    {
+      "observed_at": "2026-11-29T00:03:06.381603+00:00",
+      "progress_updated_at": "2026-11-29T00:02:58.974167+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 640.09,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.94,
+          "resident_bytes": 325029888
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 412.71,
+          "resident_bytes": 2035802112
+        }
+      ],
+      "mem_available_bytes": 5709045760
+    },
+    {
+      "observed_at": "2026-11-29T00:03:26.383826+00:00",
+      "progress_updated_at": "2026-11-29T00:03:18.978880+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 660.09,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.95,
+          "resident_bytes": 325029888
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 432.6,
+          "resident_bytes": 2067275776
+        }
+      ],
+      "mem_available_bytes": 5810171904
+    },
+    {
+      "observed_at": "2026-11-29T00:03:46.385754+00:00",
+      "progress_updated_at": "2026-11-29T00:03:38.982994+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 680.1,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.97,
+          "resident_bytes": 325029888
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 452.53,
+          "resident_bytes": 2003152896
+        }
+      ],
+      "mem_available_bytes": 5762060288
+    },
+    {
+      "observed_at": "2026-11-29T00:04:06.387261+00:00",
+      "progress_updated_at": "2026-11-29T00:03:58.989159+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 700.1,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 6.99,
+          "resident_bytes": 325029888
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 472.21,
+          "resident_bytes": 1957408768
+        }
+      ],
+      "mem_available_bytes": 5735907328
+    },
+    {
+      "observed_at": "2026-11-29T00:04:26.388729+00:00",
+      "progress_updated_at": "2026-11-29T00:04:18.992010+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 720.1,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.01,
+          "resident_bytes": 310874112
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 492.14,
+          "resident_bytes": 1919488000
+        }
+      ],
+      "mem_available_bytes": 5810618368
+    },
+    {
+      "observed_at": "2026-11-29T00:04:46.390255+00:00",
+      "progress_updated_at": "2026-11-29T00:04:38.995463+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 740.11,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.02,
+          "resident_bytes": 310874112
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 511.99,
+          "resident_bytes": 1860378624
+        }
+      ],
+      "mem_available_bytes": 5806485504
+    },
+    {
+      "observed_at": "2026-11-29T00:05:06.391637+00:00",
+      "progress_updated_at": "2026-11-29T00:04:58.997979+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 760.11,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.03,
+          "resident_bytes": 310874112
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 531.94,
+          "resident_bytes": 1925914624
+        }
+      ],
+      "mem_available_bytes": 5795016704
+    },
+    {
+      "observed_at": "2026-11-29T00:05:26.392807+00:00",
+      "progress_updated_at": "2026-11-29T00:05:19.000733+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 780.11,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.04,
+          "resident_bytes": 310874112
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 551.9,
+          "resident_bytes": 1895772160
+        }
+      ],
+      "mem_available_bytes": 5655220224
+    },
+    {
+      "observed_at": "2026-11-29T00:05:46.394146+00:00",
+      "progress_updated_at": "2026-11-29T00:05:39.002491+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 800.12,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.05,
+          "resident_bytes": 310874112
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 571.83,
+          "resident_bytes": 1822580736
+        }
+      ],
+      "mem_available_bytes": 5769191424
+    },
+    {
+      "observed_at": "2026-11-29T00:06:06.395543+00:00",
+      "progress_updated_at": "2026-11-29T00:05:59.007194+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 820.12,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.07,
+          "resident_bytes": 310874112
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 591.75,
+          "resident_bytes": 1781669888
+        }
+      ],
+      "mem_available_bytes": 5694337024
+    },
+    {
+      "observed_at": "2026-11-29T00:06:26.401266+00:00",
+      "progress_updated_at": "2026-11-29T00:06:19.011404+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 840.12,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.08,
+          "resident_bytes": 310874112
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 611.68,
+          "resident_bytes": 1729327104
+        }
+      ],
+      "mem_available_bytes": 5742710784
+    },
+    {
+      "observed_at": "2026-11-29T00:06:46.403391+00:00",
+      "progress_updated_at": "2026-11-29T00:06:39.013679+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 860.13,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.09,
+          "resident_bytes": 310874112
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 631.6,
+          "resident_bytes": 1823141888
+        }
+      ],
+      "mem_available_bytes": 5690818560
+    },
+    {
+      "observed_at": "2026-11-29T00:07:06.405688+00:00",
+      "progress_updated_at": "2026-11-29T00:06:59.016469+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 880.13,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.1,
+          "resident_bytes": 299864064
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 651.52,
+          "resident_bytes": 1681960960
+        }
+      ],
+      "mem_available_bytes": 5610254336
+    },
+    {
+      "observed_at": "2026-11-29T00:07:26.407181+00:00",
+      "progress_updated_at": "2026-11-29T00:07:19.024356+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 900.14,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.12,
+          "resident_bytes": 300126208
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 671.41,
+          "resident_bytes": 1631477760
+        }
+      ],
+      "mem_available_bytes": 5678346240
+    },
+    {
+      "observed_at": "2026-11-29T00:07:46.408391+00:00",
+      "progress_updated_at": "2026-11-29T00:07:39.028361+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 920.14,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.13,
+          "resident_bytes": 300126208
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 691.33,
+          "resident_bytes": 1711923200
+        }
+      ],
+      "mem_available_bytes": 5696880640
+    },
+    {
+      "observed_at": "2026-11-29T00:08:06.418466+00:00",
+      "progress_updated_at": "2026-11-29T00:07:49.029304+00:00",
+      "phase": "oeis-a092925.build.progress.json",
+      "process_seconds": 930.14,
+      "processes": [
+        {
+          "pid": 8,
+          "state": "S",
+          "cpu_seconds": 7.13,
+          "resident_bytes": 300126208
+        },
+        {
+          "pid": 72,
+          "state": "S",
+          "cpu_seconds": 701.3,
+          "resident_bytes": 1632927744
+        }
+      ],
+      "mem_available_bytes": 7281405952
+    }
+  ],
+  "local_report_status": "interrupted",
+  "observation_stopped_at": "2026-11-29T00:08:41.771835+00:00",
+  "observation_stop_reason": "The local retry was stopped after independent CI verification completed."
+}

@@ -5,6 +5,10 @@ The collection uses Lean 4.33.1 and Mathlib commit
 the upstream submissions were accepted. `lean-toolchain` selects the compiler;
 `lake-manifest.json` fixes Mathlib and its transitive dependencies.
 
+The [saved validation record](validation/README.md) contains the successful
+19-result CI replay, exact-statement and axiom reports, source hashes, and PDF
+review record.
+
 Install [Elan](https://github.com/leanprover/elan), Python 3.11 or newer, and Git.
 From the repository root, run:
 

@@ -1,0 +1,56 @@
+⚠ [8706/8707] Built OMAStatements.S_oeis_a356992 (3.7s)
+warning: OMAStatements/S_oeis_a356992.lean:57:8: declaration uses `sorry`
+⚠ [8707/8707] Built ProofCollection.P_oeis_a356992 (28s)
+warning: ProofCollection/P_oeis_a356992.lean:184:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ProofCollection/P_oeis_a356992.lean:184:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ProofCollection/P_oeis_a356992.lean:194:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ProofCollection/P_oeis_a356992.lean:194:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ProofCollection/P_oeis_a356992.lean:241:0: automatically included section variable(s) unused in theorem `A356992Proof.composition_plateau`:
+  r2
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit r2 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ProofCollection/P_oeis_a356992.lean:326:15: This simp argument is unused:
+  show k + 2 + 2 = (k + 2) + 2 by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.fib_add_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ProofCollection/P_oeis_a356992.lean:444:0: automatically included section variable(s) unused in theorem `A356992Proof.f_before`:
+  plateau
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit plateau in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ProofCollection/P_oeis_a356992.lean:461:0: automatically included section variable(s) unused in theorem `A356992Proof.f_after`:
+  small
+  plateau
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit small plateau in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ProofCollection/P_oeis_a356992.lean:514:0: automatically included section variable(s) unused in theorem `A356992Proof.complement_on_plateau`:
+  small
+  ramp
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit small ramp in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ProofCollection/P_oeis_a356992.lean:518:0: automatically included section variable(s) unused in theorem `A356992Proof.complement_on_ramp`:
+  small
+  plateau
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit small plateau in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Build completed successfully (8707 jobs).

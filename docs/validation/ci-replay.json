@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-29T00:09:38.703478+00:00",
+  "status": "passed",
+  "repository": "https://github.com/CubeJerry/lean-proof-collection",
+  "source_commit": "3482be7f4f544a1318326a9dc926fa24ae6ca251",
+  "source_commit_url": "https://github.com/CubeJerry/lean-proof-collection/commit/3482be7f4f544a1318326a9dc926fa24ae6ca251",
+  "environment": {
+    "lean": "4.33.1",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_repository": "https://github.com/leanprover-community/mathlib4",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "upstream_repository": "lefttosolve2/open-math-agents",
+    "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68"
+  },
+  "configuration": {
+    "verification_phase": "serial-elaboration",
+    "compiler_threads": 1,
+    "asynchronous_elaboration": false
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verification": {
+    "collection_entries": 19,
+    "passed_results": 19,
+    "failed_results": 0,
+    "duplicate_ids": [],
+    "missing_ids": [],
+    "all_theorem_names_match_catalogue": true,
+    "all_exact_root_qualified_targets_match_catalogue": true,
+    "all_proof_and_statement_sha256_match_metadata_and_local_archives": true,
+    "all_axioms_within_allowlist": true,
+    "all_artifact_zip_digests_verified": true
+  },
+  "workflows": {
+    "lean": {
+      "id": 46203543637,
+      "name": "Verify Lean proofs",
+      "html_url": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46203543637",
+      "head_sha": "3482be7f4f544a1318326a9dc926fa24ae6ca251",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T23:50:49Z",
+      "updated_at": "2026-11-29T00:07:19Z"
+    },
+    "papers_and_catalogue": {
+      "id": 46203543632,
+      "name": "Verify notes and catalogue",
+      "html_url": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46203543632",
+      "head_sha": "3482be7f4f544a1318326a9dc926fa24ae6ca251",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-28T23:50:49Z",
+      "updated_at": "2026-11-28T23:52:16Z"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15286886669,
+      "name": "lean-audit-group-1",
+      "zip_digest": "sha256:d0b68a7bbcade4cce2ebdf9104852adab2fa49eac2e3a921be9d46622d2b983e",
+      "zip_digest_verified": true,
+      "created_at": "2026-11-28T23:55:08Z",
+      "github_artifact_url": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46203543637/artifacts/15286886669",
+      "report_path": "docs/validation/ci-reports/lean-audit-group-1.json",
+      "report_sha256": "23a4ba2cca3dcf0f092a518dd95b1edfca4ccb0a9ee25c03dbf48aa963b986cb"
+    },
+    {
+      "id": 15286946357,
+      "name": "lean-audit-group-2",
+      "zip_digest": "sha256:b7e127219148b3a2f48660354ad362713d0f4318755c6c5e8a0e0d56c11a10e3",
+      "zip_digest_verified": true,
+      "created_at": "2026-11-28T23:53:54Z",
+      "github_artifact_url": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46203543637/artifacts/15286946357",
+      "report_path": "docs/validation/ci-reports/lean-audit-group-2.json",
+      "report_sha256": "e94204c82b18b0371a39ac042086299966974f11f66fd298c2cb43308eb4fe91"
+    },
+    {
+      "id": 15286143198,
+      "name": "lean-audit-group-3",
+      "zip_digest": "sha256:970f5ea52fa7fc0a2c93ea1f0a5a87f4644be97e3544731c091ca902890cd9c7",
+      "zip_digest_verified": true,
+      "created_at": "2026-11-28T23:54:16Z",
+      "github_artifact_url": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46203543637/artifacts/15286143198",
+      "report_path": "docs/validation/ci-reports/lean-audit-group-3.json",
+      "report_sha256": "4af95fc5f6cfdc5fa1e87529621fdfc9046289e974a0bb2e37cdf826a6d3ac3d"
+    },
+    {
+      "id": 15286369620,
+      "name": "lean-audit-group-4",
+      "zip_digest": "sha256:48a6346eddc3489011651c7965314eeb49ef386facf3b8d3325411e3f635a734",
+      "zip_digest_verified": true,
+      "created_at": "2026-11-28T23:56:19Z",
+      "github_artifact_url": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46203543637/artifacts/15286369620",
+      "report_path": "docs/validation/ci-reports/lean-audit-group-4.json",
+      "report_sha256": "5daae0173b3e1e9d3bba6a5988cdc41422121fb91e06e239e4379a2f296ca3cc"
+    },
+    {
+      "id": 15286657336,
+      "name": "lean-audit-group-5",
+      "zip_digest": "sha256:4283b23ff52c1be868c3475941d6723a7d66428933cc36a4b66e801586962d7e",
+      "zip_digest_verified": true,
+      "created_at": "2026-11-28T23:55:41Z",
+      "github_artifact_url": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46203543637/artifacts/15286657336",
+      "report_path": "docs/validation/ci-reports/lean-audit-group-5.json",
+      "report_sha256": "ac381c44ee1a5703fa70f7283e96725c7a5c11161873cc89df8b67f6d828d87c"
+    },
+    {
+      "id": 15286854756,
+      "name": "lean-audit-oeis-a092925",
+      "zip_digest": "sha256:0c61eac089c2c59e9a76a36fa3737791b04a1bb06a5f3ffbe0cf9dd0206b3330",
+      "zip_digest_verified": true,
+      "created_at": "2026-11-29T00:06:55Z",
+      "github_artifact_url": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46203543637/artifacts/15286854756",
+      "report_path": "docs/validation/ci-reports/lean-audit-oeis-a092925.json",
+      "report_sha256": "e20eec9402ed292354b5ad2d56b6ba69be7a96f939f3e6a014c3e4cbc88e0539"
+    },
+    {
+      "id": 15286508816,
+      "name": "lean-audit-oeis-a368207",
+      "zip_digest": "sha256:db95049aa252180704ffebc11b070ca618f932bbeabd015b165e522b1326799d",
+      "zip_digest_verified": true,
+      "created_at": "2026-11-28T23:53:08Z",
+      "github_artifact_url": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46203543637/artifacts/15286508816",
+      "report_path": "docs/validation/ci-reports/lean-audit-oeis-a368207.json",
+      "report_sha256": "030181adf73220bc4ed204a5596a4d445cc83eaffcb825d28b888e16fa456e04"
+    }
+  ],
+  "results": [
+    {
+      "id": "oeis-a092925",
+      "module": "ProofCollection.P_oeis_a092925",
+      "theorem": "OMA.disproof",
+      "target": "¬ (type_of% @_root_.OMA.S_oeis_a092925.main)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "1e686be54049512400a71fb56d17b58788d2fc81b3204c363195535eecf506cd",
+      "statement_sha256": "99c9ba8828909e7b227a4ab32136ba7982467d547c8c2409a4f32bba472b1ac3",
+      "seconds": 865.435,
+      "artifact_id": 15286854756,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a092925.build.txt",
+          "sha256": "1e65cbb0f8a59f78b2cb6fdf7e909f14d6b13571de737e2f0a57e42a31a52a3d"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a092925.audit.txt",
+          "sha256": "701f53708383e61427f26906755644ae839a862224131ad7b19a9393a5c4d243"
+        }
+      }
+    },
+    {
+      "id": "oeis-a105871",
+      "module": "ProofCollection.P_oeis_a105871",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a105871.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "16c6159b32a2a03c38349cc1989a2008453d6e4dbef770b009d615402e818221",
+      "statement_sha256": "ecefb5f130fa8d6e8d827d25c0a2af2dbd165bf6a6fc45e99a9d7ba0b775d91a",
+      "seconds": 91.459,
+      "artifact_id": 15286886669,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a105871.build.txt",
+          "sha256": "0be10b1830bbdc4fd6c2686635cdeb3fb99b4729ac4fcde79c48ae9ffc4fa6eb"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a105871.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a107587",
+      "module": "ProofCollection.P_oeis_a107587",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a107587.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "691aa2e5ab20e221958844e4fc9bf623c5f4c03a921f64b3d1aefe7feba9ff81",
+      "statement_sha256": "2f9f909e5a921db65314a1785ab806278bf3e460b2e9d5f6ddc60db812666084",
+      "seconds": 18.36,
+      "artifact_id": 15286886669,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a107587.build.txt",
+          "sha256": "6661a6051c3adce96d621193a6118922d880e9428fa06335dbb46c21dc727946"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a107587.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a156276",
+      "module": "ProofCollection.P_oeis_a156276",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a156276.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "61d4c1ddba0c06e8efdbcddda91a261b05c4a0265aea1bc3ab01d12e051b2ff6",
+      "statement_sha256": "56d4a9658a47e3684ba71aac15d034e591a92b103de63ea81822e2f64f76a32d",
+      "seconds": 17.359,
+      "artifact_id": 15286886669,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a156276.build.txt",
+          "sha256": "f7d10651d2d056e414e820c664cc9de2f67b1ad45e88f45275142c13dcdb2e8b"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a156276.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a219197",
+      "module": "ProofCollection.P_oeis_a219197",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a219197.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "5f4fc5aafdc503117072b82ef19b7675f0cc8ccbc93b888c612489566642568e",
+      "statement_sha256": "475180bc7dfc67c7456bf993cc348dc3a57c5dbfe5276209f83a3056fdc44044",
+      "seconds": 23.321,
+      "artifact_id": 15286886669,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a219197.build.txt",
+          "sha256": "b157212fe72a7f8df3136c1cd79ea76e731f9a22cef5e09991193d07bd645b94"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a219197.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a250271",
+      "module": "ProofCollection.P_oeis_a250271",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a250271.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "f1e421973f68a684428cce671eccb2967e6261b9f5bd0d0f206e214f8bb8a881",
+      "statement_sha256": "b36f7a4bf0f5f72a306220947f9a2d2b7f961cb05eadc768ee3563c3625c4566",
+      "seconds": 25.07,
+      "artifact_id": 15286946357,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a250271.build.txt",
+          "sha256": "1339b932f22584d1ccee630f8ed9ab37133d9b3496706ab2cef0250f1f296bd2"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a250271.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a263660",
+      "module": "ProofCollection.P_oeis_a263660",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a263660.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "2534280a11a2bae513e7960727d362336a6d43e2c5c6df079edd85ba475dfe17",
+      "statement_sha256": "4e5aaa6ff54fe9742978da38bfe862baa319afc8e40ca212f87af9770a0aa6b2",
+      "seconds": 26.225,
+      "artifact_id": 15286946357,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a263660.build.txt",
+          "sha256": "3499ed8fe3b96a9a03160903b189fd165450c5cb0009ca22c74efd739dfb4348"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a263660.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a294074",
+      "module": "ProofCollection.P_oeis_a294074",
+      "theorem": "OMA.disproof",
+      "target": "¬ (type_of% @_root_.OMA.S_oeis_a294074.main)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "0a61ea8601f9d2b11dfbe6daef0d3a43025c9cad109a22327b835edf40546e7d",
+      "statement_sha256": "f7135dec07333986a7ff41a1764985ef0fa6dd7f682846610d186b9a7cb668a8",
+      "seconds": 15.614,
+      "artifact_id": 15286946357,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a294074.build.txt",
+          "sha256": "aeb3df6d74c1a01a377e9904595ab0a3097bf169f21681365bc26bb845a78424"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a294074.audit.txt",
+          "sha256": "701f53708383e61427f26906755644ae839a862224131ad7b19a9393a5c4d243"
+        }
+      }
+    },
+    {
+      "id": "oeis-a343913",
+      "module": "ProofCollection.P_oeis_a343913",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a343913.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "15d0d79bc73f5e82278c14f171f9028f27a296b6cee152e0e7893efd4cd59ebc",
+      "statement_sha256": "1e23707e1ead3232df94ae8662027d87874c469057062b71a0637c6dd51fa027",
+      "seconds": 16.217,
+      "artifact_id": 15286946357,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a343913.build.txt",
+          "sha256": "d8763eff5c1488b15a91bfba618e76d3e22440f8437cb66563e030dac9e15666"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a343913.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a345680",
+      "module": "ProofCollection.P_oeis_a345680",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a345680.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "ec75a5ca3780bb95131fe59c7cc985c4eec96cfad88d5b2ce06a3aea95a1c84d",
+      "statement_sha256": "7ee423947cf4acbc6d9d17eb34d009548c67fd672560df5f73fc2225b1b500c7",
+      "seconds": 22.38,
+      "artifact_id": 15286143198,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a345680.build.txt",
+          "sha256": "46030c9c58e7af8cc83b0d7d25772b44d054d55d7f25696b0e6c834e412eca37"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a345680.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a356992",
+      "module": "ProofCollection.P_oeis_a356992",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a356992.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "e6235175baa16eabc2286cb66323661b202a190cb61398c7aee10f4c87a157a6",
+      "statement_sha256": "c50cd7660c4325374484b5a4e961291283b70486fadc98652e20aad754516891",
+      "seconds": 40.483,
+      "artifact_id": 15286143198,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a356992.build.txt",
+          "sha256": "41172937aef6c55b1ab9eb3ce27f0b2853c0e5bee3762807b18eacf551e7913c"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a356992.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a356995",
+      "module": "ProofCollection.P_oeis_a356995",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a356995.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "45718cda5b49fbccec7a78b13ad9a010d5d61b8ee3afa7551ba15882d7f40e35",
+      "statement_sha256": "6e0c8f1109fce6ce1c66de46ca825f0df9609ba37660119192a00f9117ac2fa7",
+      "seconds": 22.479,
+      "artifact_id": 15286143198,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a356995.build.txt",
+          "sha256": "1f4d833a380d6830228f255be019bfcf83f9e9a8fd0ab5330e79ef902f388239"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a356995.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a362743",
+      "module": "ProofCollection.P_oeis_a362743",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a362743.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "10aeab728364dd1a769f880cbfc9cf54e010463b98a5c9e0ea4b90a25e00d3b2",
+      "statement_sha256": "5be1d36a2b72780afb0ac00395b4f78618a5956314ae154dca3048a35c3f6ad3",
+      "seconds": 18.765,
+      "artifact_id": 15286143198,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a362743.build.txt",
+          "sha256": "55d96d38a19a00102c957c6467b9c9e45df887fb317fec60dfbd4374c955f7d0"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a362743.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a368207",
+      "module": "ProofCollection.P_oeis_a368207",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a368207.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "1947ed58e2ef632272189122a817b301e65f801186314a3fee75f7417baabafc",
+      "statement_sha256": "a666a84caeec46057c82a90c4b858542262d31a883f63e8af27ea9e45a1f47d1",
+      "seconds": 49.134,
+      "artifact_id": 15286508816,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a368207.build.txt",
+          "sha256": "295c1e1c006d59556032819eefda23571c2cd02ffe15c93d9356c577931da367"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a368207.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a389425",
+      "module": "ProofCollection.P_oeis_a389425",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a389425.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "20b2d9de9402cd344ec9e796cf6d58a050e68201caf0ac350f31e7b9c188782c",
+      "statement_sha256": "8adadc7509118929b74a743038900cd86e9d1ef6ace7eee3335b1cc174e684b5",
+      "seconds": 17.51,
+      "artifact_id": 15286369620,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a389425.build.txt",
+          "sha256": "9bda46c80f6d96119bab28eb66dfb0395e04dd9991ca6e20f6c7fb3553b3593d"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a389425.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a395088",
+      "module": "ProofCollection.P_oeis_a395088",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a395088.main",
+      "axioms": [
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "ceed5dd649c60f8fadb30a20935f3a016836816a74c33880c50b99e89c78af23",
+      "statement_sha256": "86367de6f3b2c57ba05eb57b46e6510ce3eff38338244713aac6309b915bd515",
+      "seconds": 15.412,
+      "artifact_id": 15286369620,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a395088.build.txt",
+          "sha256": "76eeea37dee105fc045e693c07e7ee6b6d7bf60c9cbceaf47434170cc726fef5"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a395088.audit.txt",
+          "sha256": "ba689f7f5cd2ad7c0335d251a6c14b6ae06a88bb2e56423fbb96cf29352a4f74"
+        }
+      }
+    },
+    {
+      "id": "oeis-a395111",
+      "module": "ProofCollection.P_oeis_a395111",
+      "theorem": "OMA.disproof",
+      "target": "¬ (type_of% @_root_.OMA.S_oeis_a395111.main)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "80e31e74aa3519462ecb9c7c49634f1b63773754cf5fe1b39d57d4101c5ef688",
+      "statement_sha256": "69cd765ee5184bb7a7834c0e5c3c5504a43dba2afda8239da0646be8d1d11b15",
+      "seconds": 25.309,
+      "artifact_id": 15286369620,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a395111.build.txt",
+          "sha256": "708c95e7c559de369e74e97e75ffd5a79526d5573c0dfc45e2e777adf8ab8f6a"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a395111.audit.txt",
+          "sha256": "701f53708383e61427f26906755644ae839a862224131ad7b19a9393a5c4d243"
+        }
+      }
+    },
+    {
+      "id": "oeis-a398343",
+      "module": "ProofCollection.P_oeis_a398343",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a398343.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "19279f7d30f5bb6f84cc06982cb143c7ff8f31d593e4921da0566fdac5fddcf9",
+      "statement_sha256": "2cddb42acafb07bd5a7bd7164d04006eac71f34ec9e9c3a2a8c8fc189d9c9241",
+      "seconds": 5.401,
+      "artifact_id": 15286369620,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a398343.build.txt",
+          "sha256": "4587ecb9248d9edde41e567026254239b359f11e0fbf23419a55724e57ac9afb"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a398343.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    },
+    {
+      "id": "oeis-a398920",
+      "module": "ProofCollection.P_oeis_a398920",
+      "theorem": "OMA.solution",
+      "target": "type_of% @_root_.OMA.S_oeis_a398920.main",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "passed",
+      "proof_sha256": "7d0a8cb624240a2caa7cac1805be5d870ebb9a36944dffc8e843c72f8089d114",
+      "statement_sha256": "6a7212a008991d67984d1613ed0bf82a5eac402ce424e783c38d0baf8f9e8237",
+      "seconds": 14.162,
+      "artifact_id": 15286657336,
+      "logs": {
+        "build": {
+          "path": "docs/validation/ci-logs/oeis-a398920.build.txt",
+          "sha256": "16024734bc032e852284e4334dd57b5743cd9454709799abfa1be4ffb4be70b9"
+        },
+        "audit": {
+          "path": "docs/validation/ci-logs/oeis-a398920.audit.txt",
+          "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "The reports were downloaded from the successful GitHub Actions run at source_commit. Artifact ZIP digests were checked against GitHub's digest values before extracting the reports and logs.",
+    "A result passes only after building its proof module, checking its exact registered statement (or negation), and inspecting the theorem's transitive axioms. The allowed axiom list excludes sorryAx.",
+    "Original statement templates contain placeholders. Their expected compiler warnings do not occur in the audited theorem's axiom dependencies.",
+    "The papers workflow successfully compiled all 19 notes and validated the catalogue. The checked-in PDFs and complete visual-review record are documented separately in pdf-review.json.",
+    "This evidence records formal verification and source identity, not a claim of historical priority."
+  ]
+}

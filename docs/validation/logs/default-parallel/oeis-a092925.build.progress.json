@@ -1,0 +1,10 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "ProofCollection.P_oeis_a092925"
+  ],
+  "returncode": 1,
+  "seconds": 919.66,
+  "completed_at": "2026-11-28T23:17:11.197204+00:00"
+}

@@ -1,0 +1,4 @@
+⚠ [8706/8707] Built OMAStatements.S_oeis_a343913 (134s)
+warning: OMAStatements/S_oeis_a343913.lean:25:8: declaration uses `sorry`
+✔ [8707/8707] Built ProofCollection.P_oeis_a343913 (138s)
+Build completed successfully (8707 jobs).

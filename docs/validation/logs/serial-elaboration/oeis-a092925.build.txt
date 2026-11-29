@@ -1,0 +1,2 @@
+⚠ [8706/8707] Built OMAStatements.S_oeis_a092925 (126s)
+warning: OMAStatements/S_oeis_a092925.lean:31:8: declaration uses `sorry`

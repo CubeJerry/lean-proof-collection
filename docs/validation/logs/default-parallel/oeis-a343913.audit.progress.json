@@ -1,0 +1,11 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    ".lake/audits/oeis-a343913.lean"
+  ],
+  "returncode": 0,
+  "seconds": 118.64,
+  "completed_at": "2026-11-28T23:49:58.088796+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "ProofCollection.P_oeis_a092925"
+  ],
+  "updated_at": "2026-11-29T00:07:49.029304+00:00",
+  "seconds": 930.14,
+  "processes": [
+    {
+      "pid": 8,
+      "state": "S",
+      "cpu_seconds": 7.13,
+      "resident_bytes": 300126208
+    },
+    {
+      "pid": 72,
+      "state": "S",
+      "cpu_seconds": 701.3,
+      "resident_bytes": 1632927744
+    }
+  ]
+}
