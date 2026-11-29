@@ -92,7 +92,7 @@ python3 scripts/check_collection.py
 
 Pass a problem identifier to `build_pdfs.py` to rebuild one note. Each note gives the mathematical argument, references, formal proof link and any reused constructions or AI assistance.
 
-## Citation and licensing
+## Citation
 
 **Collection citation:** Chen JJH (2026). *Lean Proof Collection*. Zenodo. [10.5281/zenodo.24641205](https://doi.org/10.5281/zenodo.24641205).
 
