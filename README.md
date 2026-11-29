@@ -35,9 +35,9 @@ TRUE means the registered statement was proved; FALSE means it was refuted. The 
 
 ## Scope
 
-This is a snapshot of the confirmed statements on [Left to Solve](https://lefttosolve.com/a/CubeJerry) as of 29 November 2026 (Melbourne time). At the recorded cutoff, 23 of 59 proof records had confirmed statement reviews. MO394327 is excluded because its complete proof was supplied by another contributor. Pending statement reviews and already-known results are outside the collection.
+This is a snapshot of the confirmed statements on [Left to Solve](https://lefttosolve.com/a/CubeJerry) as of 29 November 2026 (Melbourne time). At the recorded cutoff, 23 of 59 proof records had confirmed statement reviews. 
 
-All 22 original submissions passed the upstream `check-proof` workflow before merging. The archived statements and proofs match the pinned upstream snapshot byte for byte. For A395088, the original accepted submission is also retained alongside the later shortened upstream proof. See the [statement-review audit](docs/validation/status-audit.json) and [upstream CI audit](docs/validation/upstream-ci-audit.json) for the records. Statement review checks fidelity to the original question; Lean checks the formal derivation. Neither establishes historical priority.
+All 22 original submissions passed the upstream `check-proof` workflow before merging. The archived statements and proofs match the pinned upstream snapshot byte for byte. See the [statement-review audit](docs/validation/status-audit.json) and [upstream CI audit](docs/validation/upstream-ci-audit.json) for the records. Statement review checks fidelity to the original question; Lean checks the formal derivation. Neither establishes historical priority.
 
 ## Repository layout
 
