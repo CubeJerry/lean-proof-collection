@@ -3,6 +3,7 @@ message: "Cite this record for the collection. Each mathematical note has its ow
 type: software
 title: "Lean Proof Collection"
 version: 0.1.0
+doi: "10.5281/zenodo.24641205"
 authors:
   - family-names: Chen
     given-names: Jerry Jiaheng

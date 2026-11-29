@@ -15,10 +15,12 @@ that record to the collection archive and its exact source commit. A collection
 identifier identifies the collection; use a note's own identifier when one has
 been assigned to that note.
 
-This repository currently provides citation metadata and reproducible files.
-It has no Zenodo record or DOI assigned by this setup. When an identifier is
-registered, add the actual identifier to the corresponding citation metadata.
-Do not insert provisional or invented identifiers.
+The collection is archived on Zenodo under DOI
+[10.5281/zenodo.24641205](https://doi.org/10.5281/zenodo.24641205).
+The DOI is recorded in `CITATION.cff` and the README. It identifies the
+collection; individual notes retain their own citation records.
+When archiving later releases, verify the registered version-specific and
+concept DOIs before changing the citation metadata.
 
 Before a public archive release, check the individual contribution statements
 and the scoped licenses in `LICENSE.md` and `THIRD_PARTY.md`. Imported source
@@ -33,8 +35,8 @@ receive a DOI merely because they are included in that archive. Separate note
 records provide separate identifiers while the source can remain in this one
 GitHub repository.
 
-The existing `CITATION.cff` supplies collection metadata for a future GitHub
-release archive. Zenodo supports this file directly. Add a `.zenodo.json` only
+The existing `CITATION.cff` supplies collection metadata for GitHub
+release archives. Zenodo supports this file directly. Add a `.zenodo.json` only
 if Zenodo-specific fields are needed: when both files exist, Zenodo uses the
 JSON metadata in preference to the CFF file.
 

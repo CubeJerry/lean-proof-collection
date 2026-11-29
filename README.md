@@ -1,5 +1,7 @@
 # Lean Proof Collection
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24641205.svg)](https://doi.org/10.5281/zenodo.24641205)
+
 A collection of Lean proofs and disproofs of conjectures, with a mathematical note for each result. Maintained by [Jerry Jiaheng Chen](https://github.com/CubeJerry).
 
 ## Results
@@ -92,7 +94,9 @@ Pass a problem identifier to `build_pdfs.py` to rebuild one note. Each note give
 
 ## Citation and licensing
 
-Cite the collection as J.J.Chen using [CITATION.cff](CITATION.cff), or the `citation.bib` in each paper directory to cite an individual note. Cite a specific commit or archived release and retain the original problem and proof references. See [archiving guidance](docs/ARCHIVING.md). No DOI has been assigned at this snapshot.
+**Collection citation:** J.J.Chen (2026). *Lean Proof Collection*. Zenodo. [10.5281/zenodo.24641205](https://doi.org/10.5281/zenodo.24641205).
+
+Use [CITATION.cff](CITATION.cff) for machine-readable citation metadata, or the `citation.bib` in each paper directory to cite an individual note. The Zenodo DOI identifies the collection, not each individual paper. When citing a particular version, retain its version-specific DOI or commit and the original problem and proof references. See [archiving guidance](docs/ARCHIVING.md).
 
 New tooling and metadata use the MIT licence; original expository text uses CC BY 4.0. Archived upstream files retain their original rights and attribution. See [LICENSE.md](LICENSE.md) and [THIRD_PARTY.md](THIRD_PARTY.md).
 
