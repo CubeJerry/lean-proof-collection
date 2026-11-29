@@ -1,21 +1,21 @@
 {
-  "checked_at_utc": "2026-11-29T02:27:54.920944+00:00",
-  "source_commit": "29a9386921d6318336c46d35eaebfddc18771aa0",
-  "workflow_run": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46215827149",
+  "checked_at_utc": "2026-11-29T02:47:13.169669+00:00",
+  "source_commit": "0480540c1f40915a184d647e8b125947216e7ff5",
+  "workflow_run": "https://github.com/CubeJerry/lean-proof-collection/actions/runs/46217289151",
   "method": "Recompiled every manuscript with latexmk, ran the collection checker, checked PDF metadata and extracted text, and rendered all pages with Poppler. Visual inspection is not claimed for this regeneration.",
   "document_count": 22,
-  "total_pages": 85,
+  "total_pages": 82,
   "previous_visual_review": "docs/validation/pdf-review.json (previous PDF versions)",
   "documents": [
     {
       "id": "oeis-a092925",
       "pdf": "papers/oeis-a092925/main.pdf",
-      "pages": 4,
+      "pages": 1,
       "previous_reviewed_pages": 4,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "9e5093fb871044f259fa2b007ef1e132ebd0b2c3d847da4e49f01f8746e2e09a",
+      "pdf_sha256": "a01faabe65dfe38be944e83d77514e851b11ff5ff648cd7f4a8200c5a0195895",
       "source_sha256": {
-        "papers/oeis-a092925/main.tex": "9ee0d9f8365039afd2d194b2afe633ead8972c87649990a45ccdce60e3d05fb9",
+        "papers/oeis-a092925/main.tex": "49804d209e080d4f4b2eab1f9128c66e985df58c4289be8ba4c25785cda3a3f0",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
       },
       "full_author_and_reference_verified": true,
@@ -27,7 +27,7 @@
       "pages": 3,
       "previous_reviewed_pages": null,
       "pdf_author": "Jerry Jiaheng Chen",
-      "pdf_sha256": "9bcb3778c52694e784940c2c814ee68075da556b0ab0960ca97b9851fef784ab",
+      "pdf_sha256": "53f8f6c2b75c2c04eebef0b51638a703ad94adf592bd403c43e85bbb5b4c5173",
       "source_sha256": {
         "papers/oeis-a099038/main.tex": "00714f434dec93f5ee9cefa573c663d35195cc09a0651f98e5475031463e944f",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -41,7 +41,7 @@
       "pages": 6,
       "previous_reviewed_pages": 6,
       "pdf_author": "Jerry Jiaheng Chen",
-      "pdf_sha256": "ac2b220a001988f3c84b1ccd45775b021fb054e200dcde00a59abc93244153ea",
+      "pdf_sha256": "67f16825fa00c539342231b6bd9915776e78e36c84e5ab3f087e66aef223f20d",
       "source_sha256": {
         "papers/oeis-a105871/main.tex": "3729440515c96f63b919d6b46b3e21057fe67efd2df02dbbf448a29911646084",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -55,7 +55,7 @@
       "pages": 4,
       "previous_reviewed_pages": 4,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "5cceba5fdab0ee58c91250a750f9b8319a6a3a862f2df05e3e5f6157c8c7f68a",
+      "pdf_sha256": "2a56e237d9409f069545dd727b35982c5934556a6af0c1beeb34c95d327a72be",
       "source_sha256": {
         "papers/oeis-a107587/main.tex": "1d26cbaa16dce718352f64dc724021514df54aff2ef192e853f4cfba67cb5367",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -69,7 +69,7 @@
       "pages": 3,
       "previous_reviewed_pages": null,
       "pdf_author": "Jerry Jiaheng Chen",
-      "pdf_sha256": "56a832827f7f50687b12d5ab0b0fab9b0692221bd98e72be2c6605858c5457f1",
+      "pdf_sha256": "21be79eaa8bec8269cae5c1686569380857c06304aed5de7c15eb9e417d8c563",
       "source_sha256": {
         "papers/oeis-a152191/main.tex": "a8fb770a312aea8fc9e10f598abc48905fa7c54b18a200f895e63941e2c8bda9",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -83,7 +83,7 @@
       "pages": 3,
       "previous_reviewed_pages": 3,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "de80df0284db25e5976c12e6d276776c768b86e6ce56e1e46be2a5412c67740d",
+      "pdf_sha256": "9e39f9c1b91bd04a38bba61ab324fc33b650ce4121030e23b7150095f62c4a07",
       "source_sha256": {
         "papers/oeis-a156276/main.tex": "c56754b86213b96d739816dfb98e08f9be694f62bc2998902beacb8d7c1c904f",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -97,7 +97,7 @@
       "pages": 5,
       "previous_reviewed_pages": 5,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "a87d76fb3d8745ad0f64285325d3f0adbf7c527b6f2511bfe224aaf9e606e775",
+      "pdf_sha256": "0a0352fc34c52b68e0e18c26b603de90df7f2a6e7e934a060e7f9c7a8bf5a41a",
       "source_sha256": {
         "papers/oeis-a219197/main.tex": "b451d49733bf9a346ec20f36a261ac5c922052cfc8258280dbc101adf03a1e52",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -111,7 +111,7 @@
       "pages": 4,
       "previous_reviewed_pages": null,
       "pdf_author": "Jerry Jiaheng Chen",
-      "pdf_sha256": "ac2744b2c041ce48dbd683d2799f95900b283fe0773c6d42b954a982714aa930",
+      "pdf_sha256": "54e8dfa9135fec1b9429af5d6586cb6148d43c3a034a70bc590d44fd8f4d0908",
       "source_sha256": {
         "papers/oeis-a241193/main.tex": "81bc78e768c6e4e1b1aa3fc570b315fa2c2e38fd73589f9f910e269ad6977192",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -125,7 +125,7 @@
       "pages": 4,
       "previous_reviewed_pages": 4,
       "pdf_author": "Jerry Jiaheng Chen",
-      "pdf_sha256": "49e3925d5fcb35019eb1ed485eb0b6afae0440114f15c4237da0f876483f8fa0",
+      "pdf_sha256": "542e5ed27b435649a1e0842d811ebbdc89b3bf3997c2c9a68b1ed606a9804bf9",
       "source_sha256": {
         "papers/oeis-a250271/main.tex": "cfd6af68b0316297921eefe2a05329f779eb344c397106ac6749b1008917063b",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -139,7 +139,7 @@
       "pages": 5,
       "previous_reviewed_pages": 5,
       "pdf_author": "Jerry Jiaheng Chen",
-      "pdf_sha256": "87e15d9db549d6d0f32f55ee823ad3202290d3e8a6a6f4fa0cc66fa9b54c4766",
+      "pdf_sha256": "937823ac744efa0c260c82f4f99e1481ab5ebbde696cbf4492b2a7600746e49d",
       "source_sha256": {
         "papers/oeis-a263660/main.tex": "942efbc9f03090288ba6144cb5854fff8bb356a53df3cdb07c0d65a596463fad",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -153,7 +153,7 @@
       "pages": 3,
       "previous_reviewed_pages": 3,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "504df213419ecf08a80e60ed7b8f1ef70e66fa8afdcae5aa5c7b1badbc2f8e52",
+      "pdf_sha256": "ab851ca15a2dc9e7c36569658be24471a961aadaeb5387330c3161d4ddc414b9",
       "source_sha256": {
         "papers/oeis-a294074/main.tex": "e14edeba6419e11aac5a3dc7253982fbf60a604b418dbc211a5c8815c6767fe0",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -167,7 +167,7 @@
       "pages": 3,
       "previous_reviewed_pages": 3,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "af1fd4e66358feac22c67277bbfc57397c285b5a7ec8ce309777611c5caf06d8",
+      "pdf_sha256": "fe3b012a330f092a5ac6dcd1fe561e02058e7ac533089d2c32df784ac257391b",
       "source_sha256": {
         "papers/oeis-a343913/main.tex": "3d9e8b74449821c3caa32d36c66cc721aabbe1a9f5d1becab161d886089d2dec",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -181,7 +181,7 @@
       "pages": 4,
       "previous_reviewed_pages": 4,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "ac2cc34acd3bb9f1f3fc6e68e1d9d34582400f231cf5fdcfb295662af2c2d475",
+      "pdf_sha256": "999d99e93a24bddbddc3f326c28a02e61f254800ecdd3d9b0865d0018af503fd",
       "source_sha256": {
         "papers/oeis-a345680/main.tex": "0697a3e3bc93bfed67774606de33c5cef654d9bcfbae5a415069df599c6fed95",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -195,7 +195,7 @@
       "pages": 4,
       "previous_reviewed_pages": 4,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "838a4a727f979917c509ff91cadfd6f381619da837ca8362a4a5319a2c37055d",
+      "pdf_sha256": "98a6f416a9260d74e5906dddc93f595b09d6c195725b3665b2891fd47e287869",
       "source_sha256": {
         "papers/oeis-a356992/main.tex": "f141c2fde472fe5f2a8f499f5e03e3da0d3970e0f6ede517ccb3bdf5939ab23a",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -209,7 +209,7 @@
       "pages": 3,
       "previous_reviewed_pages": 3,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "4f7b759ba03bdd737f540a8615213d72c75f9b9480dbfde088851279f38dead5",
+      "pdf_sha256": "bb8cf92771fb8a5c39fcd768a182d7615783ee4a8892a52a1436910d2a0b8b51",
       "source_sha256": {
         "papers/oeis-a356995/main.tex": "26f7d36f466674a6f6491bac593320e7112a9011f9b30131b0c37085d7af36fc",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -223,7 +223,7 @@
       "pages": 5,
       "previous_reviewed_pages": 5,
       "pdf_author": "Jerry Jiaheng Chen",
-      "pdf_sha256": "0f8a40255a14614fdb789fe14e5aac6fb1113e3829212f256296f66b0d8d27c5",
+      "pdf_sha256": "43d8cbba4328b3a5be438e3db7faa880d429b1834153987b3f56ccdfc1a10877",
       "source_sha256": {
         "papers/oeis-a362743/main.tex": "e35fa8628f415d256390f517a469a3c653617e8f06f83195d0750fdfed6840db",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -237,7 +237,7 @@
       "pages": 6,
       "previous_reviewed_pages": 6,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "7cfabf74dc0192684070ac95fed5f766f2d68164003a45fc55d2aafe6c757b8f",
+      "pdf_sha256": "80ca5decc499a86016ea381c0e4fdcd177ec8cc4309782a99c522a7901412219",
       "source_sha256": {
         "papers/oeis-a368207/main.tex": "2b5e952937b53c043217cceb3cfbb15e589105768476992850872dd335a02667",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -251,7 +251,7 @@
       "pages": 3,
       "previous_reviewed_pages": 3,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "c5cc027f76a4b9aaee045913db7b4cf0a8842d03052a05a11c95975a11f6fead",
+      "pdf_sha256": "3e43d5d0fc4517aa09877eba0fd1dee2951f4bdd01e912ac11673ce7b0e2e2da",
       "source_sha256": {
         "papers/oeis-a389425/main.tex": "6f07e53446c84edf631541232a96e792e30cb015707d29874c339a2a8c1789fe",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -265,7 +265,7 @@
       "pages": 3,
       "previous_reviewed_pages": 3,
       "pdf_author": "Jerry Jiaheng Chen",
-      "pdf_sha256": "dddcb18c40b11502accf4063484bf5278d4960acfb749b07dce3ab0d6bc40cfb",
+      "pdf_sha256": "6b880d276ad31eafc9405b43ebaf2f3e671e3d80bcf4a52fa05afa97f9e6e4af",
       "source_sha256": {
         "papers/oeis-a395088/main.tex": "6d7b300c49f377d073efb42c21abf69f224090645c8c4439b27a95c7b5e6ee35",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -279,7 +279,7 @@
       "pages": 4,
       "previous_reviewed_pages": 4,
       "pdf_author": "Jerry Jiaheng Chen",
-      "pdf_sha256": "213bbedbed10cb4cd92d18b410c66134b42b42bc92e87f5ac7aeb932d9e88e7b",
+      "pdf_sha256": "2e7c9a8793fdc6cbd381713706e9cff339e924d783a8b3f4a949905978efd55f",
       "source_sha256": {
         "papers/oeis-a395111/main.tex": "2e30daa58cb5324b70eb325dfe770940d87162a0c052979808da4f835bd99285",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -293,7 +293,7 @@
       "pages": 3,
       "previous_reviewed_pages": 3,
       "pdf_author": "Jerry Jiaheng Chen, Exposition and formal-proof collection",
-      "pdf_sha256": "dab8231a2e62ba530f32688a5466dbc47a98d8f6ac8166596ba3269bb55a2cff",
+      "pdf_sha256": "b63625b0d1ddac34c7244c538b71ca695bf0ec1a3d52190b7745f322c1ad4533",
       "source_sha256": {
         "papers/oeis-a398343/main.tex": "0ae8ed84c70a74ccea7ca57bb8606bcb0104b50fee4856fc8e3f6236bbe90392",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
@@ -307,7 +307,7 @@
       "pages": 3,
       "previous_reviewed_pages": 3,
       "pdf_author": "Jerry Jiaheng Chen",
-      "pdf_sha256": "0f32e454069bae33badaa7be9bec764d000bed8d7a666738ed4710bd667b9ea5",
+      "pdf_sha256": "2874a9ec6520f5de1227bc74a72851afa7494d52b6afd368d3ef0986de81741b",
       "source_sha256": {
         "papers/oeis-a398920/main.tex": "7f5fdef41af57a9845b89cbe1b0161185b3ab917aecd8364e24c8b7f6751dcf0",
         "papers/proofcollection.sty": "7352ac1a5ab4a5325636bfc4955c05b9c0ed7fbd99ed0fa5a3b7af02eb436454"
