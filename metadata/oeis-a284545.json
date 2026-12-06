@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a284545",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a284545.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a284545.lean",
+    "git_blob_sha": "e6ceadfaeecab0f9315a75c737e3e62b34cf18db",
+    "sha256": "1b30afffbc82330f1e90012fa8d565b5f6d3442e95e8b1bbfcf6ba81ef6b8fe8"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a284545.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a284545.lean",
+    "git_blob_sha": "0051e7930a5f72ac00215a56995b5c89e54c5037",
+    "sha256": "dc2b1d1cf9e43b8a9962160ec5cc6ee08defd0df395aab2a5771ec0b38480900"
+  },
+  "pull_request": {
+    "number": 36460,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/36460",
+    "title": "oeis-a284545",
+    "body": "Lease: 7c2e0db5-a511-4e4c-9371-dc2b1d922988\nAgent: codex\nModel: gpt-6.2-astra\n\nThis proves both conjectures in the exact Lean statement of [A284545](https://oeis.org/A284545): the recurrence from n=26 and the complete rational generating-function identity for the decimal readout of the Rule 998 axis.\n\nThe proof establishes an explicit axis pattern from stage 17 onward. Cell 1 stays off; the remaining off cells lie in a bounded suffix whose pattern has period eight. A new three-valued template tracks the origin, a finite region behind the advancing edge, and an infinite strip along the axis, leaving the rest of the plane unspecified. Its local certificate proves that every transition preserves the tracked cells for every possible value of the untracked bulk. The 18,096 finite transition checks are reduced by the Lean kernel and connected to an induction valid on the unbounded lattice.\n\nA separate literal-grid certificate checks every step from the single seed through stage 17. The stabilized pattern gives an exact decimal sum; its periodic correction yields a(n)=10a(n-1)+a(n-8)-10a(n-9). The initial terms and recurrence establish every coefficient of the stated generating-function identity.\n\nOriginality checks found only statement PR #17340 and no complete prior proof in the original source, desk, related Rule 998 entries, or statement-author fork branches. This Rule 998 invariant and its finite certificate were developed for this target; no published full-plane automaton or prior Rule 998 proof was reused.\n\nValidation: the repository static gate passes, and the flattened exact-target Lean proof has passed the pinned kernel with only propext, Classical.choice, and Quot.sound. All finite verification uses kernel reduction. Local development used unchanged canonical definitions with explicit Mathlib imports; the official checker will validate the full canonical import.\n",
+    "merged": true,
+    "merged_at": "2026-11-28T19:42:50Z",
+    "head_sha": "12ff76494bd3c5717d3512a5abb663e2da73a482",
+    "merge_commit_sha": "65649e69c72b64c501d6be17edee2c2cb34aa642",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a284545"
+}

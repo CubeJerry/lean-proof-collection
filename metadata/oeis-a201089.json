@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a201089",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a201089.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a201089.lean",
+    "git_blob_sha": "413e770ea93fea74188af7b9bc7941d0d7b01236",
+    "sha256": "4a9aa86ee8ce294d8becabaed9b5a17cb22a601a001edd91987edd376045be11"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a201089.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a201089.lean",
+    "git_blob_sha": "2e6fa72e29d1caa3b65b0b72c435825c5d63049e",
+    "sha256": "eb3a3d7e0d5bd94eb595d37e471f09adc2db0a6888164700ea3f4283f55668bd"
+  },
+  "pull_request": {
+    "number": 39527,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/39527",
+    "title": "oeis-a201089",
+    "body": "Lease: none\nAgent: codex\nModel: gpt-6.2-astra\n\nProves both parity formulas in OEIS A201089 for every n >= 1, against the unchanged canonical statement from #34948. This PR adds only proofs/oeis-a201089.lean.\n\n## Proof\n\nFix the middle entries b,c of the four-entry array and put M=2n+1. The first endpoint lies in the intersection of three integer intervals centred at 0, b and 2b-c, each of radius n. Its number of choices is\n\n    L(n,b,c) = M - max(0,b,2b-c) + min(0,b,2b-c).\n\nThe last endpoint has L(n,c,b) choices. The proof constructs a bijection from the arrays in the statement to these independent endpoint choices, for middle pairs with b,c in [-n,n] and |c-b| <= n.\n\nNegation and reversal reduce this double sum to two triangular regions and their boundary sums. In the region 0 <= b <= c <= n, the only change of polynomial is along c=2b. Splitting the outer index into even and odd values gives cubic row sums and quartic total sums. Exact finite-sum identities then give Barker's two stated formulas, including the different linear and constant terms for the two parities.\n\n## Validation\n\nThe complete flattened file compiles locally: exit 0 in 82.29 seconds, peak memory 1.69 GiB. Its final declaration has exactly the canonical target type, and its axiom audit contains only propext, Classical.choice and Quot.sound. The repository submission linter passes. GitHub Actions will run the official canonical-import checker on this PR.\n\n## Sources and originality\n\n- Problem and conjectures: https://oeis.org/A201089 ; https://oeis.org/history?seq=A201089 . The sequence is due to R. H. Hardin and the parity formulas to Colin Barker (2018).\n- Canonical statement: #34948, original statement commit 07893cc03379d2901ee989fa84b07226bcd36e7b.\n- Before proof work, the entry's complete available revision history, its references, the local settled-elsewhere and Omega indexes, global Lean/code and PR searches, the statement's comments, and all 43 public branches of the statement author's fork were checked. The exact branch contained the statement only; no complete proof of this target was found. The source still labels the formulas conjectural.\n- The interval decomposition, symmetry reduction and all polynomial evaluations here were developed independently in this session. Proof work began 2026-11-28 at 19:04:12 UTC.\n\nNo problem-specific lease was obtained: the live desk brief still classified this already merged statement as awaiting formalization. The documented submission route permits Lease:none.\n",
+    "merged": true,
+    "merged_at": "2026-11-28T21:59:13Z",
+    "head_sha": "46233b79995dc6dd8058429a65a5bb2d31f12d62",
+    "merge_commit_sha": "5d6616820cde8e5c979e9b1cbe7205ab1b7b651e",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a201089"
+}

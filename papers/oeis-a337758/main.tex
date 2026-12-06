@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Parity and residue two modulo four in Paul D. Hanna's series A337758\\[0.4em]\large OEIS A337758}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{6 December 2026}
+\hypersetup{pdftitle={Parity and residue two modulo four in Paul D. Hanna's series A337758},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A337758}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove both modulo-$4$ conjectures of Paul~D.~Hanna for OEIS A337758: for every integer power series $A(x)$ with $A(0) = 0$ and $[x^n](1 + nx + nx^2 - A(x))^{n+1} = 0$ ($n \ge 1$), the coefficient $a_n = [x^n]A(x)$ is odd if and only if $n = 2^k$, and $a_n \equiv 2 \pmod{4}$ if and only if $n = 2(2^i + 2^j)$ with $0 \le i < j$. The proof identifies $A(x) \equiv x + 2x^2 + S(x^2) \pmod{4}$, where $S(x) = x + S(x)^2$ is the shifted Catalan series.
+\end{abstract}
+
+\section{Statement}
+Let $A(x) = \sum_{n \ge 1} a_n x^n \in \mathbb{Z}[[x]]$ be an integer power series satisfying $A(0) = 0$ and
+\begin{equation}\label{eq:def}
+  [x^n]\bigl(1 + n x + n x^2 - A(x)\bigr)^{n+1} = 0 \qquad \text{for every integer } n \ge 1.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For every integer power series $A \in \mathbb{Z}[[x]]$ satisfying $A(0) = 0$ and~\eqref{eq:def}, and every integer $n \ge 1$:
+\begin{enumerate}[label=(\roman*)]
+\item $a_n$ is odd if and only if $n = 2^k$ for some $k \ge 0$;
+\item $a_n \equiv 2 \pmod{4}$ if and only if $n = 2(2^i + 2^j)$ for some integers $0 \le i < j$.
+\end{enumerate}
+\end{theorem}
+
+\section{Uniqueness modulo four}
+For any commutative ring $R$ and series $F \in R[[x]]$, write $B_n(F) = 1 + n x + n x^2 - F$. Differentiating~\eqref{eq:def} over $\mathbb{Z}$ gives
+\[
+  0 = n [x^n]\bigl(B_n(A)^{n+1}\bigr)
+    = [x^{n-1}]\bigl((B_n(A)^{n+1})'\bigr)
+    = (n+1)[x^{n-1}]\bigl(B_n(A)^n B_n(A)'\bigr).
+\]
+Since $n + 1 > 0$ in $\mathbb{Z}$, we may cancel $n + 1$ over $\mathbb{Z}$ before reducing modulo~$4$:
+\begin{equation}\label{eq:deriv}
+  [x^{n-1}]\bigl(B_n(A)^n B_n(A)'\bigr) = 0 \qquad \text{in } \mathbb{Z} \text{ (and hence in } \mathbb{Z}/4\mathbb{Z}\text{)}.
+\end{equation}
+
+\begin{lemma}\label{lem:unique}
+Suppose $F, G \in (\mathbb{Z}/4\mathbb{Z})[[x]]$ satisfy $F(0) = G(0) = 0$ and:
+\begin{enumerate}[label=(\alph*)]
+\item $[x^n](B_n(F)^{n+1}) = [x^n](B_n(G)^{n+1}) = 0$ for all even $n \ge 2$;
+\item $[x^{n-1}](B_n(F)^n B_n(F)') = [x^{n-1}](B_n(G)^n B_n(G)') = 0$ for all odd $n \ge 1$.
+\end{enumerate}
+Then $F = G$ in $(\mathbb{Z}/4\mathbb{Z})[[x]]$.
+\end{lemma}
+
+\begin{proof}
+We proceed by strong induction on $n \ge 0$ to show $[x^n]F = [x^n]G$. The base case $n = 0$ is given. Suppose $n \ge 1$ and $F, G$ agree in all degrees $< n$; then $f = B_n(F)$ and $g = B_n(G)$ also agree in degrees $< n$, have constant term $1$, and satisfy $[x^n](f - g) = -([x^n]F - [x^n]G)$.
+
+If $n$ is even, then $f^{n+1} - g^{n+1} = (f - g)\sum_{j=0}^{n} f^j g^{n-j}$. Because $f - g$ vanishes below degree $n$ and the second factor has constant term $n + 1$, extracting $[x^n]$ gives
+\[
+  0 = [x^n](f^{n+1} - g^{n+1}) = (n + 1)[x^n](f - g) = -(n + 1)([x^n]F - [x^n]G).
+\]
+Since $n + 1$ is odd, it is a unit in $\mathbb{Z}/4\mathbb{Z}$, so $[x^n]F = [x^n]G$.
+
+If $n$ is odd, write $f^n f' - g^n g' = (f^n - g^n)f' + (f' - g')g^n$. Since $f^n - g^n$ vanishes below degree $n$, $[x^{n-1}]((f^n - g^n)f') = 0$. Similarly $f' - g'$ vanishes below degree $n - 1$ and $g^n$ has constant term $1$, so
+\[
+  0 = [x^{n-1}](f^n f' - g^n g') = [x^{n-1}](f' - g') = n[x^n](f - g) = -n([x^n]F - [x^n]G).
+\]
+Since $n$ is odd, $n$ is a unit in $\mathbb{Z}/4\mathbb{Z}$, so again $[x^n]F = [x^n]G$.
+\end{proof}
+
+\section{The Catalan model modulo four}
+Let $\widetilde{S}(x) = x C(x) = \sum_{m \ge 1} C_{m-1} x^m \in \mathbb{Z}[[x]]$ be the shifted Catalan generating series, so $\widetilde{S}(0) = 0$ and $\widetilde{S} = x + \widetilde{S}^2$. Denote its reduction modulo~$4$ by $S \in (\mathbb{Z}/4\mathbb{Z})[[x]]$, put $E(x) = S(x^2)$ (so $E = x^2 + E^2$), and define the model series
+\[
+  M(x) = x + 2 x^2 + E(x) \in (\mathbb{Z}/4\mathbb{Z})[[x]].
+\]
+
+\begin{lemma}\label{lem:lucas-diag}
+For every $n \ge 4$ and also for $n = 2$,
+\[
+  [x^n]\bigl(1 - \widetilde{S}(x^2) + x\bigr)^{n+1} \equiv 0 \pmod{4},
+\]
+and for every $n \ge 4$, $[x^n]\bigl(1 - \widetilde{S}(x^2) - x\bigr)^{n+1} \equiv 0 \pmod{4}$.
+\end{lemma}
+
+\begin{proof}
+Define polynomials $L_k \in \mathbb{Z}[x]$ by $L_0 = 2$, $L_1 = 1$, and $L_{k+2} = L_{k+1} - x L_k$. Since $\widetilde{S}(1 - \widetilde{S}) = x$, induction on $k$ gives $L_k = (1 - \widetilde{S})^k + \widetilde{S}^k$. Induction on $k$ also shows $[x^m]L_k = 0$ for $k < 2m$, $[x^m]L_{2m} = 2(-1)^m$, and $[x^m]L_{2m+1} = (2m+1)(-1)^m$. Because $\widetilde{S}(0) = 0$, $[x^m](\widetilde{S}^{2m+1}) = 0$, hence
+\[
+  [x^m]\bigl((1 - \widetilde{S})^{2m+1}\bigr) = (2m+1)(-1)^m.
+\]
+Expanding $\bigl((1 - \widetilde{S}(x^2)) + x\bigr)^{n+1}$ by the binomial theorem, the $k$-th term contributes $\binom{n+1}{k+1}[x^k]\bigl((1 - \widetilde{S}(x^2))^{k+1}\bigr)$. For odd $k$ this vanishes; for even $k = 2m$, it equals $\binom{n+1}{2m+1}(2m+1)(-1)^m = (n+1)\binom{n}{2m}(-1)^m$. Thus
+\[
+  [x^n]\bigl(1 - \widetilde{S}(x^2) + x\bigr)^{n+1} = (n+1) B(n, 0),
+  \qquad B(n, j) = \sum_{i=0}^{n} \binom{n}{i} \alpha(i + j),
+\]
+where $\alpha(r) = (-1)^{r/2}$ for $r$ even and $0$ for $r$ odd. Pascal's identity gives $B(n+1, j) = B(n, j) + B(n, j+1)$, while $\alpha(r+2) = -\alpha(r)$ gives $B(n, j+2) = -B(n, j)$. Iterating four times yields $B(n+4, j) = -4 B(n, j)$, so $4 \mid B(n, 0)$ for all $n \ge 4$. At $n = 2$, $B(2, 0) = 1 - 1 = 0$. Finally, replacing $x$ by $-x$ leaves $\widetilde{S}(x^2)$ unchanged and multiplies the $x^n$ coefficient by $(-1)^n$, yielding the second congruence.
+\end{proof}
+
+\begin{proposition}\label{prop:model}
+For every $A \in \mathbb{Z}[[x]]$ satisfying $A(0) = 0$ and~\eqref{eq:def}, $A \equiv M \pmod{4}$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:unique} and~\eqref{eq:deriv}, it suffices to check that $M$ satisfies conditions~(a) and~(b) of Lemma~\ref{lem:unique} in $(\mathbb{Z}/4\mathbb{Z})[[x]]$. Notice that in $(\mathbb{Z}/4\mathbb{Z})[[x]]$, $2 F(x)^2 = 2 F(x^2)$ (by the Frobenius map modulo~$2$) and hence $2 F(x)^4 = 2 F(x^4)$; also $(f + 2g)^{n+1} = f^{n+1} + 2(n+1)g f^n$. Differentiating $E = x^2 + E^2$ gives $E' = 2x + 2E E'$, so $2E' = 0$ and therefore $E' = 2x$.
+
+We check the four residue classes of $n \ge 1$ modulo~$4$:
+\begin{itemize}
+\item $n \equiv 2 \pmod{4}$: $B_n(M) = 1 - E + x$, so $[x^n](B_n(M)^{n+1}) = 0$ by Lemma~\ref{lem:lucas-diag}.
+\item $n \equiv 0 \pmod{4}$ ($n \ge 4$): $B_n(M) = f - 2x^2$ with $f = 1 - E - x$. Then $B_n(M)^{n+1} = f^{n+1} - 2(n+1)x^2 f^n$. Here $[x^n](f^{n+1}) = 0$ by Lemma~\ref{lem:lucas-diag}, and $[x^n](2 x^2 f^n) = [x^{n-2}](2 f^n) = 0$ because $4 \mid n$ implies $2 f^n$ is a series in $x^4$, whereas $4 \nmid (n-2)$.
+\item $n \equiv 1 \pmod{4}$: $B_n(M) = 1 - E - x^2$, whose derivative is $-E' - 2x = -4x = 0$, so $B_n(M)^n B_n(M)' = 0$.
+\item $n \equiv 3 \pmod{4}$: $B_n(M) = 1 - E + 2x + x^2$, whose derivative is $-E' + 2 + 2x = 2$. Using $E = x^2 + E^2$, we have $2 B_n(M) = 2(1 - E)^2$, hence $2 B_n(M)^n = 2(1 - E)^{2n} = 2\bigl((1 - S(x^2))^n\bigr)^2 = 2\bigl((1 - S)^n\bigr)(x^4)$ is supported on degrees divisible by~$4$. Since $4 \nmid (n-1)$, $[x^{n-1}](2 B_n(M)^n) = 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Binary support and proof of Theorem~\ref{thm:main}}
+\begin{lemma}[Catalan numbers modulo~$4$~\cite{eu2008}]\label{lem:cat-mod4}
+For every $m \ge 1$, the coefficient $s_m = [x^m]S(x) \in \mathbb{Z}/4\mathbb{Z}$ equals:
+\[
+  s_m = \begin{cases}
+    1, & m = 2^k \text{ for some } k \ge 0,\\
+    2, & m = 2^i + 2^j \text{ for some } 0 \le i < j,\\
+    0, & \text{otherwise.}
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Define $T = \sum_{k \ge 0} x^{2^k} + 2 \sum_{0 \le i < j} x^{2^i + 2^j} \in (\mathbb{Z}/4\mathbb{Z})[[x]]$. Squaring over $\mathbb{Z}/4\mathbb{Z}$ annihilates the cross terms with coefficient $4$, leaving
+\[
+  T^2 = \Bigl(\sum_{k \ge 0} x^{2^k}\Bigr)^2
+      = \sum_{k \ge 0} x^{2^{k+1}} + 2 \sum_{0 \le i < j} x^{2^i + 2^j}
+      = T - x,
+\]
+because the sums $2^i + 2^j$ ($i < j$) are pairwise distinct and never powers of~$2$, while $2^a + 2^b = 2^k$ holds if and only if $a = b = k - 1$. Since both $S$ and $T$ satisfy $Y = x + Y^2$ with $Y(0) = 0$, strong induction on degree gives $S = T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:model}, $a_n \equiv [x^n]M \pmod{4}$ for all $n \ge 1$. Inspecting $M(x) = x + 2x^2 + S(x^2)$:
+\begin{itemize}
+\item For $n = 1$: $a_1 \equiv 1 \pmod{4}$ (odd, $1 = 2^0$; not $2 \pmod{4}$).
+\item For $n = 2$: $a_2 \equiv 2 + s_1 = 3 \pmod{4}$ (odd, $2 = 2^1$; not $2 \pmod{4}$).
+\item For odd $n \ge 3$: $a_n \equiv 0 \pmod{4}$ (neither $2^k$ nor $2(2^i + 2^j)$).
+\item For even $n = 2m \ge 4$: $a_{2m} \equiv s_m \pmod{4}$. By Lemma~\ref{lem:cat-mod4}, $s_m$ is odd if and only if $m = 2^k$ (i.e., $n = 2^{k+1}$), and $s_m = 2$ if and only if $m = 2^i + 2^j$ with $i < j$ (i.e., $n = 2(2^i + 2^j)$). \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Formal proof and attribution}
+Paul~D.~Hanna defined OEIS A337758 and posed both conjectures~\cite{oeis}. The registered Lean statement credits \texttt{RiverMint78}, whose earlier plan (PLAN~140282) suggested a modulo-$4$ candidate and the differentiated integral recurrence for odd degrees. The Catalan residue characterization modulo~$4$ is classical~\cite{eu2008}. Jerry Jiaheng Chen submitted the complete formal proof \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a337758.main} in pull request~36409~\cite{formal} with Codex (GPT-6.2 Astra) and prepared this exposition with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+P. D. Hanna and the OEIS contributors, \emph{Entry A337758}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A337758}.
+\bibitem{eu2008}
+S.-P. Eu, S.-C. Liu, and Y.-N. Yeh, \emph{Catalan and Motzkin numbers modulo 4 and 8}, European J. Combin. 29 (2008), 1449--1466. \url{https://doi.org/10.1016/j.ejc.2007.06.019}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A337758}, Left to Solve, pull request~36409, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/36409}.
+\end{thebibliography}
+\end{document}

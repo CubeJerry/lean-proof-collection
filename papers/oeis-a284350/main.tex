@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Axis recurrence and generating function for Rule 873\\[0.4em]\large OEIS A284350}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{6 December 2026}
+\hypersetup{pdftitle={Axis recurrence and generating function for Rule 873},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A284350}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove both conjectures of Chai Wah Wu for OEIS A284350, the binary readout of the right half-axis of the two-dimensional outer-totalistic cellular automaton Rule~873 on the five-cell von Neumann neighborhood. Using reflection symmetry across the axis and a three-valued strip invariant of period~$8$, we show that from stage~$15$ onward every axis cell is ON except at a bounded period-$8$ set of offsets from the tip, yielding $a(n) = 2^{n+1} - 1 - C(n \bmod 8)$, the recurrence for $n \ge 24$, and the rational generating function.
+\end{abstract}
+
+\section{Statement}
+Consider the two-dimensional outer-totalistic cellular automaton on $\mathbb{Z}^2$ with Wolfram code~$873$ (binary $1101101001_2$) on the five-cell von Neumann neighborhood, starting at stage $t = 0$ with a single ON cell at $(0, 0)$ on an all-OFF background. At each step, the next state of cell $(i, j)$ is bit $c + 2s$ of $873$, where $c \in \{0, 1\}$ is its current state and $s \in \{0, 1, 2, 3, 4\}$ is the number of ON orthogonal neighbors. Define
+\[
+  a(n) = \sum_{k=0}^{n} \mathbf{1}_{\mathrm{cell}(n, k, 0)}\, 2^{n - k},
+\]
+the integer whose binary digits, from most to least significant, give the states of $(0, 0), (1, 0), \dots, (n, 0)$ at stage $n$.
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 24$,
+\[
+  a(n) = 2 a(n - 1) + a(n - 8) - 2 a(n - 9).
+\]
+Moreover, in $\mathbb{Q}[[x]]$,
+\begin{align*}
+  &\Bigl(\sum_{n \ge 0} a(n)\, x^n\Bigr)(2 x^9 - x^8 - 2 x + 1) \\
+  &\quad = -32768 x^{23} + 8192 x^{22} - 6144 x^{21} + 2560 x^{20} + 768 x^{19} + 256 x^{18} \\
+  &\qquad + 32608 x^{15} - 8144 x^{14} + 6128 x^{13} - 2544 x^{12} - 768 x^{11} - 132 x^{10} \\
+  &\qquad - 20 x^9 - 11 x^8 + 158 x^7 - 46 x^6 + 26 x^5 - 10 x^4 - 2 x^3 + 6 x^2 - 2 x + 1.
+\end{align*}
+\end{theorem}
+
+\section{Three-valued strip invariant}
+Both the initial configuration and Rule~873 are invariant under reflections and axis exchange, so $\mathrm{cell}(n, i, j) = \mathrm{cell}(n, |i|, |j|) = \mathrm{cell}(n, |j|, |i|)$. In particular, for any cell $(x, 0)$ on the positive $x$-axis, its two vertical neighbors $(x, 1)$ and $(x, -1)$ always have the same state. This correlation makes the ON interior of the axis stable: if $(x, 0)$ and its horizontal neighbors $(x \pm 1, 0)$ are ON, then the neighbor sum $s$ is either $2$ (if $(x, \pm 1)$ are OFF) or $4$ (if $(x, \pm 1)$ are ON), and bits $1 + 2 \cdot 2 = 5$ and $1 + 2 \cdot 4 = 9$ of $873$ are both $1$, so $(x, 0)$ remains ON regardless of the vertical neighbors' shared value.
+
+In the first quadrant $(x, y) \in \mathbb{N}^2$, set $a = \max(x, y)$ and $b = \min(x, y)$, and define a three-valued template $P(n, x, y) \in \{0, 1, 2\}$ ($0$: OFF, $1$: ON, $2$: unspecified) by
+\[
+  P(n, x, y) = \begin{cases}
+    1, & n < a + b \text{ and } n \equiv 1 \pmod{2},\\
+    0, & n < a + b \text{ and } n \equiv 0 \pmod{2},\\
+    2, & n \ge a + b \text{ and } b > 4,\\
+    1, & n \ge a + b,\; b = 0,\text{ and } a + 8 < n,\\
+    2, & n \ge a + b,\; 1 \le b \le 4,\text{ and } a + 8 < n,\\
+    \mathrm{tip}(n \bmod 8,\; n - a,\; b), & \text{otherwise } (0 \le n - a \le 8,\; 0 \le b \le 4),
+  \end{cases}
+\]
+where $\mathrm{tip}$ is an explicit finite table on $\mathbb{Z}/8\mathbb{Z} \times \{0, \dots, 8\} \times \{0, \dots, 4\}$.
+
+Two finite verifications (embedded and kernel-checked in~\cite{formal}) establish that stage $n$ agrees with $P(n, \cdot, \cdot)$ for all $n \ge 15$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Base stages $0 \le n \le 15$:} direct evaluation of the quadrant on $[0, 15]^2$ determines the initial values $a(0), \dots, a(14) = 1, 0, 6, 10, 10, 46, 46, 250, 490, 958, 1790, 2810, 3066, 12286, 16382$ and verifies agreement with $P(15, \cdot, \cdot)$ at stage~$15$.
+\item \emph{Inductive step ($n \ge 15$):} $6{,}300$ representative local transition checks (accounting for the reflection correlation $(x, -1) = (x, 1)$ on the axis) confirm that every tracked cell's next value is forced by $P(n, \cdot, \cdot)$ independently of the unspecified bulk.
+\end{enumerate}
+
+Reading off $P(n, k, 0)$ with offset $d = n - k$ from the tip $(n, 0)$ yields:
+\begin{proposition}\label{prop:axis}
+For every $n \ge 15$ and $0 \le k \le n$, cell $(k, 0)$ is OFF at stage $n$ if and only if $d = n - k \in F(n \bmod 8)$, where
+\[
+  F(r) = \begin{cases}
+    \{0, 2, 4\}, & r = 0,\\
+    \{0, 6\}, & r = 1,\\
+    \{0\}, & r \in \{2, 5, 6\},\\
+    \{0, 2\}, & r \in \{3, 4, 7\}.
+  \end{cases}
+\]
+\end{proposition}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+For $n \ge 15$, every offset in $F(n \bmod 8)$ is at most $6 < n$, so Proposition~\ref{prop:axis} gives
+\[
+  a(n) = \sum_{d=0}^{n} 2^d - \sum_{d \in F(n \bmod 8)} 2^d = 2^{n+1} - 1 - C(n \bmod 8),
+\]
+where $C(r) = \sum_{d \in F(r)} 2^d$ takes the eight values $(21, 65, 1, 5, 5, 1, 1, 5)$ for $r = 0, 1, \dots, 7$.
+
+For every $n \ge 16$,
+\[
+  a(n) - 2 a(n - 1) = 1 - C(n \bmod 8) + 2 C((n - 1) \bmod 8),
+\]
+which depends only on $n \bmod 8$. Therefore, for every $n \ge 24$,
+\[
+  a(n) - 2 a(n - 1) = a(n - 8) - 2 a(n - 9),
+\]
+proving the recurrence.
+
+In the product $\bigl(\sum_{n \ge 0} a(n) x^n\bigr)(2 x^9 - x^8 - 2 x + 1)$, the coefficient of $x^n$ vanishes for all $n \ge 24$ by the recurrence. Evaluating the remaining coefficients for $0 \le n \le 23$ from $a(0), \dots, a(14)$ and the closed form for $a(15), \dots, a(23)$ produces the stated degree-$23$ numerator polynomial.
+\end{proof}
+
+\section{Formal proof and attribution}
+Chai Wah Wu proposed the recurrence and generating function in OEIS A284350~\cite{oeis}. The registered Lean statement credits \texttt{clementtrecourt}. Jerry Jiaheng Chen submitted the formal proof \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a284350.main} in pull request~36733~\cite{formal} with Codex (GPT-6.2 Astra), adapting coordinate-template infrastructure from his own Rule~998 proof~\cite{pr36460}. This exposition was prepared with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+N. J. A. Sloane, C. W. Wu, and the OEIS contributors, \emph{Entry A284350}, The On-Line Encyclopedia of Integer Sequences, 2017--2024. \url{https://oeis.org/A284350}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A284350}, Left to Solve, pull request~36733, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/36733}.
+\bibitem{pr36460}
+J.J.Chen, \emph{Proof of OEIS A284545}, Left to Solve, pull request~36460, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/36460}.
+\end{thebibliography}
+\end{document}

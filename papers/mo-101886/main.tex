@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Half-density minimax union size in the middle Boolean layer\\[0.4em]\large MathOverflow 101886}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{6 December 2026}
+\hypersetup{pdftitle={Half-density minimax union size in the middle Boolean layer},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: MO101886}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the limiting normalized minimax union size of half-sized families in the middle layer of the Boolean lattice under the symmetric group action, answering the limiting question posed by Sam Hopkins on MathOverflow~101886. Combining Hopkins's averaging lower bound with an upper bound from a half-sized subfamily of a star gives the exact limit $3/4$.
+\end{abstract}
+
+\section{Statement}
+For each integer $n \ge 1$, set $r_n = \lfloor(n+1)/2\rfloor = \lceil n/2 \rceil$, and let
+\[
+  \mathcal{M}_n = \binom{[n]}{r_n}, \qquad M_n = |\mathcal{M}_n| = \binom{n}{r_n}, \qquad k_n = \lfloor M_n / 2 \rfloor,
+\]
+where $[n] = \{0,1,\dots,n-1\}$. For a family $\mathcal{F} \subseteq \mathcal{M}_n$ and a permutation $\rho \in S_n$, write $\rho(\mathcal{F}) = \{\rho(s) : s \in \mathcal{F}\}$. Define
+\[
+  U(\mathcal{F}) = \max_{\rho \in S_n} |\mathcal{F} \cup \rho(\mathcal{F})|, \qquad
+  K(n, k) = \min_{\substack{\mathcal{F} \subseteq \mathcal{M}_n \\ |\mathcal{F}| = k}} U(\mathcal{F}).
+\]
+
+\begin{theorem}\label{thm:main}
+\[
+  \lim_{n \to \infty} \frac{K(n, k_n)}{M_n} = \frac{3}{4}.
+\]
+\end{theorem}
+
+This settles Hopkins's limiting question at half density~\cite{mo101886}. Determining exact values of $K(n, k)$ for general $k$ is outside the registered target.
+
+\section{Averaging lower bound}
+The lower bound is Hopkins's averaging argument~\cite{mo101886}, formulated here by double counting over $S_n$.
+
+\begin{lemma}\label{lem:lower}
+For every $n \ge 1$ and every family $\mathcal{F} \subseteq \mathcal{M}_n$,
+\[
+  2 M_n |\mathcal{F}| \le M_n U(\mathcal{F}) + |\mathcal{F}|^2.
+\]
+\end{lemma}
+
+\begin{proof}
+If $\mathcal{F} = \emptyset$, both sides are zero. Assume $\mathcal{F} \ne \emptyset$. For $s \in \mathcal{M}_n$, let
+\[
+  h(s) = \bigl|\{\rho \in S_n : s \in \rho(\mathcal{F})\}\bigr|.
+\]
+For any $\sigma \in S_n$, left multiplication $\rho \mapsto \sigma\rho$ is a bijection on $S_n$ and $s \in \rho(\mathcal{F})$ holds if and only if $\sigma(s) \in (\sigma\rho)(\mathcal{F})$. Thus $h(\sigma(s)) = h(s)$. Because $S_n$ acts transitively on $\mathcal{M}_n$, $h(s)$ takes a constant value $h_0$ on $\mathcal{M}_n$.
+
+Counting pairs $(\rho, s) \in S_n \times \mathcal{M}_n$ with $s \in \rho(\mathcal{F})$ in two ways yields
+\[
+  M_n h_0 = \sum_{s \in \mathcal{M}_n} h(s) = \sum_{\rho \in S_n} |\rho(\mathcal{F})| = n!\, |\mathcal{F}|.
+\]
+Counting pairs $(\rho, s) \in S_n \times \mathcal{F}$ with $s \in \rho(\mathcal{F})$ similarly yields
+\[
+  \sum_{\rho \in S_n} |\mathcal{F} \cap \rho(\mathcal{F})| = \sum_{s \in \mathcal{F}} h(s) = |\mathcal{F}|\, h_0.
+\]
+For each $\rho \in S_n$, inclusion-exclusion gives
+\[
+  2|\mathcal{F}| = |\mathcal{F} \cup \rho(\mathcal{F})| + |\mathcal{F} \cap \rho(\mathcal{F})| \le U(\mathcal{F}) + |\mathcal{F} \cap \rho(\mathcal{F})|.
+\]
+Summing over all $\rho \in S_n$ gives $n!\cdot 2|\mathcal{F}| \le n!\,U(\mathcal{F}) + |\mathcal{F}| h_0$. Multiplying by $M_n$, substituting $M_n h_0 = n!\,|\mathcal{F}|$, and cancelling $n! > 0$ gives $2 M_n |\mathcal{F}| \le M_n U(\mathcal{F}) + |\mathcal{F}|^2$.
+\end{proof}
+
+Applying Lemma~\ref{lem:lower} to a minimizing family $\mathcal{F} \subseteq \mathcal{M}_n$ of size $k_n$ yields
+\begin{equation}\label{eq:lower-ratio}
+  \frac{K(n, k_n)}{M_n} \ge 2 q_n - q_n^2, \qquad q_n = \frac{k_n}{M_n}.
+\end{equation}
+
+\section{Half-star upper bound}
+For $a \in [n]$, define the star $\mathcal{S}_a = \{s \in \mathcal{M}_n : a \in s\}$. Its size is $S_n = \binom{n-1}{r_n - 1}$.
+
+\begin{lemma}\label{lem:upper}
+For every $n \ge 3$,
+\[
+  K(n, k_n) + \binom{n-2}{r_n - 2} \le 2 \binom{n-1}{r_n - 1}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Pascal's identity, $M_n = \binom{n-1}{r_n - 1} + \binom{n-1}{r_n}$. Since $r_n - 1 = \lfloor (n-1)/2 \rfloor$ is a central index for $n-1$, we have $\binom{n-1}{r_n} \le \binom{n-1}{r_n - 1}$, hence $M_n \le 2 S_n$ and $k_n = \lfloor M_n / 2 \rfloor \le S_n$.
+
+Fix $a \in [n]$ and choose a subfamily $\mathcal{F} \subseteq \mathcal{S}_a$ with $|\mathcal{F}| = k_n$. For any $\rho \in S_n$, every $s \in \mathcal{F}$ contains $a$, so $\rho(s)$ contains $\rho(a)$, meaning $\rho(\mathcal{F}) \subseteq \mathcal{S}_{\rho(a)}$. Therefore
+\[
+  \mathcal{F} \cup \rho(\mathcal{F}) \subseteq \mathcal{S}_a \cup \mathcal{S}_{\rho(a)}.
+\]
+For $b \in [n]$ with $b \ne a$, we have $|\mathcal{S}_a \cap \mathcal{S}_b| = \binom{n-2}{r_n - 2}$. For $b = a$, $|\mathcal{S}_a \cap \mathcal{S}_a| = \binom{n-1}{r_n - 1} \ge \binom{n-2}{r_n - 2}$. In both cases,
+\[
+  |\mathcal{F} \cup \rho(\mathcal{F})| \le |\mathcal{S}_a| + |\mathcal{S}_{\rho(a)}| - |\mathcal{S}_a \cap \mathcal{S}_{\rho(a)}|
+  \le 2\binom{n-1}{r_n - 1} - \binom{n-2}{r_n - 2}.
+\]
+Taking the maximum over $\rho \in S_n$ gives the same bound for $U(\mathcal{F})$, and hence for $K(n, k_n) \le U(\mathcal{F})$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+Since $M_n = \binom{n}{r_n} \ge \binom{n}{1} = n$ for all $n \ge 1$ and $(M_n - 1)/2 \le k_n \le M_n / 2$, the ratio $q_n = k_n / M_n$ satisfies
+\[
+  \frac{1}{2} - \frac{1}{n} \le \frac{1}{2} - \frac{1}{M_n} \le q_n \le \frac{1}{2},
+\]
+so $q_n \to 1/2$ and $2 q_n - q_n^2 \to 3/4$ as $n \to \infty$.
+
+For $n \ge 3$, the standard binomial identities give
+\[
+  \frac{\binom{n-1}{r_n - 1}}{M_n} = \frac{r_n}{n}, \qquad
+  \frac{\binom{n-2}{r_n - 2}}{M_n} = \frac{r_n}{n} \cdot \frac{r_n - 1}{n - 1}.
+\]
+Because $n/2 \le r_n \le (n+1)/2$, both $r_n/n$ and $(r_n - 1)/(n - 1)$ converge to $1/2$. Dividing Lemma~\ref{lem:upper} by $M_n$ and combining with~\eqref{eq:lower-ratio} gives, for every $n \ge 3$,
+\[
+  2 q_n - q_n^2 \le \frac{K(n, k_n)}{M_n} \le 2 \frac{r_n}{n} - \frac{r_n}{n}\cdot\frac{r_n - 1}{n - 1}.
+\]
+Both outer sequences converge to $3/4$, so $K(n, k_n)/M_n \to 3/4$ by the squeeze theorem.
+\end{proof}
+
+\section{Formal proof and attribution}
+The problem and averaging lower bound are due to Sam Hopkins on MathOverflow~101886~\cite{mo101886}. The matching half-star upper bound and complete Lean proof were submitted by Jerry Jiaheng Chen in pull request~37486~\cite{formal} with Codex (GPT-6.2 Astra), proving \texttt{OMA.solution} against the exact registered target \texttt{OMA.S\_mo\_101886.main}. This exposition was prepared with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{mo101886}
+S. Hopkins, \emph{Size of union of a set of subsets and its permutations}, MathOverflow question~101886 (and follow-up comment~262109), 10 July 2012. \url{https://mathoverflow.net/questions/101886}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of MathOverflow 101886}, Left to Solve, pull request~37486, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/37486}.
+\end{thebibliography}
+\end{document}

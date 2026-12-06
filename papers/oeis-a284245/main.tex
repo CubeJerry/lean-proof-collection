@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Axis recurrence and generating function for Rule 841\\[0.4em]\large OEIS A284245}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{6 December 2026}
+\hypersetup{pdftitle={Axis recurrence and generating function for Rule 841},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A284245}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove both conjectures of Chai Wah Wu for OEIS A284245, the binary readout of the left half-axis of the two-dimensional outer-totalistic cellular automaton Rule~841 on the five-cell von Neumann neighborhood. A three-valued strip invariant with period~$8$ proves that from stage~$11$ onward the axis consists of all odd offsets from the left edge together with a period-$4$ set of even offsets within distance~$8$, yielding the exact recurrence for $n \ge 17$ and rational generating function.
+\end{abstract}
+
+\section{Statement}
+Consider the two-dimensional outer-totalistic cellular automaton on $\mathbb{Z}^2$ with Wolfram code~$841$ on the five-cell von Neumann neighborhood, starting at stage $t = 0$ with a single ON cell at $(0, 0)$ on an all-OFF background. At each step, the next state of cell $(i, j)$ is bit $c + 2s$ of $841 = (1101001001)_2$, where $c \in \{0, 1\}$ is the current state of $(i, j)$ and $s \in \{0, 1, 2, 3, 4\}$ is the number of ON cells among its four orthogonal neighbors. Because bit~$0$ of $841$ is $1$, the background alternates/turns ON across the whole lattice. Define
+\[
+  a(n) = \sum_{k=0}^{n} \mathbf{1}_{\mathrm{cell}(n, k - n, 0)}\, 2^{n - k},
+\]
+the integer whose binary digits from most to least significant are the states of $(-n, 0), (-n+1, 0), \dots, (0, 0)$ at stage $n$.
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 17$,
+\[
+  a(n) = a(n - 2) + 16 a(n - 4) - 16 a(n - 6).
+\]
+Moreover, in $\mathbb{Q}[[x]]$,
+\begin{align*}
+  &\Bigl(\sum_{n \ge 0} a(n)\, x^n\Bigr)(16 x^6 - 16 x^4 - x^2 + 1) \\
+  &\quad = 16 x^{16} - 16 x^{14} - x^{12} - 2 x^{11} - 3 x^{10} - 6 x^9 + 4 x^8 - 16 x^7 \\
+  &\qquad + 11 x^6 + 22 x^5 - 4 x^4 + 7 x^3 + 2 x^2 + 1.
+\end{align*}
+\end{theorem}
+
+\section{Three-valued strip invariant}
+Both the initial configuration and the Rule~841 transition function are invariant under coordinate reflections and axis exchange, so $\mathrm{cell}(n, i, j) = \mathrm{cell}(n, |i|, |j|) = \mathrm{cell}(n, |j|, |i|)$ for all $n \ge 0$ and $i, j \in \mathbb{Z}$. It therefore suffices to track the first quadrant $(x, y) \in \mathbb{N}^2$ with $a = \max(x, y)$ and $b = \min(x, y)$.
+
+Define a three-valued template $P(n, x, y) \in \{0, 1, 2\}$ (where $0$ means OFF, $1$ means ON, and $2$ means unspecified) by
+\[
+  P(n, x, y) = \begin{cases}
+    1, & n < a + b \text{ or } n + a + b \equiv 1 \pmod{2},\\
+    2, & b > 5 \text{ (otherwise)},\\
+    0, & b = 0 \text{ and } a + 10 < n \text{ (otherwise)},\\
+    2, & 1 \le b \le 5 \text{ and } a + 10 < n \text{ (otherwise)},\\
+    \mathrm{tip}(n \bmod 8,\; n - a,\; b), & \text{otherwise } (0 \le n - a \le 10,\; 0 \le b \le 5),
+  \end{cases}
+\]
+where $\mathrm{tip}$ is an explicit finite table on $\mathbb{Z}/8\mathbb{Z} \times \{0, \dots, 10\} \times \{0, \dots, 5\}$. Note that the condition $n + a + b \equiv 1 \pmod{2}$ encodes the checkerboard-ON invariant of Rule~841.
+
+We say that stage $n$ agrees with $P$ if $\mathrm{cell}(n, x, y) = P(n, x, y)$ whenever $P(n, x, y) \in \{0, 1\}$. Two finite verifications (embedded and kernel-checked in~\cite{formal}) establish agreement for all $n \ge 11$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Base stages $0 \le n \le 11$:} direct evaluation of the quadrant on $[0, 11]^2$ determines the initial terms $a(0), \dots, a(10) = 1, 0, 3, 7, 15, 29, 58, 125, 254, 471, 939$ and confirms that stage $11$ agrees with $P(11, \cdot, \cdot)$.
+\item \emph{Inductive step ($n \ge 11$):} whenever a cell $(x, y)$ has $P(n+1, x, y) \in \{0, 1\}$, every assignment of Boolean values to the unspecified ($2$-valued) cells in the five-cell neighborhood of $(x, y)$ at stage $n$ produces the required bit $P(n+1, x, y)$ under Rule~841. By translation invariance of the interior strip ($a + 10 < n$) and of the $8$-periodic boundary strip ($n - a \le 10$), all unbounded coordinates reduce to a finite set of neighborhood checks.
+\end{enumerate}
+
+Reading off $P(n, n - d, 0)$ for $n \ge 11$ and $0 \le d \le n$ (and using reflection symmetry $\mathrm{cell}(n, d - n, 0) = \mathrm{cell}(n, n - d, 0)$) determines the entire left half-axis:
+\begin{proposition}\label{prop:axis}
+For every $n \ge 11$ and $0 \le d \le n$, cell $(-n + d, 0)$ is ON at stage $n$ if and only if $d$ is odd or $d \in E(n \bmod 4)$, where
+\[
+  E(0) = \{2, 4, 6\}, \qquad E(1) = \{2, 8\}, \qquad E(2) = \{2\}, \qquad E(3) = \{2, 4\}.
+\]
+\end{proposition}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+For $n \ge 11$, Proposition~\ref{prop:axis} separates the binary sum for $a(n)$ into odd offsets and the finite even set $E(n \bmod 4) \subseteq \{2, 4, 6, 8\}$:
+\[
+  a(n) = \sum_{\substack{0 \le d \le n \\ d \text{ odd}}} 2^{n - d}
+         + 2^{n - 8} \sum_{d \in E(n \bmod 4)} 2^{8 - d}.
+\]
+Multiplying by $3$ and evaluating the geometric sum of odd-offset powers gives
+\[
+  3 \sum_{\substack{0 \le d \le n \\ d \text{ odd}}} 2^{n - d} = 2^{n+1} - c(n),
+  \qquad c(n) = \begin{cases} 2, & n \text{ even},\\ 1, & n \text{ odd}. \end{cases}
+\]
+Hence, for every $n \ge 11$,
+\[
+  3 a(n) = C(n \bmod 4)\, 2^{n - 8} - c(n),
+\]
+where $C(r) = 512 + 3 \sum_{d \in E(r)} 2^{8 - d}$ takes the four values $C(0) = 764$, $C(1) = 707$, $C(2) = 704$, and $C(3) = 752$.
+
+For $n \ge 17$, all four indices $n, n-2, n-4, n-6$ are at least $11$. Because $C(n \bmod 4) = C((n - 4) \bmod 4)$ and $c(n) = c(n - 2)$, we have
+\begin{align*}
+  &3\bigl(a(n) - a(n-2) - 16 a(n-4) + 16 a(n-6)\bigr) \\
+  &\quad = \bigl(C(n) 2^{n-8} - 16 C(n-4) 2^{n-12}\bigr) - \bigl(C(n-2) 2^{n-10} - 16 C(n-6) 2^{n-14}\bigr) \\
+  &\qquad - \bigl(c(n) - c(n-2)\bigr) + 16\bigl(c(n-4) - c(n-6)\bigr) = 0,
+\end{align*}
+establishing the recurrence for all $n \ge 17$.
+
+In the power-series product $\bigl(\sum_{n \ge 0} a(n) x^n\bigr)(16 x^6 - 16 x^4 - x^2 + 1)$, the coefficient of $x^n$ vanishes for all $n \ge 17$ by the recurrence, and for $0 \le n \le 16$ it is evaluated directly from the initial values $a(0), \dots, a(10)$ and the closed form for $a(11), \dots, a(16)$, yielding the stated degree-$16$ numerator polynomial.
+\end{proof}
+
+\section{Formal proof and attribution}
+Chai Wah Wu proposed the recurrence and generating function in OEIS A284245~\cite{oeis}. The registered Lean statement credits \texttt{clementtrecourt} (PR~17292). An earlier contribution by \texttt{longling12} (PR~27662) proved equivalence of Rules~841 and~857 via a checkerboard-ON invariant, without establishing the axis classification or generating function; no code from that contribution was reused. Jerry Jiaheng Chen submitted the formal proof \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a284245.main} in pull request~38922~\cite{formal} with Codex (GPT-6.2 Astra), adapting the symmetry and certificate layout from his own Rule~873 proof~\cite{pr36733}. This exposition was prepared with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+N. J. A. Sloane, C. W. Wu, and the OEIS contributors, \emph{Entry A284245}, The On-Line Encyclopedia of Integer Sequences, 2017--2024. \url{https://oeis.org/A284245}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A284245}, Left to Solve, pull request~38922, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/38922}.
+\bibitem{pr36733}
+J.J.Chen, \emph{Proof of OEIS A284350}, Left to Solve, pull request~36733, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/36733}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Permutation and alternating row sums of a Fibonacci triangle\\[0.4em]\large OEIS A385590}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{6 December 2026}
+\hypersetup{pdftitle={Permutation and alternating row sums of a Fibonacci triangle},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A385590}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove both conjectures in the registered statement of OEIS A385590: the Fibonacci-block triangle contains every positive integer exactly once, and the alternating binomial sum of each row equals $(-1)^w$ for row width $w < 3$ and $0$ for $w \ge 3$.
+\end{abstract}
+
+\section{Statement}
+Let $(F_n)_{n \ge 0}$ be the Fibonacci sequence with $F_0 = 0$, $F_1 = 1$, and $F_{n+2} = F_n + F_{n+1}$. Partition the positive row indices $n \ge 1$ into blocks indexed by $t \ge 0$, where block $t$ comprises the rows $n = F_{t+2} + r$ for $0 \le r < F_{t+1}$. Each such row has width $w(t, r) = F_{t+2} + r$ and column offsets $0 \le j < w(t, r)$. Set
+\[
+  s_t = F_{t+1}^2 + (t \bmod 2), \qquad
+  T(t, r, j) = s_t + F_t r + F_{t+1} j.
+\]
+The first four rows of the triangle are $1;\; 2,3;\; 4,6,8;\; 5,7,9,11$~\cite{oeis}.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}[label=(\roman*)]
+\item Every entry $T(t, r, j)$ is positive, and for every positive integer $v$ there is a unique triple $(t, r, j)$ with $0 \le r < F_{t+1}$, $0 \le j < w(t, r)$, and $T(t, r, j) = v$.
+\item For every $t \ge 0$ and $0 \le r < F_{t+1}$, with $w = w(t, r)$,
+\[
+  \sum_{j=0}^{w-1} (-1)^{j+1} \binom{w-1}{j} T(t, r, j) =
+  \begin{cases}
+    (-1)^w, & w < 3,\\
+    0, & w \ge 3.
+  \end{cases}
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of the permutation property}
+Because $F_{t+1} \ge 1$ for all $t \ge 0$, every entry $T(t, r, j) \ge s_t \ge F_{t+1}^2 \ge 1$ is positive.
+
+\begin{lemma}\label{lem:start}
+For every $t \ge 0$, $s_{t+1} = s_t + F_{t+1} F_{t+2}$.
+\end{lemma}
+
+\begin{proof}
+By induction on $t$, Cassini's identity takes the form
+\[
+  F_t F_{t+2} - F_{t+1}^2 = (t \bmod 2) - ((t+1) \bmod 2).
+\]
+Indeed, it holds at $t = 0$, and the induction step uses $F_{t+3} = F_{t+1} + F_{t+2}$ and $F_{t+2} = F_t + F_{t+1}$. Substituting $F_t = F_{t+2} - F_{t+1}$ gives
+\[
+  F_{t+2}^2 + ((t+1) \bmod 2) = F_{t+1}^2 + (t \bmod 2) + F_{t+1} F_{t+2}. \qedhere
+\]
+\end{proof}
+
+For each $t \ge 0$, define the tail set
+\[
+  \mathcal{T}_t = \bigl\{s_t + F_t u + F_{t+1} w : u, w \in \mathbb{N}\bigr\}.
+\]
+Since $F_{t+1} > 0$, Euclidean division of $u$ by $F_{t+1}$ writes any nonnegative combination $F_t u + F_{t+1} w$ in the canonical form $F_t r + F_{t+1} j$ with $0 \le r < F_{t+1}$ and $j \ge 0$. Because $\gcd(F_t, F_{t+1}) = 1$, this canonical representation $(r, j)$ is unique: if $F_t r + F_{t+1} j = F_t r' + F_{t+1} j'$ with $0 \le r, r' < F_{t+1}$, reducing modulo $F_{t+1}$ cancels $F_t$ and forces $r = r'$, hence $j = j'$.
+
+\begin{lemma}\label{lem:tail-step}
+For every $t \ge 0$ and $v \in \mathbb{N}$, we have $v \in \mathcal{T}_{t+1}$ if and only if there exist $0 \le r < F_{t+1}$ and $j \in \mathbb{N}$ such that $v = T(t, r, w(t, r) + j)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:start} and $F_{t+2} = F_t + F_{t+1}$, for any $r, j \in \mathbb{N}$,
+\begin{align*}
+  T(t, r, w(t, r) + j)
+  &= s_t + F_t r + F_{t+1}(F_{t+2} + r + j) \\
+  &= s_t + F_{t+1} F_{t+2} + F_{t+1} j + (F_t + F_{t+1}) r \\
+  &= s_{t+1} + F_{t+1} j + F_{t+2} r.
+\end{align*}
+This immediately gives the ``if'' direction. Conversely, if $v = s_{t+1} + F_{t+1} u + F_{t+2} w \in \mathcal{T}_{t+1}$, write $F_{t+2} w + F_{t+1} u = F_{t+2} r + F_{t+1} j$ with $0 \le r < F_{t+1}$ and $j \ge 0$ (dividing $w$ by $F_{t+1}$). The same identity yields $v = T(t, r, w(t, r) + j)$.
+\end{proof}
+
+Lemma~\ref{lem:tail-step} implies $\mathcal{T}_{t+1} \subseteq \mathcal{T}_t$ for every $t \ge 0$. Moreover, if $x = (t, r, j)$ is a valid cell (so $0 \le r < F_{t+1}$ and $0 \le j < w(t, r)$), then $T(x) \in \mathcal{T}_t$, while $T(x) \notin \mathcal{T}_{t+1}$: otherwise Lemma~\ref{lem:tail-step} would give $r', j'$ with $0 \le r' < F_{t+1}$ and $F_t r + F_{t+1} j = F_t r' + F_{t+1}(w(t, r') + j')$, contradicting uniqueness of canonical representations since $j < w(t, r)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(i)]
+For existence, let $v \ge 1$. Then $v = 1 + 0 \cdot 0 + 1 \cdot (v - 1) \in \mathcal{T}_0$, because $s_0 = 1$, $F_0 = 0$, $F_1 = 1$. On the other hand, $s_t \ge F_{t+1}^2 \ge F_{t+1} > v$ for $t = v + 5$, so $v \notin \mathcal{T}_{v+5}$. Let $t \ge 0$ be the largest index with $v \in \mathcal{T}_t$, so $v \in \mathcal{T}_t \setminus \mathcal{T}_{t+1}$. Write $v = s_t + F_t r + F_{t+1} j$ in canonical form with $0 \le r < F_{t+1}$ and $j \ge 0$. Since $v \notin \mathcal{T}_{t+1}$, Lemma~\ref{lem:tail-step} forces $j < w(t, r)$, so $(t, r, j)$ is a valid cell with value $v$.
+
+For uniqueness, suppose $T(t, r, j) = T(t', r', j')$. Because $T(t, r, j) \in \mathcal{T}_t \setminus \mathcal{T}_{t+1}$ and $\mathcal{T}_0 \supseteq \mathcal{T}_1 \supseteq \cdots$, we must have $t = t'$. Cancelling $s_t$ and applying uniqueness of canonical representations gives $r = r'$ and $j = j'$.
+\end{proof}
+
+\section{Proof of the alternating row-sum identity}
+\begin{proof}[Proof of Theorem~\ref{thm:main}(ii)]
+For $t = 0$, the only valid row offset is $r = 0$, giving $w = F_2 = 1$ and entry $T(0, 0, 0) = 1$, so the sum is $(-1)^1 \binom{0}{0} \cdot 1 = -1 = (-1)^1$. For $t = 1$, again $r = 0$, $w = F_3 = 2$, and the entries are $2, 3$, so the sum is $-2 + 3 = 1 = (-1)^2$.
+
+For $t \ge 2$, we have $w = F_{t+2} + r \ge F_4 = 3$. Set $m = w - 2 \ge 1$, $A = s_t + F_t r$, and $B = F_{t+1}$, so $T(t, r, j) = A + B j$. Then
+\[
+  \sum_{j=0}^{m+1} (-1)^{j+1} \binom{m+1}{j} (A + B j)
+  = -A \sum_{j=0}^{m+1} (-1)^j \binom{m+1}{j}
+    - B \sum_{j=0}^{m+1} (-1)^j \binom{m+1}{j} j.
+\]
+The first sum vanishes because $m + 1 \ge 2 > 0$. For the second sum, dropping the $j = 0$ term and using $j \binom{m+1}{j} = (m+1)\binom{m}{j-1}$ gives
+\[
+  \sum_{j=1}^{m+1} (-1)^j \binom{m+1}{j} j
+  = -(m+1) \sum_{i=0}^{m} (-1)^i \binom{m}{i} = 0
+\]
+since $m \ge 1$. Hence the entire row sum is $0$.
+\end{proof}
+
+\section{Formal proof and attribution}
+The triangle and both conjectures are recorded in OEIS A385590~\cite{oeis}. The registered Lean statement and accepted proof \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a385590.main} were submitted by Jerry Jiaheng Chen in pull request~29161~\cite{formal} with Codex (GPT-6); the Lean file also establishes the equivalence between block indexing and ordinary positive $(n, k)$ row-column indexing. This exposition was prepared with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{Entry A385590}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A385590}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A385590}, Left to Solve, pull request~29161, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/29161}.
+\end{thebibliography}
+\end{document}

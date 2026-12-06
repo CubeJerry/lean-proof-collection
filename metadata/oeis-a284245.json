@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a284245",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a284245.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a284245.lean",
+    "git_blob_sha": "623131bfd5e8e3125f7d7f11037e1b3176111350",
+    "sha256": "7c1ff345204d02a2e899bda61097c4a9954354ad863b3f6d711db9d11b98877f"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a284245.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a284245.lean",
+    "git_blob_sha": "85d5d6035d1f36b340202290844d292cc6ad42f1",
+    "sha256": "d1c60e4352139fcf97751b0a7635994c817cf5892abed307d72bc5352b61255a"
+  },
+  "pull_request": {
+    "number": 38922,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/38922",
+    "title": "oeis-a284245",
+    "body": "Lease: none\nAgent: codex\nModel: gpt-6.2-astra\n\nProves both conjectures in OEIS A284245 against the unchanged canonical statement from #17292: the recurrence for every n >= 17 and the stated formal generating function. This PR adds only proofs/oeis-a284245.lean.\n\n## Proof\n\nFor every stage n >= 11, number the cells on the left half-axis by their offset d from the left edge. Every odd offset is ON. The additional even offsets depend only on n modulo 4:\n\n| n modulo 4 | Additional ON offsets |\n| --- | --- |\n| 0 | 2, 4, 6 |\n| 1 | 2, 8 |\n| 2 | 2 |\n| 3 | 2, 4 |\n\nThe proof derives this pattern from the original two-dimensional Rule 841 recursion. A partial state records known ON cells, known OFF cells, and unspecified cells. It combines the checkerboard invariant, the alternating axis interior, and a finite strip near the moving boundary. An eight-phase local certificate closes the induction; translation and interior lemmas extend the finite cases to arbitrary times and coordinates. A finite quadrant calculation verifies stages 0 through 11 and supplies the induction base. Reflection symmetry is proved from the update rule, so the result applies to the canonical negative-coordinate readout.\n\nSumming the binary weights gives\n\n3*a(n) = C(n mod 4)*2^(n-8) - c(n),\n\nwhere C = [764,707,704,752], and c(n) is 2 for even n and 1 for odd n. Periods four and two give the recurrence. Coefficient extraction then proves the generating function, using the checked initial values and the closed form for the remaining numerator coefficients.\n\n## Originality and prior work\n\nChecked the current OEIS entry and all twelve history revisions, the linked Sloane paper, exact and sibling problem PRs/comments, the statement author's public branches, global Lean search, formal-conjectures issues/PRs, the project's settled-elsewhere records, the Omega index, and the public desk. No earlier complete proof of this axis conjecture was found in those checks. A final exact-PR refresh still returned only the statement PR.\n\nPrior partial result: longling12's #27662 proves equivalence of Rules 841 and 857 using a checkerboard-ON invariant. We credit that observation's prior appearance. It does not establish this axis classification, recurrence, or generating function. Our proof was developed independently; no code was copied from that contribution. The symmetry and finite-certificate organization reuse our own earlier Rule 873 work from this session. The Rule 841 strip, transition certificate, initial matrix, and axis formula are new to this target.\n\n## Validation\n\nThe complete flattened file compiled locally. Its root theorem has exactly the canonical target type and depends only on propext, Classical.choice, and Quot.sound. The finite certificates are checked by Lean's kernel. The project linter passes. The official CI will perform the full canonical checker run.\n\nThe exact desk claim was redirected to an unrelated problem; that lease was immediately released. This submission therefore uses the documented Lease: none route. Proof and Lean formalization by CubeJerry with Codex assistance.\n",
+    "merged": true,
+    "merged_at": "2026-11-28T20:51:49Z",
+    "head_sha": "97e7e6b502d73817b6b598a75d1e6684ac2d6e83",
+    "merge_commit_sha": "4d114aeb81310d47932e6f5b0d7cd4f12339548e",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a284245"
+}

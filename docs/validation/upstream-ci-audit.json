@@ -1,8 +1,22 @@
 {
-  "checked_on": "2026-11-29",
-  "scope": "Original merged PR head workflow conclusions and changed-file Git blob SHA compared with the archived sources. The three new results were checked against their exact merged PR files and the unchanged pinned upstream snapshot. This is not a fresh standalone compilation.",
+  "checked_on": "2026-12-06",
+  "scope": "Original merged PR head workflow conclusions and changed-file Git blob SHA compared with the archived sources. All 30 archived entries match the unchanged pinned upstream snapshot 25c70e1ba4000351536f93e1ef91cb33d2f65c68 (except oeis-a395088 whose snapshot refactor is documented separately). This record covers upstream PR checks; standalone collection Lean audits are recorded separately.",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "records": [
+    {
+      "id": "mo-101886",
+      "pr": 37486,
+      "head_sha": "4724b7cb498624c425274d11dac3e46068e71d16",
+      "merged": true,
+      "upstream_check_proof": {
+        "run_id": 46172757223,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46172757223",
+        "conclusion": "success"
+      },
+      "submitted_proof_blob": "afd0898d4dc25fc06390ec64da2a17f9cb9b84fd",
+      "archive_proof_blob": "afd0898d4dc25fc06390ec64da2a17f9cb9b84fd",
+      "archive_matches_submission": true
+    },
     {
       "id": "oeis-a092925",
       "pr": 34688,
@@ -88,6 +102,20 @@
       "archive_matches_submission": true
     },
     {
+      "id": "oeis-a201089",
+      "pr": 39527,
+      "head_sha": "46233b79995dc6dd8058429a65a5bb2d31f12d62",
+      "merged": true,
+      "upstream_check_proof": {
+        "run_id": 46180565377,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46180565377",
+        "conclusion": "success"
+      },
+      "submitted_proof_blob": "413e770ea93fea74188af7b9bc7941d0d7b01236",
+      "archive_proof_blob": "413e770ea93fea74188af7b9bc7941d0d7b01236",
+      "archive_matches_submission": true
+    },
+    {
       "id": "oeis-a219197",
       "pr": 33262,
       "head_sha": "b7b3c323529f5dc783e5d465ba314166a4485490",
@@ -99,6 +127,20 @@
       },
       "submitted_proof_blob": "04c621615c5468bcded34976a9318d8cccd4f038",
       "archive_proof_blob": "04c621615c5468bcded34976a9318d8cccd4f038",
+      "archive_matches_submission": true
+    },
+    {
+      "id": "oeis-a223840",
+      "pr": 40005,
+      "head_sha": "15287c05b5088468e2d92619eead89efb53e26d3",
+      "merged": true,
+      "upstream_check_proof": {
+        "run_id": 46181952300,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46181952300",
+        "conclusion": "success"
+      },
+      "submitted_proof_blob": "c115e9880e16ee7d7fcf7c55caff2407a2ebc5c4",
+      "archive_proof_blob": "c115e9880e16ee7d7fcf7c55caff2407a2ebc5c4",
       "archive_matches_submission": true
     },
     {
@@ -144,6 +186,48 @@
       "archive_matches_submission": true
     },
     {
+      "id": "oeis-a284245",
+      "pr": 38922,
+      "head_sha": "97e7e6b502d73817b6b598a75d1e6684ac2d6e83",
+      "merged": true,
+      "upstream_check_proof": {
+        "run_id": 46178778094,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46178778094",
+        "conclusion": "success"
+      },
+      "submitted_proof_blob": "623131bfd5e8e3125f7d7f11037e1b3176111350",
+      "archive_proof_blob": "623131bfd5e8e3125f7d7f11037e1b3176111350",
+      "archive_matches_submission": true
+    },
+    {
+      "id": "oeis-a284350",
+      "pr": 36733,
+      "head_sha": "db62deb27709d60610a05a5f1eb1a8857632986f",
+      "merged": true,
+      "upstream_check_proof": {
+        "run_id": 46169527856,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46169527856",
+        "conclusion": "success"
+      },
+      "submitted_proof_blob": "d65e0281f33eb832791871729c2e3719fb84fd20",
+      "archive_proof_blob": "d65e0281f33eb832791871729c2e3719fb84fd20",
+      "archive_matches_submission": true
+    },
+    {
+      "id": "oeis-a284545",
+      "pr": 36460,
+      "head_sha": "12ff76494bd3c5717d3512a5abb663e2da73a482",
+      "merged": true,
+      "upstream_check_proof": {
+        "run_id": 46168283522,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46168283522",
+        "conclusion": "success"
+      },
+      "submitted_proof_blob": "e6ceadfaeecab0f9315a75c737e3e62b34cf18db",
+      "archive_proof_blob": "e6ceadfaeecab0f9315a75c737e3e62b34cf18db",
+      "archive_matches_submission": true
+    },
+    {
       "id": "oeis-a294074",
       "pr": 32976,
       "head_sha": "97e7fa2a7e77112d6d3d04dffe998967b96378eb",
@@ -155,6 +239,20 @@
       },
       "submitted_proof_blob": "a7911ba502b9a0d347983b7d0dbad7a4daac7c00",
       "archive_proof_blob": "a7911ba502b9a0d347983b7d0dbad7a4daac7c00",
+      "archive_matches_submission": true
+    },
+    {
+      "id": "oeis-a337758",
+      "pr": 36409,
+      "head_sha": "5787cabe40835a46788498d1f4f43b317aee5c51",
+      "merged": true,
+      "upstream_check_proof": {
+        "run_id": 46170475996,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46170475996",
+        "conclusion": "success"
+      },
+      "submitted_proof_blob": "4f4b497e3d612ad5c959796b3225659127c28c67",
+      "archive_proof_blob": "4f4b497e3d612ad5c959796b3225659127c28c67",
       "archive_matches_submission": true
     },
     {
@@ -239,6 +337,20 @@
       },
       "submitted_proof_blob": "8c5270cad6d5758faf222e82814957cd8a8fcc9a",
       "archive_proof_blob": "8c5270cad6d5758faf222e82814957cd8a8fcc9a",
+      "archive_matches_submission": true
+    },
+    {
+      "id": "oeis-a385590",
+      "pr": 29161,
+      "head_sha": "5a26e53b1268dc9efb0b490b2151a02e0031bab3",
+      "merged": true,
+      "upstream_check_proof": {
+        "run_id": 46143905713,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46143905713",
+        "conclusion": "success"
+      },
+      "submitted_proof_blob": "770462917996da5936ade3796a075166d8fbb3d8",
+      "archive_proof_blob": "770462917996da5936ade3796a075166d8fbb3d8",
       "archive_matches_submission": true
     },
     {

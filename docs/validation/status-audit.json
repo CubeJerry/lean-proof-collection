@@ -1,26 +1,31 @@
 {
-  "checked_at_utc": "2026-11-29 (UTC date; review commit 00:31:44 UTC)",
+  "checked_at_utc": "2026-12-06 (UTC date; upstream review commit 2e8dcacf3e3b018546795f17f17125cf8b391310 at 01:53:24 UTC; open_review.json blob 901ecf770d41b949bfe35e84549c5de42ac7d889; community_review.json blob 14f9b05396956d4c4a5f4f324d36d95e6cbd6373)",
   "profile_url": "https://lefttosolve.com/a/CubeJerry",
   "profile_counts": {
-    "statement_confirmed": 23,
-    "lean_proofs": 59
+    "statement_confirmed": 31,
+    "lean_proofs": 68
   },
   "individual_page_counts": {
-    "known_result": 16,
-    "statement_confirmed": 23,
+    "known_result": 17,
+    "statement_confirmed": 31,
     "statement_being_verified": 18,
     "misstated_formal_version": 2
   },
   "new_confirmed_ids": [
-    "oeis-a099038",
-    "oeis-a152191",
-    "oeis-a241193"
+    "mo-101886",
+    "oeis-a201089",
+    "oeis-a223840",
+    "oeis-a284245",
+    "oeis-a284350",
+    "oeis-a284545",
+    "oeis-a337758",
+    "oeis-a385590"
   ],
   "excluded_at_user_request": [
     "mo-394327"
   ],
-  "eligible_collection_count": 22,
-  "notes": "The owner reported 23 on the live profile. Direct retrieval of the profile page was unavailable during this refresh; the pinned review JSON and 59 distinct merged proof records independently establish 23 confirmed, of which 22 are eligible. Prior known/flagged classifications are retained where no review record supersedes them. Routine/substantive labels were ignored.",
+  "eligible_collection_count": 30,
+  "notes": "Direct retrieval of https://lefttosolve.com/a/CubeJerry was unavailable in this environment; the pinned upstream review files content/open_review.json (blob 901ecf770d41b949bfe35e84549c5de42ac7d889) and content/community_review.json (blob 14f9b05396956d4c4a5f4f324d36d95e6cbd6373) at commit 2e8dcacf3e3b018546795f17f17125cf8b391310, evaluated with lib/outcome.ts, together with all 68 distinct merged proof PRs authored by CubeJerry establish 31 confirmed source problems, of which 30 are eligible after permanently excluding mo-394327 at the owner's request. Prior known/flagged classifications are retained where no review record supersedes them. Routine/substantive labels do not affect inclusion.",
   "rows": [
     {
       "id": "oeis-a385252",
@@ -82,7 +87,8 @@
       "url": "https://lefttosolve.com/p/oeis-a385590",
       "source_ref": "turn999590799view0",
       "proof_pr": 29161,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/2e8dcacf3e3b018546795f17f17125cf8b391310/content/open_review.json"
     },
     {
       "id": "oeis-a386314",
@@ -348,35 +354,40 @@
       "url": "https://lefttosolve.com/p/oeis-a337758",
       "source_ref": "turn995397107view3",
       "proof_pr": 36409,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/2e8dcacf3e3b018546795f17f17125cf8b391310/content/open_review.json"
     },
     {
       "id": "oeis-a284545",
       "url": "https://lefttosolve.com/p/oeis-a284545",
       "source_ref": "turn995397107view4",
       "proof_pr": 36460,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/2e8dcacf3e3b018546795f17f17125cf8b391310/content/open_review.json"
     },
     {
       "id": "oeis-a027642",
       "url": "https://lefttosolve.com/p/oeis-a027642",
       "source_ref": "turn909051453view0",
       "proof_pr": 36649,
-      "status": "statement_being_verified"
+      "status": "known_result",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/2e8dcacf3e3b018546795f17f17125cf8b391310/content/open_review.json"
     },
     {
       "id": "oeis-a284350",
       "url": "https://lefttosolve.com/p/oeis-a284350",
       "source_ref": "turn909051453view1",
       "proof_pr": 36733,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/2e8dcacf3e3b018546795f17f17125cf8b391310/content/open_review.json"
     },
     {
       "id": "mo-101886",
       "url": "https://lefttosolve.com/p/mo-101886",
       "source_ref": "turn909051453view2",
       "proof_pr": 37486,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/2e8dcacf3e3b018546795f17f17125cf8b391310/content/open_review.json"
     },
     {
       "id": "oeis-a168452",
@@ -390,14 +401,16 @@
       "url": "https://lefttosolve.com/p/oeis-a284245",
       "source_ref": "turn909051453view3",
       "proof_pr": 38922,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/2e8dcacf3e3b018546795f17f17125cf8b391310/content/open_review.json"
     },
     {
       "id": "oeis-a201089",
       "url": "https://lefttosolve.com/p/oeis-a201089",
       "source_ref": "turn909051453view4",
       "proof_pr": 39527,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/2e8dcacf3e3b018546795f17f17125cf8b391310/content/open_review.json"
     },
     {
       "id": "oeis-a344719",
@@ -411,7 +424,8 @@
       "url": "https://lefttosolve.com/p/oeis-a223840",
       "source_ref": "turn597484198view1",
       "proof_pr": 40005,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/2e8dcacf3e3b018546795f17f17125cf8b391310/content/open_review.json"
     },
     {
       "id": "oeis-a224041",
@@ -467,6 +481,69 @@
       "url": "https://lefttosolve.com/p/oeis-a224258",
       "source_ref": "turn906404430view4",
       "proof_pr": 41952,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a398329",
+      "url": "https://lefttosolve.com/p/oeis-a398329",
+      "source_ref": "github-pr-61505",
+      "proof_pr": 61505,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a255912",
+      "url": "https://lefttosolve.com/p/oeis-a255912",
+      "source_ref": "github-pr-62737",
+      "proof_pr": 62737,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a350249",
+      "url": "https://lefttosolve.com/p/oeis-a350249",
+      "source_ref": "github-pr-63213",
+      "proof_pr": 63213,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a008927",
+      "url": "https://lefttosolve.com/p/oeis-a008927",
+      "source_ref": "github-pr-65692",
+      "proof_pr": 65692,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a388268",
+      "url": "https://lefttosolve.com/p/oeis-a388268",
+      "source_ref": "github-pr-66356",
+      "proof_pr": 66356,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a213978",
+      "url": "https://lefttosolve.com/p/oeis-a213978",
+      "source_ref": "github-pr-66835",
+      "proof_pr": 66835,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a352824",
+      "url": "https://lefttosolve.com/p/oeis-a352824",
+      "source_ref": "github-pr-68014",
+      "proof_pr": 68014,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "oeis-a120643",
+      "url": "https://lefttosolve.com/p/oeis-a120643",
+      "source_ref": "github-pr-69338",
+      "proof_pr": 69338,
+      "status": "statement_being_verified"
+    },
+    {
+      "id": "mo-377453",
+      "url": "https://lefttosolve.com/p/mo-377453",
+      "source_ref": "github-pr-76706",
+      "proof_pr": 76706,
       "status": "statement_being_verified"
     }
   ],
@@ -1580,7 +1657,7 @@
           "https://oeis.org/A250271",
           "https://oeis.org/A250277"
         ],
-        "note": "Faithful: it counts 0..2 arrays of length n+1 for which some ±1 signing of the squared adjacent differences sums to 0, and the header's brute force matches the first 8 terms. Barker's g.f. and the closed form 5*3^(n-1) - (2^n-2)n for n > 1 are proved; Hardin's order-5 recurrence follows from the g.f. I found no proof in the parent A250277 or elsewhere. Routine. Second review: Faithful and true. Nothing prior. Routine."
+        "note": "Faithful: it counts 0..2 arrays of length n+1 for which some \u00b11 signing of the squared adjacent differences sums to 0, and the header's brute force matches the first 8 terms. Barker's g.f. and the closed form 5*3^(n-1) - (2^n-2)n for n > 1 are proved; Hardin's order-5 recurrence follows from the g.f. I found no proof in the parent A250277 or elsewhere. Routine. Second review: Faithful and true. Nothing prior. Routine."
       },
       "oeis-a263660": {
         "date": "2026-11-28",
@@ -1675,7 +1752,7 @@
           "https://oeis.org/A368207",
           "https://arxiv.org/abs/2210.07657"
         ],
-        "note": "Faithful: Conj1 (2a(n) >= sigma(n), with equality iff there is no middle divisor in [sqrt(n/2), sqrt(2n))), Conj2 (a(n)/sigma(n) -> 1/2) and all three Chai Wah Wu prime-power formulas, scaled by 2. The proof classifies all index-n sublattices of Z^2, extending Bacher's index-p argument, which treats primes only (I checked the arXiv text). The header credits a site reduction PR #31996 and an internal desk note, which are not external prior art. I found no published proof of the von Brömssen/Wu conjectures (Exa, sister entries A368580/A368276/A368341/A368457). Substantive. Second review: A substantive result: the full set of Bacher-number conjectures, proved through a lattice-basis classification. The adapted pieces come from this site's own earlier desk work, not from external prior art. Not routine."
+        "note": "Faithful: Conj1 (2a(n) >= sigma(n), with equality iff there is no middle divisor in [sqrt(n/2), sqrt(2n))), Conj2 (a(n)/sigma(n) -> 1/2) and all three Chai Wah Wu prime-power formulas, scaled by 2. The proof classifies all index-n sublattices of Z^2, extending Bacher's index-p argument, which treats primes only (I checked the arXiv text). The header credits a site reduction PR #31996 and an internal desk note, which are not external prior art. I found no published proof of the von Br\u00f6mssen/Wu conjectures (Exa, sister entries A368580/A368276/A368341/A368457). Substantive. Second review: A substantive result: the full set of Bacher-number conjectures, proved through a lattice-basis classification. The adapted pieces come from this site's own earlier desk work, not from external prior art. Not routine."
       },
       "oeis-a389425": {
         "date": "2026-11-28",

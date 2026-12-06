@@ -6,27 +6,35 @@ A collection of Lean proofs and disproofs of conjectures, with a mathematical no
 
 ## Results
 
-**22 results: 19 proofs and 3 refutations**
+**30 results: 27 proofs and 3 refutations**
 
 | Conjecture | Result | Proof |
 |---|---|---|
+| [MO101886](papers/mo-101886/README.md): Half-density minimax union size in the middle Boolean layer | TRUE | [PDF](papers/mo-101886/main.pdf) · [Lean](upstream/proofs/mo-101886.lean) |
 | [A092925](papers/oeis-a092925/README.md): No zero in the falling-product prime sequence | FALSE | [PDF](papers/oeis-a092925/main.pdf) · [Lean](upstream/proofs/oeis-a092925.lean) |
 | [A099038](papers/oeis-a099038/README.md): Order-five recurrence for Krawtchouk diagonal sums | TRUE | [PDF](papers/oeis-a099038/main.pdf) · [Lean](upstream/proofs/oeis-a099038.lean) |
 | [A105871](papers/oeis-a105871/README.md): Order-six recurrence for a binomial sum | TRUE | [PDF](papers/oeis-a105871/main.pdf) · [Lean](upstream/proofs/oeis-a105871.lean) |
 | [A107587](papers/oeis-a107587/README.md): Two recurrences for even Motzkin paths | TRUE | [PDF](papers/oeis-a107587/main.pdf) · [Lean](upstream/proofs/oeis-a107587.lean) |
 | [A152191](papers/oeis-a152191/README.md): Fibonacci and period-six formula for a trigonometric product | TRUE | [PDF](papers/oeis-a152191/main.pdf) · [Lean](upstream/proofs/oeis-a152191.lean) |
 | [A156276](papers/oeis-a156276/README.md): Euler polynomial denominator recurrence (n ≥ 4) | TRUE | [PDF](papers/oeis-a156276/main.pdf) · [Lean](upstream/proofs/oeis-a156276.lean) |
+| [A201089](papers/oeis-a201089/README.md): Four-term integer arrays with bounded first and second differences | TRUE | [PDF](papers/oeis-a201089/main.pdf) · [Lean](upstream/proofs/oeis-a201089.lean) |
 | [A219197](papers/oeis-a219197/README.md): Binomial diagonal square root: no coefficient congruent to 3 mod 4 | TRUE | [PDF](papers/oeis-a219197/main.pdf) · [Lean](upstream/proofs/oeis-a219197.lean) |
+| [A223840](papers/oeis-a223840/README.md): Binary four-row arrays with unimodal lines and nondecreasing columns | TRUE | [PDF](papers/oeis-a223840/main.pdf) · [Lean](upstream/proofs/oeis-a223840.lean) |
 | [A241193](papers/oeis-a241193/README.md): Order-three recurrence for an atomic-permutation factorial sum | TRUE | [PDF](papers/oeis-a241193/main.pdf) · [Lean](upstream/proofs/oeis-a241193.lean) |
 | [A250271](papers/oeis-a250271/README.md): Ternary words with a zero signed sum of squared differences | TRUE | [PDF](papers/oeis-a250271/main.pdf) · [Lean](upstream/proofs/oeis-a250271.lean) |
 | [A263660](papers/oeis-a263660/README.md): Alternating permutations with displacement at most two | TRUE | [PDF](papers/oeis-a263660/main.pdf) · [Lean](upstream/proofs/oeis-a263660.lean) |
+| [A284245](papers/oeis-a284245/README.md): Axis recurrence and generating function for Rule 841 | TRUE | [PDF](papers/oeis-a284245/main.pdf) · [Lean](upstream/proofs/oeis-a284245.lean) |
+| [A284350](papers/oeis-a284350/README.md): Axis recurrence and generating function for Rule 873 | TRUE | [PDF](papers/oeis-a284350/main.pdf) · [Lean](upstream/proofs/oeis-a284350.lean) |
+| [A284545](papers/oeis-a284545/README.md): Axis recurrence and generating function for Rule 998 | TRUE | [PDF](papers/oeis-a284545/main.pdf) · [Lean](upstream/proofs/oeis-a284545.lean) |
 | [A294074](papers/oeis-a294074/README.md): Primality criterion for $p2^k+1$ | FALSE | [PDF](papers/oeis-a294074/main.pdf) · [Lean](upstream/proofs/oeis-a294074.lean) |
+| [A337758](papers/oeis-a337758/README.md): Parity and residue two modulo four in Hanna's series | TRUE | [PDF](papers/oeis-a337758/main.pdf) · [Lean](upstream/proofs/oeis-a337758.lean) |
 | [A343913](papers/oeis-a343913/README.md): Infinite family of quartic representations | TRUE | [PDF](papers/oeis-a343913/main.pdf) · [Lean](upstream/proofs/oeis-a343913.lean) |
 | [A345680](papers/oeis-a345680/README.md): Consecutive integers reaching zero under an alternating digit map | TRUE | [PDF](papers/oeis-a345680/main.pdf) · [Lean](upstream/proofs/oeis-a345680.lean) |
 | [A356992](papers/oeis-a356992/README.md): Lucas plateaus in the nested sequence | TRUE | [PDF](papers/oeis-a356992/main.pdf) · [Lean](upstream/proofs/oeis-a356992.lean) |
 | [A356995](papers/oeis-a356995/README.md): Fibonacci blocks and exact zero runs | TRUE | [PDF](papers/oeis-a356995/main.pdf) · [Lean](upstream/proofs/oeis-a356995.lean) |
 | [A362743](papers/oeis-a362743/README.md): Six exceptions to sums of distinct $4^a+5^b$ (Conjecture 1, first sentence) | TRUE | [PDF](papers/oeis-a362743/main.pdf) · [Lean](upstream/proofs/oeis-a362743.lean) |
 | [A368207](papers/oeis-a368207/README.md): Bacher-number conjectures | TRUE | [PDF](papers/oeis-a368207/main.pdf) · [Lean](upstream/proofs/oeis-a368207.lean) |
+| [A385590](papers/oeis-a385590/README.md): Permutation and alternating row sums of a Fibonacci triangle | TRUE | [PDF](papers/oeis-a385590/main.pdf) · [Lean](upstream/proofs/oeis-a385590.lean) |
 | [A389425](papers/oeis-a389425/README.md): Unit gaps have density one | TRUE | [PDF](papers/oeis-a389425/main.pdf) · [Lean](upstream/proofs/oeis-a389425.lean) |
 | [A395088](papers/oeis-a395088/README.md): Zero runs in the fixed point of 0 → 011, 1 → 0 | TRUE | [PDF](papers/oeis-a395088/main.pdf) · [Lean](upstream/proofs/oeis-a395088.lean) |
 | [A395111](papers/oeis-a395111/README.md): Equality of partition-count ranges and density zero | FALSE | [PDF](papers/oeis-a395111/main.pdf) · [Lean](upstream/proofs/oeis-a395111.lean) |
@@ -37,9 +45,9 @@ TRUE means the registered statement was proved; FALSE means it was refuted. The 
 
 ## Scope
 
-This is a snapshot of the confirmed statements on [Left to Solve](https://lefttosolve.com/a/CubeJerry) as of 29 November 2026 (Melbourne time). At the recorded cutoff, 23 of 59 proof records had confirmed statement reviews. 
+This is a snapshot of the confirmed statements on [Left to Solve](https://lefttosolve.com/a/CubeJerry) as of 6 December 2026 (UTC). At the recorded cutoff, 31 of 68 proof records had confirmed statement reviews (`mo-394327` remains excluded at the owner's request, leaving 30 archived results).
 
-All 22 original submissions passed the upstream `check-proof` workflow before merging. The archived statements and proofs match the pinned upstream snapshot byte for byte. See the [statement-review audit](docs/validation/status-audit.json) and [upstream CI audit](docs/validation/upstream-ci-audit.json) for the records. Statement review checks fidelity to the original question; Lean checks the formal derivation. Neither establishes historical priority.
+All 30 original submissions passed the upstream `check-proof` workflow before merging. The archived statements and proofs match the pinned upstream snapshot byte for byte. See the [statement-review audit](docs/validation/status-audit.json) and [upstream CI audit](docs/validation/upstream-ci-audit.json) for the records. Statement review checks fidelity to the original question; Lean checks the formal derivation. Neither establishes historical priority.
 
 ## Repository layout
 

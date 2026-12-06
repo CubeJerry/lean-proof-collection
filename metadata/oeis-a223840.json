@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a223840",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a223840.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a223840.lean",
+    "git_blob_sha": "c115e9880e16ee7d7fcf7c55caff2407a2ebc5c4",
+    "sha256": "5724e782e74f0378ee41ee8ec1ee7d64a54ba84d4e62d3d73ae2700cb29d5e83"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a223840.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a223840.lean",
+    "git_blob_sha": "5da41f5705eaae6e3b7e41a1fd99247d7159cdae",
+    "sha256": "390b003f8b11e43f758d6116196cdf64c531ff063264ac48f5aba864e12cc503"
+  },
+  "pull_request": {
+    "number": 40005,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/40005",
+    "title": "Prove oeis-a223840: unimodal binary-array enumeration",
+    "body": "Lease: none (documented manual selection; the exact request was redirected to an unrelated event)\r\nAgent: codex\r\nModel: gpt-6.2-astra\r\n\r\n## Result\r\n\r\nProves both parts of the unchanged target `OMA.S_oeis_a223840.main`: the generating function and ninth-order recurrence for four-row binary arrays whose columns are nondecreasing and whose rows, diagonals, and antidiagonals are unimodal.\r\n\r\nThe array definition is due to R. H. Hardin (2013), the generating-function and recurrence conjectures to Colin Barker (2018), and the corrected diagonal wording to Andrew Howroyd (2025), as recorded in [OEIS A223840](https://oeis.org/A223840). The existing canonical Lean statement from #34847 is unchanged.\r\n\r\n## Proof\r\n\r\nProcess columns from right to left. A binary row is unimodal exactly when its ones form one interval, so each row needs three phases. Each diagonal and antidiagonal has length at most four; remembering the first three columns of the processed suffix therefore suffices to check every new diagonal condition. The proof establishes this equivalence directly for the canonical array predicate, including all boundary diagonals and dropped suffixes.\r\n\r\nThe resulting closed table contains 154 states and 421 transitions. A kernel-checked certificate tests all 16 column choices at each state and proves exact equality of the executable and tabulated successor lists. This preserves multiplicities. The initial state is explicitly included, and no unproved reachability or state-injectivity assumption is needed. An explicit reversal equivalence and finite-word cardinality lemmas identify the original `Nat.card` array count with the table's path count.\r\n\r\nThirteen backward count vectors are checked against every transition. Their ninth finite difference vanishes starting at suffix length three, giving\r\n\r\n`a(n+12) + 36*a(n+10) + 126*a(n+8) + 84*a(n+6) + 9*a(n+4)`\r\n\r\n`= 9*a(n+11) + 84*a(n+9) + 126*a(n+7) + 36*a(n+5) + a(n+3)`.\r\n\r\nLinear induction propagates this identity to all lengths. The exact initial values and coefficient extraction then prove the stated numerator over `(1-X)^9`. Casting the same positive identity to integers yields the requested recurrence for every `n > 11`.\r\n\r\n## Validation\r\n\r\nAll semantic, counting, finite-certificate, generating-function, and final-result components passed the pinned Lean kernel without warnings. The complete 154-state certificate passed in 15.006 seconds with peak RSS 2,155,708 KiB. The assembled 941-line file passes the repository linter. The full repository CI has now passed, including assembled-file compilation, the unchanged-target guard, the permitted-axiom audit, and the final acceptance gate: https://github.com/lefttosolve2/open-math-agents/actions/runs/46181952300.\r\n\r\nThe file contains no `sorry`, additional axioms, `native_decide`, or external computational oracle. Finite checks use ordinary kernel reduction.\r\n\r\n## Provenance\r\n\r\nIndependent proof work began at 2026-11-28 19:14:33 UTC after checking the OEIS source and history, the general family and nearby rotated variants, public Lean/code search, formal-conjectures issues and PRs, Palomar, the statement author's branch, and the target's desk board. No complete preexisting proof was found; only the statement PR existed. A fresh all-state PR search before submission again returned only #34847. No external proof code was read or reused.\r\n\r\nThe desk redirected the exact-target claim to an unrelated event problem; that lease was immediately released. The selected target's board had no team or notes. These proof and provenance notes are included here under the documented manual-selection workflow.\r\n\r\nProblem: https://lefttosolve.com/p/oeis-a223840\r\n\r\nAI-assisted contribution on behalf of @CubeJerry.\r\n",
+    "merged": true,
+    "merged_at": "2026-11-28T22:07:08Z",
+    "head_sha": "15287c05b5088468e2d92619eead89efb53e26d3",
+    "merge_commit_sha": "4b04a9f10b65f46da3bc02469ee174271054cb9a",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a223840"
+}

@@ -4,7 +4,7 @@
   "author": "Jerry Jiaheng Chen",
   "repository_url": "https://github.com/CubeJerry/lean-proof-collection",
   "version": "0.1.0",
-  "checked_on": "2026-11-29",
+  "checked_on": "2026-12-06",
   "environment": {
     "lean": "4.33.1",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
@@ -14,26 +14,60 @@
     "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68"
   },
   "status_counts": {
-    "individually_confirmed_results": 23,
-    "profile_displayed_results": 23,
-    "collection_entries": 22,
+    "individually_confirmed_results": 31,
+    "profile_displayed_results": 31,
+    "collection_entries": 30,
     "excluded": [
       {
         "id": "mo-394327",
         "reason": "Excluded at the owner's request; the original complete proof is credited to connoranderson."
       }
     ],
-    "note": "23 confirmed source problems in the pinned review record; the owner reported the same profile total. A099038, A152191 and A241193 were added; MO394327 remains excluded. The 59 distinct proof records were reconciled against merged submissions. Routine/substantive labels do not affect inclusion.",
-    "profile_total_proofs": 59
+    "note": "31 confirmed source problems in the upstream review record (commit 2e8dcacf3e3b018546795f17f17125cf8b391310); MO101886, A201089, A223840, A284245, A284350, A284545, A337758, and A385590 were added, bringing the collection to 30 results while MO394327 remains excluded. All 68 distinct proof records were reconciled against merged submissions. Routine/substantive labels do not affect inclusion.",
+    "profile_total_proofs": 68
   },
   "status_audit_path": "docs/validation/status-audit.json",
   "entries": [
+    {
+      "id": "mo-101886",
+      "title": "Half-density minimax union size in the middle Boolean layer",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-06",
+      "source_url": "https://mathoverflow.net/questions/101886",
+      "site_url": "https://lefttosolve.com/p/mo-101886",
+      "pr_number": 37486,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/37486",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_mo_101886.main",
+      "paths": {
+        "proof": "upstream/proofs/mo-101886.lean",
+        "statement": "upstream/statements/mo-101886.lean",
+        "metadata": "metadata/mo-101886.json",
+        "pdf": "papers/mo-101886/main.pdf",
+        "tex": "papers/mo-101886/main.tex",
+        "readme": "papers/mo-101886/README.md",
+        "citation": "papers/mo-101886/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": null,
+        "prior_work": "Sam Hopkins posed the question on MathOverflow (10 July 2012), asked the half-density limiting question, and supplied the averaging lower bound. The matching half-star upper bound and limit assembly are new."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      },
+      "scope_note": "Resolves the registered asymptotic half-density limit K(n, floor(M/2))/M -> 3/4, not exact values of K(n, k) for arbitrary k."
+    },
     {
       "id": "oeis-a092925",
       "title": "A zero in the falling-product prime sequence",
       "verdict": "refuted",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A092925",
       "site_url": "https://lefttosolve.com/p/oeis-a092925",
       "pr_number": 34688,
@@ -66,7 +100,7 @@
       "title": "A recurrence for the diagonal sums of a Krawtchouk triangle",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A099038",
       "site_url": "https://lefttosolve.com/p/oeis-a099038",
       "pr_number": 30620,
@@ -99,7 +133,7 @@
       "title": "An order-six recurrence for a binomial sum",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A105871",
       "site_url": "https://lefttosolve.com/p/oeis-a105871",
       "pr_number": 29817,
@@ -132,7 +166,7 @@
       "title": "Two recurrences for even Motzkin paths",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A107587",
       "site_url": "https://lefttosolve.com/p/oeis-a107587",
       "pr_number": 31271,
@@ -165,7 +199,7 @@
       "title": "Fibonacci numbers and a period-six trigonometric product",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A152191",
       "site_url": "https://lefttosolve.com/p/oeis-a152191",
       "pr_number": 30965,
@@ -199,7 +233,7 @@
       "title": "Denominators of Euler polynomials at one tenth",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A156276",
       "site_url": "https://lefttosolve.com/p/oeis-a156276",
       "pr_number": 31514,
@@ -229,11 +263,44 @@
       "scope_note": "The denominator recurrence holds for n >= 2. The note also proves the exact denominator formula; the excluded initial index is explained explicitly."
     },
     {
+      "id": "oeis-a201089",
+      "title": "Four-term integer arrays with bounded first and second differences",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-06",
+      "source_url": "https://oeis.org/A201089",
+      "site_url": "https://lefttosolve.com/p/oeis-a201089",
+      "pr_number": 39527,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/39527",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a201089.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a201089.lean",
+        "statement": "upstream/statements/oeis-a201089.lean",
+        "metadata": "metadata/oeis-a201089.json",
+        "pdf": "papers/oeis-a201089/main.pdf",
+        "tex": "papers/oeis-a201089/main.tex",
+        "readme": "papers/oeis-a201089/README.md",
+        "citation": "papers/oeis-a201089/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "VashaTS",
+        "prior_work": "R. H. Hardin introduced the sequence and Colin Barker conjectured both parity formulas in February 2018. The proof decouples the endpoints and evaluates the resulting symmetric triangular sums."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
       "id": "oeis-a219197",
       "title": "A square root of a binomial diagonal with no coefficient equal to three modulo four",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A219197",
       "site_url": "https://lefttosolve.com/p/oeis-a219197",
       "pr_number": 33262,
@@ -262,11 +329,44 @@
       }
     },
     {
+      "id": "oeis-a223840",
+      "title": "Binary four-row arrays with unimodal lines and nondecreasing columns",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-06",
+      "source_url": "https://oeis.org/A223840",
+      "site_url": "https://lefttosolve.com/p/oeis-a223840",
+      "pr_number": 40005,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/40005",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a223840.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a223840.lean",
+        "statement": "upstream/statements/oeis-a223840.lean",
+        "metadata": "metadata/oeis-a223840.json",
+        "pdf": "papers/oeis-a223840/main.pdf",
+        "tex": "papers/oeis-a223840/main.tex",
+        "readme": "papers/oeis-a223840/README.md",
+        "citation": "papers/oeis-a223840/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "physbuzz",
+        "prior_work": "R. H. Hardin introduced the sequence (2013), Colin Barker conjectured the rational generating function and order-nine recurrence (2018), and Andrew Howroyd clarified the diagonal wording (2025). The proof uses a 154-state transfer automaton and ninth-difference vanishing."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
       "id": "oeis-a241193",
       "title": "A recurrence for an atomic-permutation factorial sum",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A241193",
       "site_url": "https://lefttosolve.com/p/oeis-a241193",
       "pr_number": 30433,
@@ -300,7 +400,7 @@
       "title": "Ternary words with a zero signed sum of squared differences",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A250271",
       "site_url": "https://lefttosolve.com/p/oeis-a250271",
       "pr_number": 34993,
@@ -333,7 +433,7 @@
       "title": "Alternating permutations with displacement at most two",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A263660",
       "site_url": "https://lefttosolve.com/p/oeis-a263660",
       "pr_number": 34589,
@@ -362,11 +462,110 @@
       }
     },
     {
+      "id": "oeis-a284245",
+      "title": "Axis recurrence and generating function for Rule 841",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-06",
+      "source_url": "https://oeis.org/A284245",
+      "site_url": "https://lefttosolve.com/p/oeis-a284245",
+      "pr_number": 38922,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/38922",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a284245.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a284245.lean",
+        "statement": "upstream/statements/oeis-a284245.lean",
+        "metadata": "metadata/oeis-a284245.json",
+        "pdf": "papers/oeis-a284245/main.pdf",
+        "tex": "papers/oeis-a284245/main.tex",
+        "readme": "papers/oeis-a284245/README.md",
+        "citation": "papers/oeis-a284245/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "clementtrecourt",
+        "prior_work": "Chai Wah Wu proposed the recurrence and rational generating function in 2024. Prior work by longling12 (PR #27662) noted a checkerboard-ON invariant for Rules 841 and 857 without proving this axis formula; no code from that contribution was reused."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a284350",
+      "title": "Axis recurrence and generating function for Rule 873",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-06",
+      "source_url": "https://oeis.org/A284350",
+      "site_url": "https://lefttosolve.com/p/oeis-a284350",
+      "pr_number": 36733,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36733",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a284350.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a284350.lean",
+        "statement": "upstream/statements/oeis-a284350.lean",
+        "metadata": "metadata/oeis-a284350.json",
+        "pdf": "papers/oeis-a284350/main.pdf",
+        "tex": "papers/oeis-a284350/main.tex",
+        "readme": "papers/oeis-a284350/README.md",
+        "citation": "papers/oeis-a284350/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "clementtrecourt",
+        "prior_work": "Chai Wah Wu proposed the recurrence and rational generating function in 2024. The proof establishes a three-valued strip invariant using axis-reflection symmetry."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a284545",
+      "title": "Axis recurrence and generating function for Rule 998",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-06",
+      "source_url": "https://oeis.org/A284545",
+      "site_url": "https://lefttosolve.com/p/oeis-a284545",
+      "pr_number": 36460,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36460",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a284545.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a284545.lean",
+        "statement": "upstream/statements/oeis-a284545.lean",
+        "metadata": "metadata/oeis-a284545.json",
+        "pdf": "papers/oeis-a284545/main.pdf",
+        "tex": "papers/oeis-a284545/main.tex",
+        "readme": "papers/oeis-a284545/README.md",
+        "citation": "papers/oeis-a284545/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "clementtrecourt",
+        "prior_work": "Chai Wah Wu proposed the recurrence and rational generating function in 2024. The proof establishes a three-valued strip invariant for Rule 998 and derives the closed form, recurrence, and generating function."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
       "id": "oeis-a294074",
       "title": "A counterexample to a primality criterion for numbers of the form p2^k+1",
       "verdict": "refuted",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A294074",
       "site_url": "https://lefttosolve.com/p/oeis-a294074",
       "pr_number": 32976,
@@ -395,11 +594,44 @@
       }
     },
     {
+      "id": "oeis-a337758",
+      "title": "Parity and residue two modulo four in Paul D. Hanna's series A337758",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-06",
+      "source_url": "https://oeis.org/A337758",
+      "site_url": "https://lefttosolve.com/p/oeis-a337758",
+      "pr_number": 36409,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36409",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a337758.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a337758.lean",
+        "statement": "upstream/statements/oeis-a337758.lean",
+        "metadata": "metadata/oeis-a337758.json",
+        "pdf": "papers/oeis-a337758/main.pdf",
+        "tex": "papers/oeis-a337758/main.tex",
+        "readme": "papers/oeis-a337758/README.md",
+        "citation": "papers/oeis-a337758/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "RiverMint78",
+        "prior_work": "Paul D. Hanna posed both modulo-4 conjectures. RiverMint78's PLAN #140282 suggested a modulo-4 candidate and differentiated integral recurrence. The Catalan modulo-4 support is classical (Eu, Liu, and Yeh, 2008)."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
       "id": "oeis-a343913",
       "title": "An infinite family of quartic representations",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A343913",
       "site_url": "https://lefttosolve.com/p/oeis-a343913",
       "pr_number": 26908,
@@ -432,7 +664,7 @@
       "title": "Consecutive integers reaching zero under an alternating digit map",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A345680",
       "site_url": "https://lefttosolve.com/p/oeis-a345680",
       "pr_number": 32901,
@@ -465,7 +697,7 @@
       "title": "Lucas plateaus in the nested sequence A356992",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A356992",
       "site_url": "https://lefttosolve.com/p/oeis-a356992",
       "pr_number": 32099,
@@ -498,7 +730,7 @@
       "title": "Fibonacci blocks and exact zero runs in A356995",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A356995",
       "site_url": "https://lefttosolve.com/p/oeis-a356995",
       "pr_number": 31971,
@@ -531,7 +763,7 @@
       "title": "The six exceptions to distinct sums of 4^a+5^b",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A362743",
       "site_url": "https://lefttosolve.com/p/oeis-a362743",
       "pr_number": 31851,
@@ -565,7 +797,7 @@
       "title": "A lattice-counting proof of the Bacher-number conjectures",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A368207",
       "site_url": "https://lefttosolve.com/p/oeis-a368207",
       "pr_number": 35120,
@@ -585,7 +817,7 @@
         "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "pyaf",
-        "prior_work": "Roland Bacher supplied the lattice-counting background; Pontus von Brömssen and Chai Wah Wu posed the conjectures. rgoldman73-dev supplied the correction formula, conditional reduction, and balanced-basis uniqueness helper. Those components are reused with attribution; the final proof supplies their missing hypotheses."
+        "prior_work": "Roland Bacher supplied the lattice-counting background; Pontus von Br\u00f6mssen and Chai Wah Wu posed the conjectures. rgoldman73-dev supplied the correction formula, conditional reduction, and balanced-basis uniqueness helper. Those components are reused with attribution; the final proof supplies their missing hypotheses."
       },
       "ai_assistance": {
         "proof_agent": "Codex",
@@ -594,11 +826,44 @@
       }
     },
     {
+      "id": "oeis-a385590",
+      "title": "Permutation and alternating row sums of a Fibonacci triangle",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-06",
+      "source_url": "https://oeis.org/A385590",
+      "site_url": "https://lefttosolve.com/p/oeis-a385590",
+      "pr_number": 29161,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/29161",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a385590.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a385590.lean",
+        "statement": "upstream/statements/oeis-a385590.lean",
+        "metadata": "metadata/oeis-a385590.json",
+        "pdf": "papers/oeis-a385590/main.pdf",
+        "tex": "papers/oeis-a385590/main.tex",
+        "readme": "papers/oeis-a385590/README.md",
+        "citation": "papers/oeis-a385590/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "CubeJerry",
+        "prior_work": "OEIS A385590 defines the Fibonacci-block triangle and states both conjectures. The proof uses Cassini's identity, nested tail sets, and canonical coprime representations."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6",
+        "exposition": true
+      }
+    },
+    {
       "id": "oeis-a389425",
       "title": "Unit gaps have density one in A389425",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A389425",
       "site_url": "https://lefttosolve.com/p/oeis-a389425",
       "pr_number": 26148,
@@ -631,7 +896,7 @@
       "title": "Zero runs in the fixed point of 0 -> 011, 1 -> 0",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A395088",
       "site_url": "https://lefttosolve.com/p/oeis-a395088",
       "pr_number": 26146,
@@ -664,7 +929,7 @@
       "title": "Two questions about radical-constrained partitions",
       "verdict": "refuted",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A395111",
       "site_url": "https://lefttosolve.com/p/oeis-a395111",
       "pr_number": 26144,
@@ -698,7 +963,7 @@
       "title": "Finite fibres of the radical-divisor quotient",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A398343",
       "site_url": "https://lefttosolve.com/p/oeis-a398343",
       "pr_number": 29160,
@@ -718,7 +983,7 @@
         "exposition_author": "Jerry Jiaheng Chen",
         "proof_submitter": "CubeJerry",
         "statement_contributor": "CubeJerry",
-        "prior_work": "Žiga Pirc and the OEIS contributors supplied the conjecture; Amiram Eldar supplied a computational factorization. The proof uses the classical finite-antichain result for well-quasi-orders through Mathlib."
+        "prior_work": "\u017diga Pirc and the OEIS contributors supplied the conjecture; Amiram Eldar supplied a computational factorization. The proof uses the classical finite-antichain result for well-quasi-orders through Mathlib."
       },
       "ai_assistance": {
         "proof_agent": "Codex",
@@ -731,7 +996,7 @@
       "title": "Counting positive solutions of ab + bc + cd <= N",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-11-29",
+      "status_checked_on": "2026-12-06",
       "source_url": "https://oeis.org/A398920",
       "site_url": "https://lefttosolve.com/p/oeis-a398920",
       "pr_number": 27622,

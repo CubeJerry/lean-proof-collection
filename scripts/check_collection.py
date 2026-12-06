@@ -23,10 +23,26 @@ from urllib.parse import unquote, urlsplit
 from check_lean import target_for
 
 ROOT = Path(__file__).resolve().parents[1]
-ID = re.compile(r"oeis-a\d{6}\Z")
+ID = re.compile(r"(?:oeis-a\d{6}|mo-\d+|mse-\d+)\Z")
 SHA1 = re.compile(r"[0-9a-f]{40}\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 LINK = re.compile(r"!?\[[^\]]*\]\(([^\s)]+)(?:\s+\"[^\"]*\")?\)")
+
+
+def expected_source_url(problem_id: str) -> str:
+    if problem_id.startswith("oeis-"):
+        return f"https://oeis.org/{problem_id[5:].upper()}"
+    if problem_id.startswith("mo-"):
+        return f"https://mathoverflow.net/questions/{problem_id[3:]}"
+    if problem_id.startswith("mse-"):
+        return f"https://math.stackexchange.com/questions/{problem_id[4:]}"
+    raise ValueError(f"Unsupported problem id: {problem_id}")
+
+
+def expected_citation_key(problem_id: str) -> str:
+    if problem_id.startswith("oeis-"):
+        return f"chen2026{problem_id[5:]}"
+    return f"chen2026{problem_id.replace('-', '')}"
 
 
 def require(condition: bool, message: str) -> None:
@@ -125,8 +141,8 @@ def check_entry(entry: dict, catalogue: dict, reviewed: dict) -> int:
             f"{problem_id}: submission credit mismatch")
     require(metadata["site_url"] == entry["site_url"] ==
             f"https://lefttosolve.com/p/{problem_id}", f"{problem_id}: site URL mismatch")
-    require(entry["source_url"] == f"https://oeis.org/{problem_id[5:].upper()}",
-            f"{problem_id}: OEIS source URL mismatch")
+    require(entry["source_url"] == expected_source_url(problem_id),
+            f"{problem_id}: source URL mismatch")
     review = reviewed[problem_id]
     require(review["status"] == "statement_confirmed" and
             review["proof_pr"] == pr["number"] and review["url"] == entry["site_url"],
@@ -155,7 +171,7 @@ def check_entry(entry: dict, catalogue: dict, reviewed: dict) -> int:
         require(fragment.is_file() or fragment.with_suffix(".tex").is_file(),
                 f"{problem_id}: missing LaTeX input {name}")
     bib = files["citation"].read_text(encoding="utf-8")
-    require(f"@misc{{chen2026{problem_id[5:]}," in bib and
+    require(f"@misc{{{expected_citation_key(problem_id)}," in bib and
             "author = {Chen, J. J.}" in bib and "year = {2026}" in bib and
             f"version = {{{catalogue['version']}}}" in bib and problem_id in bib,
             f"{problem_id}: citation fields do not match the record")

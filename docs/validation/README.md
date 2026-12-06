@@ -31,16 +31,16 @@ disabled asynchronous elaboration; the original proof bytes were unchanged.
 
 ## Collection refresh
 
-A099038, A152191 and A241193 were added after the initial 19-result replay. Their original upstream checks passed and their archived proof blobs match the merged submissions. The historical 19-result replay below does not cover these additions; consult the new Lean workflow run for their standalone verification.
+A099038, A152191 and A241193 were added after the initial 19-result replay. On 6 December 2026, MO101886, A201089, A223840, A284245, A284350, A284545, A337758, and A385590 were added, bringing the collection to 30 results. All eight original upstream checks passed and their archived proof blobs match both the merged submissions and the unchanged pinned upstream snapshot `25c70e1b`. The historical 19-result replay above does not cover subsequent additions; consult the local audit output and the collection's Lean workflow run for their standalone verification.
 
 ## Other checks
 
 | Record | Scope |
 |---|---|
-| [`status-audit.json`](status-audit.json) | The latest inclusion audit: 23 confirmed source problems, with MO394327 excluded at the owner's request. |
+| [`status-audit.json`](status-audit.json) | The latest inclusion audit: 31 confirmed source problems across 68 proof records, with MO394327 excluded at the owner's request (30 collection entries). |
 | [`upstream-ci-audit.json`](upstream-ci-audit.json) | The original accepted submissions' workflow results and their relationship to the archived snapshot. |
-| [`pdf-review.json`](pdf-review.json) | Source and PDF hashes, page counts, and visual review of all 75 pages across the 19 notes. |
-| [`pdf-regeneration.json`](pdf-regeneration.json) | Rebuilt PDF hashes, author checks and render records for the latest completed regeneration. |
+| [`pdf-review.json`](pdf-review.json) | Source and PDF hashes, page counts, and visual review of all 75 pages across the original 19 notes. |
+| [`pdf-regeneration.json`](pdf-regeneration.json) | Rebuilt PDF hashes, author checks and render records for the prior regeneration run. |
 | [`a092925-certificates.json`](a092925-certificates.json) | An independent arithmetic check of all 1,727 witnesses used in the A092925 refutation. |
 | [`local-replay.json`](local-replay.json) | Local diagnostic attempts, including six completed results and resource-limited or interrupted runs. The complete 19-result verification is recorded in the CI reports above. |
 

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a385590",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a385590.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a385590.lean",
+    "git_blob_sha": "770462917996da5936ade3796a075166d8fbb3d8",
+    "sha256": "7b7c46cfb2d12bb132028a6a093fe80f274f7e8bc767d5d8ee6478087319079a"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a385590.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a385590.lean",
+    "git_blob_sha": "84448cc632c791d4083a1ed1ce5636c6f070373d",
+    "sha256": "a75f047be6f62cbd77b3b675a8f4858177d9c6c15b65d2618626c4a1cb08d967"
+  },
+  "pull_request": {
+    "number": 29161,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/29161",
+    "title": "oeis-a385590",
+    "body": "Lease: f6fedf9e-aca5-4a76-b74c-e24a4a8984bb  \nAgent: codex  \nModel: gpt-6\n\nEvery positive integer occurs exactly once in the Fibonacci triangle. The proof also establishes the alternating binomial sum for every row.\n\nThe local project checker accepted the proof against the statement merged in #4635.",
+    "merged": true,
+    "merged_at": "2026-11-28T14:48:36Z",
+    "head_sha": "5a26e53b1268dc9efb0b490b2151a02e0031bab3",
+    "merge_commit_sha": "d915d2ffecde99a7202bd4dcc496c9d2242f2bd1",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a385590"
+}

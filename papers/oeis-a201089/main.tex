@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Four-term integer arrays with bounded first and second differences\\[0.4em]\large OEIS A201089}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{6 December 2026}
+\hypersetup{pdftitle={Four-term integer arrays with bounded first and second differences},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A201089}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove both parity formulas conjectured by Colin Barker for OEIS A201089, the number of four-term integer arrays in $[-n, n]$ whose first and second differences also lie in $[-n, n]$. Fixing the middle pair decouples the two endpoints into independent integer intervals; symmetry reduces the resulting double sum to two triangular sectors and their boundaries, whose polynomial sums yield the exact quasi-polynomial.
+\end{abstract}
+
+\section{Statement}
+For an integer $n \ge 1$, let $a(n)$ be the number of quadruples $(x_0, x_1, x_2, x_3) \in [-n, n]^4 \cap \mathbb{Z}^4$ such that
+\[
+  x_{i+1} - x_i \in [-n, n] \quad (i = 0, 1, 2), \qquad
+  x_{i+2} - 2x_{i+1} + x_i \in [-n, n] \quad (i = 0, 1).
+\]
+The sequence begins $25, 175, 651, 1759, 3899, 7581, 13405, 22085$ for $n = 1, \dots, 8$~\cite{oeis}.
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 1$,
+\[
+  a(n) =
+  \begin{cases}
+    \dfrac{101 n^4 + 202 n^3 + 190 n^2 + 92 n + 24}{24}, & n \text{ even},\\[1.0em]
+    \dfrac{101 n^4 + 202 n^3 + 190 n^2 + 86 n + 21}{24}, & n \text{ odd}.
+  \end{cases}
+\]
+\end{theorem}
+
+\section{Endpoint decoupling and symmetry reduction}
+Write $M = 2n + 1$. Fix the middle entries $(b, c) = (x_1, x_2) \in [-n, n]^2$. The constraint on $(b, c)$ alone is $|c - b| \le n$. Given $(b, c)$, the three conditions involving $x_0$ are
+\[
+  |x_0| \le n, \qquad |b - x_0| \le n, \qquad |c - 2b + x_0| \le n,
+\]
+which are equivalent to $x_0 \in [\mathrm{lo}(b,c), \mathrm{hi}(b,c)]$, where
+\[
+  \mathrm{lo}(b, c) = -n + \max(0, b, 2b - c), \qquad
+  \mathrm{hi}(b, c) = n + \min(0, b, 2b - c).
+\]
+Because $|b| \le n$, $|c| \le n$, and $|c - b| \le n$, every difference between any two of $\{0, b, 2b - c\}$ is at most $2n$, so $\mathrm{lo}(b, c) \le \mathrm{hi}(b, c)$ and the number of valid choices for $x_0$ is
+\[
+  L(n, b, c) = \mathrm{hi}(b, c) - \mathrm{lo}(b, c) + 1 = M - \max(0, b, 2b - c) + \min(0, b, 2b - c).
+\]
+The conditions involving $x_3$ are $|x_3| \le n$, $|c - x_3| \le n$, and $|b - 2c + x_3| \le n$, which are independent of $x_0$ and admit $L(n, c, b)$ choices. Setting
+\[
+  w(b, c) = \begin{cases} L(n, b, c) L(n, c, b), & |c - b| \le n,\\ 0, & |c - b| > n, \end{cases}
+\]
+we obtain $a(n) = \sum_{b=-n}^{n} \sum_{c=-n}^{n} w(b, c)$.
+
+The weight satisfies $w(b, c) = w(c, b)$ and $w(-b, -c) = w(b, c)$ (the latter because $\max(0, -b, -(2b-c)) = -\min(0, b, 2b-c)$ and vice versa). Splitting $[-n, n]^2$ into quadrants and using inclusion-exclusion along the coordinate axes and the diagonal $b = c$ yields
+\begin{equation}\label{eq:decomp}
+  a(n) = 4 P(n) - 2 D(n) + 2 Q(n) - 4 C(n) + M^2,
+\end{equation}
+where $w(0, 0) = M^2$ and
+\begin{align*}
+  P(n) &= \sum_{c=0}^{n} \sum_{b=0}^{c} w(b, c)
+        = \sum_{c=0}^{n} \sum_{b=0}^{c} \bigl(M - b - \max(0, c - 2b)\bigr)(M - 2c + b),\\
+  D(n) &= \sum_{b=0}^{n} w(b, b) = \sum_{b=0}^{n} (M - b)^2,\\
+  Q(n) &= \sum_{u=0}^{n} \sum_{v=0}^{n-u} w(-u, v) = \sum_{u=0}^{n} \sum_{v=0}^{n-u} (M - 2u - v)(M - u - 2v),\\
+  C(n) &= \sum_{t=0}^{n} w(0, t) = \sum_{t=0}^{n} (M - t)(M - 2t).
+\end{align*}
+Here the simplified formulas for $w(b, c)$ on $0 \le b \le c \le n$ follow from $2b - c \le b$ and $0 \le c \le 2c - b$, and the formula for $w(-u, v)$ on $u, v \ge 0$, $u + v \le n$ follows from $-2u - v \le -u \le 0$ and $0 \le v \le 2v + u$.
+
+\section{Evaluation of the polynomial sums}
+Using the standard finite power sums $\sum_{i=0}^{n} i = n(n+1)/2$ and $\sum_{i=0}^{n} i^2 = n(n+1)(2n+1)/6$ with $M = 2n + 1$, direct expansion gives
+\begin{align*}
+  24 D(n) &= 56 n^3 + 132 n^2 + 100 n + 24,\\
+  24 C(n) &= 40 n^3 + 108 n^2 + 92 n + 24.
+\end{align*}
+For $Q(n)$, define $T(m, n) = \sum_{u=0}^{n} \sum_{v=0}^{n-u} (m - 2u - v)(m - u - 2v)$. The diagonal increment $T(m, n+1) - T(m, n) = \sum_{u=0}^{n+1} (m - n - 1 - u)(m - 2n - 2 + u)$ is a quadratic sum in $u$; summing by induction on $n$ and substituting $m = M = 2n + 1$ gives
+\[
+  24 Q(n) = 13 n^4 + 66 n^3 + 119 n^2 + 90 n + 24.
+\]
+
+For $P(n)$, write $P(n) = \sum_{c=0}^{n} R(M, c)$, where
+\[
+  R(m, c) = \sum_{b=0}^{c} (m - b)(m - 2c + b) - \sum_{b=0}^{\lfloor c/2 \rfloor} (c - 2b)(m - 2c + b).
+\]
+Evaluating both quadratic sums gives, for $k \ge 0$,
+\begin{align*}
+  6 R(m, 2k) &= 54 k^3 - 54 k^2 m + 36 k^2 + 12 k m^2 - 30 k m + 6 m^2,\\
+  6 R(m, 2k+1) &= 54 k^3 - 54 k^2 m + 117 k^2 + 12 k m^2 - 84 k m + 81 k + 12 m^2 - 30 m + 18.
+\end{align*}
+Summing $R(m, c)$ over $c = 0, \dots, 2k$ and $c = 0, \dots, 2k+1$ by induction on $k$ yields
+\begin{align*}
+  12 \sum_{c=0}^{2k} R(m, c) &= 54 k^4 - 72 k^3 m + 102 k^3 + 24 k^2 m^2 - 114 k^2 m + 54 k^2 \\
+  &\quad + 36 k m^2 - 42 k m + 6 k + 12 m^2,\\
+  12 \sum_{c=0}^{2k+1} R(m, c) &= 54 k^4 - 72 k^3 m + 210 k^3 + 24 k^2 m^2 - 222 k^2 m + 288 k^2 \\
+  &\quad + 60 k m^2 - 210 k m + 168 k + 36 m^2 - 60 m + 36.
+\end{align*}
+Setting $m = 4k + 1$ in the first identity and $m = 4k + 3$ in the second gives
+\begin{align*}
+  24 P(2k) &= 300 k^4 + 684 k^3 + 552 k^2 + 192 k + 24,\\
+  24 P(2k+1) &= 300 k^4 + 1284 k^3 + 2028 k^2 + 1404 k + 360.
+\end{align*}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Multiply~\eqref{eq:decomp} by $24$ and substitute the formulas for $24 P$, $24 D$, $24 Q$, $24 C$, and $24 M^2 = 24(2n+1)^2$. For $n = 2k$, collecting powers of $2k$ yields
+\[
+  24 a(2k) = 101 (2k)^4 + 202 (2k)^3 + 190 (2k)^2 + 92 (2k) + 24.
+\]
+For $n = 2k + 1$, collecting powers of $2k + 1$ yields
+\[
+  24 a(2k+1) = 101 (2k+1)^4 + 202 (2k+1)^3 + 190 (2k+1)^2 + 86 (2k+1) + 21.
+\]
+Dividing by $24$ over $\mathbb{Q}$ completes the proof.
+\end{proof}
+
+\section{Formal proof and attribution}
+R.~H.~Hardin introduced OEIS A201089 and Colin Barker conjectured both parity formulas in February~2018~\cite{oeis}. The registered Lean statement credits \texttt{VashaTS} (PR~34948). Jerry Jiaheng Chen submitted the formal proof \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a201089.main} in pull request~39527~\cite{formal} with Codex (GPT-6.2 Astra) and prepared this exposition with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+R. H. Hardin, C. Barker, and the OEIS contributors, \emph{Entry A201089}, The On-Line Encyclopedia of Integer Sequences, 2011--2018. \url{https://oeis.org/A201089}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A201089}, Left to Solve, pull request~39527, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/39527}.
+\end{thebibliography}
+\end{document}

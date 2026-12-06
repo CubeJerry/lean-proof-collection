@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Binary four-row arrays with unimodal lines and nondecreasing columns\\[0.4em]\large OEIS A223840}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{6 December 2026}
+\hypersetup{pdftitle={Binary four-row arrays with unimodal lines and nondecreasing columns},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A223840}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove both conjectures of Colin Barker for OEIS A223840, counting $4 \times n$ binary arrays with nondecreasing columns and unimodal rows, diagonals, and antidiagonals. Processing columns from right to left yields a closed $154$-state automaton with $421$ transitions. Direct verification on all $154$ states shows that the ninth finite difference of suffix-extension counts vanishes from length $3$, which propagates by linearity to establish the order-nine recurrence and rational generating function.
+\end{abstract}
+
+\section{Statement}
+A finite sequence of natural numbers is \emph{unimodal} if it is weakly increasing up to some index and weakly decreasing thereafter. Let $a(n)$ be the number of $4 \times n$ arrays with entries in $\{0, 1\}$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item every column is nondecreasing from top to bottom;
+\item every row is unimodal;
+\item every diagonal and every antidiagonal (starting from either the first column or the top/bottom row) is unimodal.
+\end{enumerate}
+The sequence begins $5, 25, 89, 249, 596, 1286, 2578, 4886, 8851, 15439, 26072, 42800$ for $n = 1, \dots, 12$~\cite{oeis}.
+
+\begin{theorem}\label{thm:main}
+In $\mathbb{Q}[[x]]$,
+\begin{align*}
+  \Bigl(\sum_{n \ge 0} a(n+1)\, x^n\Bigr)(1 - x)^9
+  &= 5 - 20x + 44x^2 - 72x^3 + 89x^4 - 70x^5 \\
+  &\quad + 28x^6 - 4x^7 + 4x^8 - 4x^9 + x^{10}.
+\end{align*}
+Equivalently, for every integer $n > 11$,
+\begin{align*}
+  a(n) &= 9 a(n-1) - 36 a(n-2) + 84 a(n-3) - 126 a(n-4) \\
+       &\quad + 126 a(n-5) - 84 a(n-6) + 36 a(n-7) - 9 a(n-8) + a(n-9).
+\end{align*}
+\end{theorem}
+
+\section{Finite-state transfer representation}
+Represent a $4 \times n$ binary array as a list $l = [c_1, \dots, c_n]$ of columns in $\{0, 1\}^4$, and build $l$ from right to left by prepending a column $c$ to a valid suffix $l$.
+
+For any binary sequence, unimodality holds if and only if its $1$s form a single contiguous block. Reading a row from right to left, unimodality is tracked by a three-phase automaton with states $\{0, 1, 2\}$:
+\begin{itemize}
+\item phase $0$: only $0$s have been seen so far (reading $0$ stays in $0$, reading $1$ moves to $1$);
+\item phase $1$: currently inside the contiguous block of $1$s (reading $1$ stays in $1$, reading $0$ moves to $2$);
+\item phase $2$: a $0$ has been seen after a $1$ (reading $0$ stays in $2$, reading $1$ is forbidden).
+\end{itemize}
+
+For diagonals and antidiagonals, every diagonal or antidiagonal of a four-row array has length at most $4$. When a column $c$ is prepended to a valid suffix $l$, every diagonal or antidiagonal contained entirely inside $l$ is already unimodal; the only newly formed diagonals and antidiagonals start in column $c$ and extend at most three columns into $l$. Therefore, whether $c :: l$ is valid depends only on:
+\begin{enumerate}[label=(\alph*)]
+\item the monotonicity of $c$ ($c_0 \le c_1 \le c_2 \le c_3$);
+\item the four row phases $p \in \{0, 1, 2\}^4$ of $l$;
+\item the prefix $w$ consisting of the first $\min(3, |l|)$ columns of $l$.
+\end{enumerate}
+Define a state $s = (p, w)$ consisting of the row-phase vector $p$ and the suffix prefix $w$ of length at most $3$. The empty suffix has initial state $s_0 = ((0, 0, 0, 0), [])$. Prepending a valid column $c$ updates $p$ by one phase step per row and replaces $w$ by the first three columns of $c :: w$. Reversing the column order establishes a bijection between valid $4 \times n$ arrays and length-$n$ walks from $s_0$ in this transition graph.
+
+\section{Closed table and ninth-difference vanishing}
+Exploring transitions from $s_0$ closes to a finite table of $154$ states $S = \{0, 1, \dots, 153\}$ (with $s_0$ at index $0$) and $421$ directed transitions. Exhaustive verification over all $16$ binary columns at each of the $154$ states confirms that the tabulated successor multiset $\mathrm{succ}(i)$ equals the exact list of valid one-column transitions from state $i$, preserving multiplicities.
+
+For $k \ge 0$ and $i \in S$, let $v_k(i)$ denote the number of valid length-$k$ walks starting from state $i$, defined by $v_0(i) = 1$ and
+\[
+  v_{k+1}(i) = \sum_{j \in \mathrm{succ}(i)} v_k(j).
+\]
+Then $a(n) = v_n(0)$ for every $n \ge 0$. For $0 \le k \le 12$, the table records the exact count vectors $v_k(i)$ across all $154$ states and verifies both the recurrence $v_{k+1}(i) = \sum_{j \in \mathrm{succ}(i)} v_k(j)$ and the ninth-difference identity at length $3$:
+\begin{align*}
+  &v_{12}(i) + 36 v_{10}(i) + 126 v_8(i) + 84 v_6(i) + 9 v_4(i) \\
+  &\quad = 9 v_{11}(i) + 84 v_9(i) + 126 v_7(i) + 36 v_5(i) + v_3(i)
+\end{align*}
+for every $i \in S$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Define the linear operator $(Tf)(i) = \sum_{j \in \mathrm{succ}(i)} f(j)$ on $\mathbb{Z}^{154}$. Since $v_{k+1} = T v_k$ for all $k \ge 0$, the ninth-difference vector
+\[
+  \Delta^9 v_m = \sum_{r=0}^{9} (-1)^r \binom{9}{r} v_{m + 9 - r}
+\]
+satisfies $\Delta^9 v_{m+1} = T(\Delta^9 v_m)$. Because $\Delta^9 v_3 = 0$ on all $154$ states, induction on $m$ gives $\Delta^9 v_m = 0$ for every $m \ge 3$. Evaluating at the initial state $i = 0$ yields the claimed order-nine recurrence for $a(n) = v_n(0)$ for all $n \ge 12$.
+
+Finally, in the product $\bigl(\sum_{n \ge 0} a(n+1) x^n\bigr)(1 - x)^9$, the coefficient of $x^k$ for $k \ge 11$ is $\Delta^9 v_{k-8}(0) = 0$ because $k - 8 \ge 3$. For $0 \le k \le 10$, evaluating the convolution with the verified initial terms $a(1), \dots, a(12)$ yields the eleven coefficients $5, -20, 44, -72, 89, -70, 28, -4, 4, -4, 1$ of the stated numerator polynomial.
+\end{proof}
+
+The complete $154$-state table, transition lists, and $13$ backward count vectors are embedded and kernel-checked in the \href{https://github.com/CubeJerry/lean-proof-collection/blob/main/upstream/proofs/oeis-a223840.lean}{archived Lean proof}~\cite{formal}.
+
+\section{Formal proof and attribution}
+R.~H.~Hardin defined OEIS A223840 in~2013, Colin Barker conjectured the generating function and recurrence in August~2018, and Andrew Howroyd clarified the diagonal wording in~2025~\cite{oeis}. The registered Lean statement credits \texttt{physbuzz} (PR~34847). Jerry Jiaheng Chen submitted the formal proof \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a223840.main} in pull request~40005~\cite{formal} with Codex (GPT-6.2 Astra) and prepared this exposition with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+R. H. Hardin, C. Barker, A. Howroyd, and the OEIS contributors, \emph{Entry A223840}, The On-Line Encyclopedia of Integer Sequences, 2013--2025. \url{https://oeis.org/A223840}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A223840}, Left to Solve, pull request~40005, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/40005}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Axis recurrence and generating function for Rule 998\\[0.4em]\large OEIS A284545}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{6 December 2026}
+\hypersetup{pdftitle={Axis recurrence and generating function for Rule 998},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A284545}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove both conjectures of Chai Wah Wu for OEIS A284545, the base-$10$ readout of the $0/1$ states along the right half-axis of the two-dimensional outer-totalistic cellular automaton Rule~998 on the five-cell von Neumann neighborhood. A three-valued template invariant of period~$8$ proves that from stage~$17$ onward, cell $(1, 0)$ stays OFF and all other OFF axis cells lie in a bounded period-$8$ pattern behind the advancing tip, yielding the exact recurrence for $n \ge 26$ and rational generating function.
+\end{abstract}
+
+\section{Statement}
+Consider the two-dimensional outer-totalistic cellular automaton on $\mathbb{Z}^2$ with Wolfram code~$998 = (1111100110)_2$ on the five-cell von Neumann neighborhood, starting at stage $t = 0$ with a single ON cell at $(0, 0)$ on an all-OFF background. At each step, the next state of cell $(i, j)$ is bit $c + 2s$ of $998$, where $c \in \{0, 1\}$ is its current state and $s \in \{0, 1, 2, 3, 4\}$ is the number of ON orthogonal neighbors. Because $998$ is even, the background stays OFF. Define
+\[
+  a(n) = \sum_{k=0}^{n} \mathbf{1}_{\mathrm{cell}(n, k, 0)}\, 10^{n - k},
+\]
+the integer whose decimal digits (each $0$ or $1$), from most to least significant, are the states of $(0, 0), (1, 0), \dots, (n, 0)$ at stage $n$.
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 26$,
+\[
+  a(n) = 10 a(n - 1) + a(n - 8) - 10 a(n - 9).
+\]
+Moreover, in $\mathbb{Q}[[x]]$,
+\begin{align*}
+  &\Bigl(\sum_{n \ge 0} a(n)\, x^n\Bigr)(10 x^9 - x^8 - 10 x + 1) \\
+  &\quad = 90000000000 x^{25} + 81000000000 x^{24} - 8000000000 x^{23} + 9988900000000 x^{22} \\
+  &\qquad - 897900000000 x^{21} + 89900000000 x^{20} + 10000000000 x^{17} + 9000000000 x^{16} \\
+  &\qquad - 900000000 x^{15} + 11000000000 x^{14} - 1000000000 x^{13} + 100000000 x^{11} \\
+  &\qquad - 10 x^8 + x^7 - 9 x^6 + x^5 - 9 x^4 + x^3 - 9 x^2 + x + 1.
+\end{align*}
+\end{theorem}
+
+\section{Three-valued strip invariant}
+Both the initial configuration and Rule~998 are invariant under coordinate reflections and axis exchange, so $\mathrm{cell}(n, i, j) = \mathrm{cell}(n, |i|, |j|) = \mathrm{cell}(n, |j|, |i|)$. Restricting to the first quadrant $(x, y) \in \mathbb{N}^2$ with $a = \max(x, y)$ and $b = \min(x, y)$, define the three-valued template $P(n, x, y) \in \{0, 1, 2\}$ ($0$: OFF, $1$: ON, $2$: unspecified) by
+\[
+  P(n, x, y) = \begin{cases}
+    0, & n < a + b,\\
+    1, & a = 0,\\
+    0, & a = 1,\\
+    2, & n \ge a + b,\; a \ge 2,\; b > 6,\\
+    1, & n \ge a + b,\; a \ge 2,\; b \le 1,\text{ and } a + 16 < n,\\
+    2, & n \ge a + b,\; a \ge 2,\; 2 \le b \le 6,\text{ and } a + 16 < n,\\
+    \mathrm{tip}(n \bmod 8,\; n - a,\; b), & \text{otherwise } (0 \le n - a \le 16,\; 0 \le b \le 6),
+  \end{cases}
+\]
+where $\mathrm{tip}$ is an explicit finite table on $\mathbb{Z}/8\mathbb{Z} \times \{0, \dots, 16\} \times \{0, \dots, 6\}$.
+
+Two finite verifications (embedded and kernel-checked in~\cite{formal}) establish that stage $n$ agrees with $P(n, \cdot, \cdot)$ for all $n \ge 17$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Base stages $0 \le n \le 17$:} direct evaluation of the quadrant on $[0, 17]^2$ determines $a(0), \dots, a(16)$ and confirms agreement with $P(17, \cdot, \cdot)$ at stage~$17$.
+\item \emph{Inductive step ($n \ge 17$):} $18{,}096$ representative local transition checks confirm that every tracked cell's next value is forced by $P(n, \cdot, \cdot)$ independently of the unspecified bulk, and translation lemmas extend these checks to all $n \ge 17$ and all lattice coordinates.
+\end{enumerate}
+
+Reading off $P(n, k, 0)$ with offset $d = n - k$ from the tip $(n, 0)$ gives:
+\begin{proposition}\label{prop:axis}
+For every $n \ge 17$ and $0 \le k \le n$, cell $(k, 0)$ is OFF at stage $n$ if and only if $k = 1$ or $d = n - k \in F(n \bmod 8)$, where
+\begin{align*}
+  F(0) &= \{1, 3, 5, 7, 10\}, & F(1) &= \{2, 4, 6, 8\},\\
+  F(2) &= \{1, 3, 5, 7, 9\}, & F(3) &= \{2, 4, 6, 10\},\\
+  F(4) &= \{1, 3, 5, 7, 8, 10\}, & F(5) &= \{2, 4, 6, 12\},\\
+  F(6) &= \{1, 3, 5, 7, 8\}, & F(7) &= \{2, 4, 6, 10\}.
+\end{align*}
+\end{proposition}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+For $n \ge 17$, every offset in $F(n \bmod 8)$ is at most $12$, whereas $k = 1$ has offset $n - 1 \ge 16 > 12$, so the two OFF conditions are disjoint. By Proposition~\ref{prop:axis},
+\[
+  a(n) = \sum_{d=0}^{n} 10^d - 10^{n-1} - C(n \bmod 8),
+  \qquad C(r) = \sum_{d \in F(r)} 10^d.
+\]
+Multiplying by $9$ and using $9 \sum_{d=0}^{n} 10^d = 10^{n+1} - 1 = 100 \cdot 10^{n-1} - 1$ gives
+\[
+  9 a(n) = 91 \cdot 10^{n-1} - 1 - 9 C(n \bmod 8).
+\]
+Consequently, for every $n \ge 18$,
+\[
+  9\bigl(a(n) - 10 a(n - 1)\bigr) = 9 - 9 C(n \bmod 8) + 90 C((n - 1) \bmod 8),
+\]
+which depends only on $n \bmod 8$. Therefore, for every $n \ge 26$,
+\[
+  a(n) - 10 a(n - 1) = a(n - 8) - 10 a(n - 9),
+\]
+establishing the recurrence.
+
+In the power-series product $\bigl(\sum_{n \ge 0} a(n) x^n\bigr)(10 x^9 - x^8 - 10 x + 1)$, the coefficient of $x^n$ vanishes for all $n \ge 26$ by the recurrence. Evaluating the remaining coefficients for $0 \le n \le 25$ from the verified initial values $a(0), \dots, a(16)$ and the closed form for $a(17), \dots, a(25)$ yields the stated degree-$25$ numerator polynomial.
+\end{proof}
+
+\section{Formal proof and attribution}
+Chai Wah Wu proposed the recurrence and generating function in OEIS A284545~\cite{oeis}. The registered Lean statement credits \texttt{clementtrecourt} (PR~17340). Jerry Jiaheng Chen submitted the formal proof \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a284545.main} in pull request~36460~\cite{formal} with Codex (GPT-6.2 Astra) and prepared this exposition with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+N. J. A. Sloane, C. W. Wu, and the OEIS contributors, \emph{Entry A284545}, The On-Line Encyclopedia of Integer Sequences, 2017--2024. \url{https://oeis.org/A284545}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A284545}, Left to Solve, pull request~36460, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/36460}.
+\end{thebibliography}
+\end{document}
