@@ -1,31 +1,32 @@
 {
-  "checked_at_utc": "2026-12-06 (UTC date; upstream review commit 2e8dcacf3e3b018546795f17f17125cf8b391310 at 01:53:24 UTC; open_review.json blob 901ecf770d41b949bfe35e84549c5de42ac7d889; community_review.json blob 14f9b05396956d4c4a5f4f324d36d95e6cbd6373)",
+  "checked_at_utc": "2026-12-17 (UTC date; upstream review commit da18b8f2cf789108687d66ec7495dee0a2e251e7 at 11:53:34 UTC; open_review.json blob 4b7a1a469f477e6cfb22e495cb7e897849138f95; community_review.json blob f95a6b4d47ccb05cc1b72db9915044d948b801ce)",
   "profile_url": "https://lefttosolve.com/a/CubeJerry",
   "profile_counts": {
-    "statement_confirmed": 31,
+    "statement_confirmed": 40,
     "lean_proofs": 68
   },
   "individual_page_counts": {
-    "known_result": 17,
-    "statement_confirmed": 31,
-    "statement_being_verified": 18,
+    "known_result": 18,
+    "statement_confirmed": 40,
+    "statement_being_verified": 8,
     "misstated_formal_version": 2
   },
   "new_confirmed_ids": [
-    "mo-101886",
-    "oeis-a201089",
-    "oeis-a223840",
-    "oeis-a284245",
-    "oeis-a284350",
-    "oeis-a284545",
-    "oeis-a337758",
-    "oeis-a385590"
+    "mo-220631",
+    "oeis-a171775",
+    "oeis-a203286",
+    "oeis-a224041",
+    "oeis-a224042",
+    "oeis-a224160",
+    "oeis-a224258",
+    "oeis-a325597",
+    "oeis-a344719"
   ],
   "excluded_at_user_request": [
     "mo-394327"
   ],
-  "eligible_collection_count": 30,
-  "notes": "Direct retrieval of https://lefttosolve.com/a/CubeJerry was unavailable in this environment; the pinned upstream review files content/open_review.json (blob 901ecf770d41b949bfe35e84549c5de42ac7d889) and content/community_review.json (blob 14f9b05396956d4c4a5f4f324d36d95e6cbd6373) at commit 2e8dcacf3e3b018546795f17f17125cf8b391310, evaluated with lib/outcome.ts, together with all 68 distinct merged proof PRs authored by CubeJerry establish 31 confirmed source problems, of which 30 are eligible after permanently excluding mo-394327 at the owner's request. Prior known/flagged classifications are retained where no review record supersedes them. Routine/substantive labels do not affect inclusion.",
+  "eligible_collection_count": 39,
+  "notes": "The owner reported 40 confirmed open problems on https://lefttosolve.com/a/CubeJerry (the cached web snapshot lagged at 31 from 2026-12-12). Evaluating content/open_review.json (blob 4b7a1a469f477e6cfb22e495cb7e897849138f95) and content/community_review.json (blob f95a6b4d47ccb05cc1b72db9915044d948b801ce) at upstream commit da18b8f2cf789108687d66ec7495dee0a2e251e7 with lib/outcome.ts across all 68 distinct merged proof PRs authored by CubeJerry independently establishes 40 confirmed source problems (9 newly confirmed, plus oeis-a388268 reclassified as known_result), of which 39 are eligible after permanently excluding mo-394327 at the owner's request. Prior known/flagged classifications are retained where no review record supersedes them. Routine/substantive labels do not affect inclusion.",
   "rows": [
     {
       "id": "oeis-a385252",
@@ -417,7 +418,8 @@
       "url": "https://lefttosolve.com/p/oeis-a344719",
       "source_ref": "turn597484198view0",
       "proof_pr": 39831,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/da18b8f2cf789108687d66ec7495dee0a2e251e7/content/open_review.json"
     },
     {
       "id": "oeis-a223840",
@@ -432,56 +434,64 @@
       "url": "https://lefttosolve.com/p/oeis-a224041",
       "source_ref": "turn597484198view2",
       "proof_pr": 41111,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/da18b8f2cf789108687d66ec7495dee0a2e251e7/content/open_review.json"
     },
     {
       "id": "oeis-a325597",
       "url": "https://lefttosolve.com/p/oeis-a325597",
       "source_ref": "turn597484198view3",
       "proof_pr": 41131,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/da18b8f2cf789108687d66ec7495dee0a2e251e7/content/open_review.json"
     },
     {
       "id": "oeis-a224160",
       "url": "https://lefttosolve.com/p/oeis-a224160",
       "source_ref": "turn597484198view4",
       "proof_pr": 41180,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/da18b8f2cf789108687d66ec7495dee0a2e251e7/content/open_review.json"
     },
     {
       "id": "mo-220631",
       "url": "https://lefttosolve.com/p/mo-220631",
       "source_ref": "turn906404430view0",
       "proof_pr": 41420,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/da18b8f2cf789108687d66ec7495dee0a2e251e7/content/open_review.json"
     },
     {
       "id": "oeis-a171775",
       "url": "https://lefttosolve.com/p/oeis-a171775",
       "source_ref": "turn906404430view1",
       "proof_pr": 41387,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/da18b8f2cf789108687d66ec7495dee0a2e251e7/content/open_review.json"
     },
     {
       "id": "oeis-a224042",
       "url": "https://lefttosolve.com/p/oeis-a224042",
       "source_ref": "turn906404430view2",
       "proof_pr": 41624,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/da18b8f2cf789108687d66ec7495dee0a2e251e7/content/open_review.json"
     },
     {
       "id": "oeis-a203286",
       "url": "https://lefttosolve.com/p/oeis-a203286",
       "source_ref": "turn906404430view3",
       "proof_pr": 42460,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/da18b8f2cf789108687d66ec7495dee0a2e251e7/content/open_review.json"
     },
     {
       "id": "oeis-a224258",
       "url": "https://lefttosolve.com/p/oeis-a224258",
       "source_ref": "turn906404430view4",
       "proof_pr": 41952,
-      "status": "statement_being_verified"
+      "status": "statement_confirmed",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/da18b8f2cf789108687d66ec7495dee0a2e251e7/content/open_review.json"
     },
     {
       "id": "oeis-a398329",
@@ -516,7 +526,8 @@
       "url": "https://lefttosolve.com/p/oeis-a388268",
       "source_ref": "github-pr-66356",
       "proof_pr": 66356,
-      "status": "statement_being_verified"
+      "status": "known_result",
+      "review_source_url": "https://github.com/lefttosolve2/open-math-agents/blob/da18b8f2cf789108687d66ec7495dee0a2e251e7/content/open_review.json"
     },
     {
       "id": "oeis-a213978",

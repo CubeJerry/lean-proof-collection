@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Balanced zero-sum nondecreasing arrays in $[-3, 3]$\\[0.4em]\large OEIS A203286}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{17 December 2026}
+\hypersetup{pdftitle={Balanced zero-sum nondecreasing arrays in [-3, 3]},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A203286}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove all four registered formulas for OEIS A203286: R.~H.~Hardin's empirical order-six recurrence and Colin Barker's rational generating function and even/odd quartic closed forms for the number of nondecreasing arrays of $2n$ integers in $[-3, 3]$ with sum zero and equal numbers of positive and negative entries. Parametrizing the seven entry multiplicities yields an exact binomial sum whose two-step recurrence establishes every clause.
+\end{abstract}
+
+\section{Statement}
+For each integer $n \ge 1$, let $a(n)$ be the number of nondecreasing sequences $f : \{1, \dots, 2n\} \to \{-3, -2, -1, 0, 1, 2, 3\}$ such that
+\[
+  \sum_{i = 1}^{2n} f(i) = 0, \qquad
+  \bigl|\{i : f(i) > 0\}\bigr| = \bigl|\{i : f(i) < 0\}\bigr|.
+\]
+The sequence begins $4, 12, 28, 57, 104, 176, 280, 425$ for $n = 1, \dots, 8$~\cite{oeis}.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}[label=(\roman*)]
+\item For every integer $n \ge 1$,
+\[
+  a(n) = \begin{cases}
+    \dfrac{2n^4 + 16n^3 + 52n^2 + 80n + 48}{48}, & n \text{ even},\\[1.0em]
+    \dfrac{2n^4 + 16n^3 + 52n^2 + 80n + 42}{48}, & n \text{ odd}.
+  \end{cases}
+\]
+\item For every integer $n \ge 7$,
+\[
+  a(n) = 4 a(n - 1) - 5 a(n - 2) + 5 a(n - 4) - 4 a(n - 5) + a(n - 6).
+\]
+\item In $\mathbb{Z}[[x]]$,
+\[
+  \Bigl(\sum_{n \ge 1} a(n)\, x^n\Bigr)(1 - x)^5 (1 + x) = x(4 - 4x + 5x^3 - 4x^4 + x^5).
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Multiplicity parametrization}
+A nondecreasing array of length $2n$ over $\{-3, \dots, 3\}$ is uniquely determined by the seven multiplicities $c_{-3}, c_{-2}, c_{-1}, c_0, c_1, c_2, c_3 \in \mathbb{N}$ of its entries. The constraints on $f$ translate directly to
+\begin{align}
+  c_{-3} + c_{-2} + c_{-1} + c_0 + c_1 + c_2 + c_3 &= 2n,\label{eq:tot}\\
+  c_1 + c_2 + c_3 &= c_{-1} + c_{-2} + c_{-3},\label{eq:bal}\\
+  c_1 + 2c_2 + 3c_3 &= c_{-1} + 2c_{-2} + 3c_{-3}.\label{eq:sum}
+\end{align}
+Subtracting twice~\eqref{eq:bal} from~\eqref{eq:sum} gives $c_3 - c_1 = c_{-3} - c_{-1}$, or equivalently $c_{-3} - c_3 = c_{-1} - c_1$. Set $r = |c_{-3} - c_3| \ge 0$. From~\eqref{eq:bal}, $c_2 - c_{-2} = 2(c_{-3} - c_3)$ when $c_{-3} \ge c_3$, and $c_{-2} - c_2 = 2(c_3 - c_{-3})$ when $c_3 > c_{-3}$. In addition,~\eqref{eq:tot} and~\eqref{eq:bal} force $c_0 = 2z$ to be even.
+
+Thus every valid histogram belongs to exactly one of two disjoint families:
+\begin{itemize}
+\item \emph{Orientation $0$ ($c_{-3} \ge c_3$, $r \ge 0$):} setting $(p, q, t, z) = (c_1, c_{-2}, c_3, c_0 / 2)$,
+\[
+  (c_{-3}, c_{-2}, c_{-1}, c_0, c_1, c_2, c_3) = (t + r,\, q,\, p + r,\, 2z,\, p,\, q + 2r,\, t).
+\]
+\item \emph{Orientation $1$ ($c_3 > c_{-3}$, $r \ge 1$):} setting $(p, q, t, z) = (c_{-1}, c_2, c_{-3}, c_0 / 2)$,
+\[
+  (c_{-3}, c_{-2}, c_{-1}, c_0, c_1, c_2, c_3) = (t,\, q + 2r,\, p,\, 2z,\, p + r,\, q,\, t + r).
+\]
+\end{itemize}
+In both orientations,~\eqref{eq:bal} and~\eqref{eq:sum} hold identically, and~\eqref{eq:tot} becomes $p + q + t + z = n - 2r$. Hence $0 \le r \le \lfloor n/2 \rfloor$, and for each $r$ and valid orientation the number of nonnegative integer solutions $(p, q, t, z)$ is $\binom{n - 2r + 3}{3}$. Since $r = 0$ has one orientation and each $1 \le r \le \lfloor n/2 \rfloor$ has two,
+\begin{equation}\label{eq:binom-sum}
+  a(n) = \binom{n + 3}{3} + 2 \sum_{r = 1}^{\lfloor n/2 \rfloor} \binom{n - 2r + 3}{3}.
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+Shifting the index $r \mapsto r + 1$ in~\eqref{eq:binom-sum} at $n + 2$ yields
+\[
+  a(n + 2) = \binom{n + 5}{3} + 2 \sum_{r = 0}^{\lfloor n/2 \rfloor} \binom{n - 2r + 3}{3}
+           = a(n) + \binom{n + 5}{3} + \binom{n + 3}{3}.
+\]
+Using $6\binom{m+3}{3} = (m+1)(m+2)(m+3)$, induction on $k \ge 0$ from $a(0) = 1$ and $a(1) = 4$ gives
+\[
+  3 a(2k) = (k + 1)^2 (2k^2 + 4k + 3), \qquad
+  3 a(2k + 1) = 2(k + 1)(k + 2)(k^2 + 3k + 3).
+\]
+Rewriting $2k = n$ and $2k + 1 = n$ yields both parity formulas in~(i).
+
+Combining the two parity cases, for every $n \ge 1$,
+\[
+  48 a(n) = 2n^4 + 16n^3 + 52n^2 + 80n + 48 - 6(n \bmod 2).
+\]
+Because the polynomial part has degree $4$ and the parity term has period $2$, the operator $(1 - E^{-1})^5 (1 + E^{-1}) = 1 - 4E^{-1} + 5E^{-2} - 5E^{-4} + 4E^{-5} - E^{-6}$ annihilates $48 a(n)$ for all $n \ge 7$, proving~(ii).
+
+Finally, in $\mathbb{Z}[[x]]$, expanding $(1 - x)^5 (1 + x) = 1 - 4x + 5x^2 - 5x^4 + 4x^5 - x^6$ shows that the coefficient of $x^n$ in $\bigl(\sum_{n \ge 1} a(n) x^n\bigr)(1 - x)^5(1 + x)$ vanishes for all $n \ge 7$ by~(ii). Direct substitution of the verified initial terms $a(1), \dots, a(6) = 4, 12, 28, 57, 104, 176$ yields the coefficients $0, 4, -4, 0, 5, -4, 1$ for $0 \le n \le 6$, establishing~(iii).
+\end{proof}
+
+\section{Formal proof and attribution}
+R.~H.~Hardin introduced OEIS A203286 in~2011 and stated the empirical recurrence; Colin Barker conjectured the generating function and parity closed forms in June~2018~\cite{oeis}. The registered Lean statement credits \texttt{goncalomsdias} (PR~37807). Jerry Jiaheng Chen submitted the formal proof \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a203286.main} in pull request~42460~\cite{formal} with ChatGPT/Codex (GPT-6.2 Astra) and prepared this exposition with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+R. H. Hardin, C. Barker, and the OEIS contributors, \emph{Entry A203286}, The On-Line Encyclopedia of Integer Sequences, 2011--2018. \url{https://oeis.org/A203286}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A203286}, Left to Solve, pull request~42460, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/42460}.
+\end{thebibliography}
+\end{document}

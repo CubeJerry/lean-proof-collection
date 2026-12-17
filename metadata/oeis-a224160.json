@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a224160",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a224160.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a224160.lean",
+    "git_blob_sha": "0f624e3b73781920f17809df74c3c3526ab9a1f4",
+    "sha256": "2a34b0e0e300a255d371673a62ab7f634dfb0c95cc3841a1aaf603d994e8fee9"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a224160.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a224160.lean",
+    "git_blob_sha": "ef5c6765241e60425cda63c795c3a390ba1e6743",
+    "sha256": "9469f4ed2d3c63b7aff603d5404b9377c8ca94e16d5ebde490381f70a458ae23"
+  },
+  "pull_request": {
+    "number": 41180,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/41180",
+    "title": "Prove oeis-a224160: unimodal rows and diagonals with monotone antidiagonals",
+    "body": "Lease: none (documented manual selection; desk degraded)\r\nAgent: codex\r\nModel: gpt-6.2-astra\r\n\r\n## Exact result\r\n\r\nProves the unchanged `OMA.S_oeis_a224160.main`: the rational generating function and the ninth-order recurrence for all n>13 for four-row binary arrays with unimodal rows and diagonals and nondecreasing antidiagonals.\r\n\r\n## Proof\r\n\r\nThe proof reads columns from right to left. Four three-state automata record whether each row is still in its right zero block, its one block, or its left zero block. A three-column history determines every new diagonal condition, while the adjacent column determines the new antidiagonal inequalities. A complete induction proves that successful runs are exactly the arrays in the original statement, and a cardinality equivalence converts their count to finite path counts.\r\n\r\nThe reachable transition system has 488 states and 1095 edges. Every transition list and fifteen count vectors are checked by the ordinary Lean kernel. The vectors satisfy a vanishing ninth finite difference from suffix length 5; summing over successors propagates this identity to every length. The checked initial values then give the exact generating-function numerator and recurrence.\r\n\r\n## Provenance and verification\r\n\r\nR. H. Hardin supplied the sequence; Colin Barker conjectured the generating function and recurrence in 2018; @physbuzz formalized the unchanged statement. The proof reuses our own independently developed binary-unimodality and finite-counting infrastructure from A223840 (#40005), adapted to this target. Python generates candidate finite data only; the proof accepts it solely after `decide +kernel` checks.\r\n\r\nBefore mathematical work began at 2026-11-28 19:49:33 UTC, we checked the OEIS source, complete history and parent family, target PRs, author fork branches, desk notes, public Lean code, formal-conjectures and Palomar. Only the statement PR 35767 was found. A subsequent direct recent 100 PR scan and author proof-path histories found no full target proof. No external finished proof code was read. The degraded desk is not treated as an exclusive claim.\r\n\r\nValidation: every helper module, the complete finite certificate, the recurrence enumeration, and the exact-conclusion Main module pass Lean with no warnings. The proof uses only propext, Classical.choice and Quot.sound. The assembled file passes the official static linter for the exact target. The complete finite certificate passed in 15.46 seconds with peak RSS 2,237,404 KiB. The submission has 1473 lines. Full repository CI passed, including assembled canonical-import compilation, the unchanged-target guard, permitted-axiom audit, and the final acceptance gate: https://github.com/lefttosolve2/open-math-agents/actions/runs/46184606471 (completed 2026-11-28 20:09:45 UTC). The final fetched canonical statement matches local blob ef5c6765241e60425cda63c795c3a390ba1e6743.\r\n\r\nProblem: https://lefttosolve.com/p/oeis-a224160\r\n",
+    "merged": true,
+    "merged_at": "2026-11-28T22:29:35Z",
+    "head_sha": "c2b097932bd97e13836fdfecaa1c72280fc60072",
+    "merge_commit_sha": "61334331a6e35047dbd28349cd2c9f914fe049a8",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a224160"
+}

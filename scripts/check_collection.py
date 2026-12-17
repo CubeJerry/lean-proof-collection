@@ -112,10 +112,12 @@ def check_entry(entry: dict, catalogue: dict, reviewed: dict) -> int:
     environment = catalogue["environment"]
     require(metadata["id"] == problem_id and metadata["schema_version"] == 1,
             f"{problem_id}: metadata id/schema mismatch")
-    for field in ("upstream_repository", "upstream_snapshot"):
-        require(metadata[field] == environment[field], f"{problem_id}: wrong {field}")
+    require(metadata["upstream_repository"] == environment["upstream_repository"],
+            f"{problem_id}: wrong upstream_repository")
+    snapshot = entry.get("upstream_snapshot", environment["upstream_snapshot"])
+    require(SHA1.fullmatch(snapshot) is not None and metadata["upstream_snapshot"] == snapshot,
+            f"{problem_id}: wrong upstream_snapshot")
     upstream = environment["upstream_repository"]
-    snapshot = environment["upstream_snapshot"]
     for kind in ("proof", "statement"):
         record = metadata[kind]
         raw = files[kind].read_bytes()
@@ -160,7 +162,8 @@ def check_entry(entry: dict, catalogue: dict, reviewed: dict) -> int:
             f"{problem_id}: statement target cross-reference mismatch")
     require(bool(entry["credits"]["prior_work"]) and entry["ai_assistance"]["exposition"] is True,
             f"{problem_id}: contribution/assistance record missing")
-    model = re.search(r"^Model:\s*(.+)", pr["body"], re.M)
+    model = re.search(r"^Model:\s*(.+)", pr["body"], re.M) or re.search(
+        r";\s*model:\s*([^.\n]+)", pr["body"], re.I)
     require(model is not None and model.group(1).strip() == entry["ai_assistance"]["proof_model"],
             f"{problem_id}: model disclosure differs from PR")
     tex = files["tex"].read_text(encoding="utf-8")

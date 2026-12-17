@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Five-row binary arrays with unimodal antidiagonals and nondecreasing rows and diagonals\\[0.4em]\large OEIS A224041}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{17 December 2026}
+\hypersetup{pdftitle={Five-row binary arrays with unimodal antidiagonals and nondecreasing rows and diagonals},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A224041}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove all three registered formulas for OEIS A224041, counting $5 \times n$ binary arrays with nondecreasing rows and down-right diagonals and unimodal antidiagonals: R.~H.~Hardin's empirical quintic for $n > 3$ and Colin Barker's rational generating function and order-six recurrence for $n > 9$. Reading columns right to left with a four-column history produces a closed $963$-state automaton whose sixth finite difference vanishes from suffix length $4$.
+\end{abstract}
+
+\section{Statement}
+Let $a(n)$ be the number of $5 \times n$ arrays $x$ with entries in $\{0, 1\}$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item every row is nondecreasing: $x(i, j) \le x(i, j + 1)$;
+\item every down-right diagonal is nondecreasing: $x(i, j) \le x(i + 1, j + 1)$;
+\item every antidiagonal ($i + j$ constant) is unimodal: no entry is strictly smaller than both an earlier and a later entry on the same antidiagonal.
+\end{enumerate}
+The sequence begins $32, 144, 298, 488, 734, 1064, 1505, 2091, 2864, 3875$ for $n = 1, \dots, 10$~\cite{oeis}.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}[label=(\roman*)]
+\item For every integer $n > 3$,
+\[
+  a(n) = \frac{1}{120} n^5 + \frac{1}{24} n^4 + \frac{25}{24} n^3 + \frac{227}{24} n^2 + \frac{1289}{20} n - 7.
+\]
+\item In $\mathbb{Q}[[x]]$,
+\begin{align*}
+  \Bigl(\sum_{n \ge 1} a(n)\, x^n\Bigr)(1 - x)^6
+  &= x\bigl(32 - 48x - 86x^2 + 220x^3 - 124x^4 \\
+  &\qquad - 12x^5 + 9x^6 + 17x^7 - 7x^8\bigr).
+\end{align*}
+\item For every integer $n > 9$,
+\[
+  a(n) = 6 a(n-1) - 15 a(n-2) + 20 a(n-3) - 15 a(n-4) + 6 a(n-5) - a(n-6).
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Four-column transfer automaton and proof}
+Represent a $5 \times n$ array as a list $[c_1, \dots, c_n]$ of columns in $\{0, 1\}^5$ built from right to left by prepending column $c$ to a valid suffix $l$.
+
+Because the array has $5$ rows, every antidiagonal has length at most $5$. When $c$ is prepended to a valid suffix $l$, the row and down-right diagonal conditions depend only on $c$ and the first column of $l$, while any newly formed antidiagonal valley $(x(i_1, j_1), x(i_2, j_2), x(i_3, j_3))$ starting in $c$ extends at most four columns into $l$. Therefore validity of $c :: l$ depends solely on the prefix $w$ consisting of the first $\min(4, |l|)$ columns of $l$. Taking $w$ as the state, with empty initial state $s_0 = []$, establishes a bijection between valid $5 \times n$ arrays and length-$n$ walks from $s_0$.
+
+Exploring transitions from $s_0$ closes to a finite table of $963$ states $S = \{0, \dots, 962\}$ ($s_0$ at index $0$) and $1{,}696$ directed transitions. Exhaustive verification over all $32$ binary columns at each state confirms exact equality (with multiplicities) of the tabulated successor list $\mathrm{succ}(i)$ and the valid one-column transitions. For $0 \le k \le 10$ and $i \in S$, let $v_k(i)$ be the number of length-$k$ walks from $i$, satisfying $v_0(i) = 1$ and $v_{k+1}(i) = \sum_{j \in \mathrm{succ}(i)} v_k(j)$, so $a(n) = v_n(0)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Direct verification across all $963$ states confirms the $11$ backward count vectors $v_0, \dots, v_{10}$ and checks that the sixth finite difference vanishes at length $4$:
+\[
+  v_{10}(i) + 15 v_8(i) + 15 v_6(i) + v_4(i) = 6 v_9(i) + 20 v_7(i) + 6 v_5(i)
+\]
+for every $i \in S$. Because the transition operator $(Tf)(i) = \sum_{j \in \mathrm{succ}(i)} f(j)$ is linear and $v_{k+1} = T v_k$, induction on $m \ge 4$ shows $\Delta^6 v_m = 0$ on $S$. Evaluating at $i = 0$ proves the order-six recurrence~(iii) for all $n \ge 10$.
+
+Because $\Delta^6 a(n) = 0$ for all $n \ge 10$, the sequence $a(n)$ agrees for all $n \ge 4$ with the unique degree-five polynomial matching the six verified values $a(4), \dots, a(9) = 488, 734, 1064, 1505, 2091, 2864$, which is precisely the quintic in~(i) (proved by six-step induction). Finally, in $\bigl(\sum_{n \ge 1} a(n) x^n\bigr)(1 - x)^6$, the coefficient of $x^n$ vanishes for $n \ge 10$ by~(iii), and evaluating $0 \le n \le 9$ from $a(1), \dots, a(9)$ gives the numerator polynomial in~(ii).
+\end{proof}
+
+The complete $963$-state table, transition lists, and count vectors are embedded and kernel-checked in the \href{https://github.com/CubeJerry/lean-proof-collection/blob/main/upstream/proofs/oeis-a224041.lean}{archived Lean proof}~\cite{formal}.
+
+\section{Formal proof and attribution}
+R.~H.~Hardin defined OEIS A224041 and stated the empirical quintic; Colin Barker conjectured the generating function and recurrence in August~2018~\cite{oeis}. The registered Lean statement was merged in PR~35503. Jerry Jiaheng Chen submitted the formal proof \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a224041.main} in pull request~41111~\cite{formal} with Codex (GPT-6.2 Astra), reusing generic counting lemmas from his A223840 proof, and prepared this exposition with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+R. H. Hardin, C. Barker, and the OEIS contributors, \emph{Entry A224041}, The On-Line Encyclopedia of Integer Sequences, 2013--2018. \url{https://oeis.org/A224041}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A224041}, Left to Solve, pull request~41111, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/41111}.
+\end{thebibliography}
+\end{document}

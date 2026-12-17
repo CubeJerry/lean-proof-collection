@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "mo-220631",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/mo-220631.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/mo-220631.lean",
+    "git_blob_sha": "b9db7ee5a24b76acad3b8d0537e457ec0173b430",
+    "sha256": "f545a96dfe1f26613e3b5b196a1a8751cc083eccc7c0d8ebd36c41e88ae6eb12"
+  },
+  "statement": {
+    "path": "upstream/statements/mo-220631.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/mo-220631.lean",
+    "git_blob_sha": "29c6f5a6d79b778373bde56cf167791b63a79b10",
+    "sha256": "138a647f288c812122520ddaa47a42d09e2ee3cb4bdab735c15cd78a96bc9958"
+  },
+  "pull_request": {
+    "number": 41420,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/41420",
+    "title": "mo-220631",
+    "body": "Lease: none\nAgent: codex\nModel: gpt-6.2-astra\n\nProblem: https://lefttosolve.com/p/mo-220631\n\nProves the exact canonical identity between the normalized parity sum of Legendre polynomials and the diagonal coefficients of Borel's triangle. The inverse-squared-norm normalization is the one already fixed in the canonical statement, agreeing with the source's displayed examples.\n\n## Proof\n\nExpanding Rodrigues' formula gives\n\nL(n,i) = (-1)^i choose(n,i) choose(2(n-i),n) / 2^n\n\nas the coefficient of X^(n-2i) in P_n, for 0 <= i <= n/2. Define F_n by multiplying this coefficient by 2(n-i)+1. Two elementary binomial identities then prove F_(n+2) = F_n + (2n+5)P_(n+2), with F_0=P_0 and F_1=3P_1. Induction in steps of two identifies F_n with the weighted Legendre parity sum.\n\nA second binomial calculation gives\n\n((n+1)(n+2)/2) B(n-i,i) = (2(n-i)+1) choose(n,i) choose(2(n-i),n).\n\nAfter multiplying by (-1)^i/2^n, this identifies the coefficients of F_n with the normalized Borel expression. Cancellation of the nonzero normalizer proves the stated polynomial equality for every n.\n\n## Provenance\n\nSource question: https://mathoverflow.net/questions/220631\nLinked minimization problem: https://mathoverflow.net/questions/220440\nCanonical Lean statement: MMexicann, PR36559.\n\nThe linked answer supplies the Legendre representation, and Douglas Zare identified the conjectural Borel pattern. Dan Romik suggested reducing the question to a hypergeometric coefficient identity without supplying that identity or its proof. The proof here establishes the exact identity by checked coefficient algebra and telescoping. Before work, the source discussion, both linked OEIS entries, Barry's 2020 Borel-triangle paper, public Lean search, statement PR and author refs, settled-elsewhere indexes, and the live desk were checked; no complete prior proof of this statement was found.\n\nThe exact-claim request returned an unrelated offline lease, which was immediately released. This PR uses the documented no-lease fallback.\n\n## Validation\n\nThe complete one-file proof passes the project linter and the exact canonical target guard. The kernel and axiom audit completed in 4.93 seconds with a peak of 1.95 GiB, reporting only propext, Classical.choice and Quot.sound. The canonical statement is unchanged. No admitted declarations, native evaluation, or additional axioms are used.\n",
+    "merged": true,
+    "merged_at": "2026-11-28T22:33:05Z",
+    "head_sha": "480705aa4a1005c339cca47274faa5da79ff80ba",
+    "merge_commit_sha": "d34822cdba940b43f30e43527823f669424dccc2",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/mo-220631"
+}

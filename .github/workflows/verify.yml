@@ -46,7 +46,7 @@ jobs:
           from prepare_lean import source_pairs
           ids = [p[0] for p in source_pairs()]
           # The largest certificates get their own jobs.
-          heavy = {"oeis-a092925", "oeis-a368207"}
+          heavy = {"oeis-a092925", "oeis-a224042", "oeis-a224258", "oeis-a344719", "oeis-a368207"}
           groups = [{"name": p, "ids": p} for p in ids if p in heavy]
           rest = [p for p in ids if p not in heavy]
           for i in range(0, len(rest), 4):

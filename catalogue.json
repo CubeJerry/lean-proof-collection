@@ -4,7 +4,7 @@
   "author": "Jerry Jiaheng Chen",
   "repository_url": "https://github.com/CubeJerry/lean-proof-collection",
   "version": "0.1.0",
-  "checked_on": "2026-12-06",
+  "checked_on": "2026-12-17",
   "environment": {
     "lean": "4.33.1",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
@@ -14,16 +14,16 @@
     "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68"
   },
   "status_counts": {
-    "individually_confirmed_results": 31,
-    "profile_displayed_results": 31,
-    "collection_entries": 30,
+    "individually_confirmed_results": 40,
+    "profile_displayed_results": 40,
+    "collection_entries": 39,
     "excluded": [
       {
         "id": "mo-394327",
         "reason": "Excluded at the owner's request; the original complete proof is credited to connoranderson."
       }
     ],
-    "note": "31 confirmed source problems in the upstream review record (commit 2e8dcacf3e3b018546795f17f17125cf8b391310); MO101886, A201089, A223840, A284245, A284350, A284545, A337758, and A385590 were added, bringing the collection to 30 results while MO394327 remains excluded. All 68 distinct proof records were reconciled against merged submissions. Routine/substantive labels do not affect inclusion.",
+    "note": "40 confirmed source problems in the upstream review record (commit da18b8f2cf789108687d66ec7495dee0a2e251e7); MO220631, A171775, A203286, A224041, A224042, A224160, A224258, A325597, and A344719 were added, bringing the collection to 39 results while MO394327 remains excluded. All 68 distinct proof records were reconciled against merged submissions. Routine/substantive labels do not affect inclusion.",
     "profile_total_proofs": 68
   },
   "status_audit_path": "docs/validation/status-audit.json",
@@ -33,7 +33,7 @@
       "title": "Half-density minimax union size in the middle Boolean layer",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://mathoverflow.net/questions/101886",
       "site_url": "https://lefttosolve.com/p/mo-101886",
       "pr_number": 37486,
@@ -63,11 +63,44 @@
       "scope_note": "Resolves the registered asymptotic half-density limit K(n, floor(M/2))/M -> 3/4, not exact values of K(n, k) for arbitrary k."
     },
     {
+      "id": "mo-220631",
+      "title": "The Legendre minimizer and Borel's triangle",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-17",
+      "source_url": "https://mathoverflow.net/questions/220631",
+      "site_url": "https://lefttosolve.com/p/mo-220631",
+      "pr_number": 41420,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/41420",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_mo_220631.main",
+      "paths": {
+        "proof": "upstream/proofs/mo-220631.lean",
+        "statement": "upstream/statements/mo-220631.lean",
+        "metadata": "metadata/mo-220631.json",
+        "pdf": "papers/mo-220631/main.pdf",
+        "tex": "papers/mo-220631/main.tex",
+        "readme": "papers/mo-220631/README.md",
+        "citation": "papers/mo-220631/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "MMexicann",
+        "prior_work": "Ilya Bogdanov posed the identity on MathOverflow 220631 following Robert Israel's computations in MathOverflow 220440 and Douglas Zare's identification of Borel's triangle (OEIS A234950). The proof expands Rodrigues' formula and uses two binomial identities with parity telescoping."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
       "id": "oeis-a092925",
       "title": "A zero in the falling-product prime sequence",
       "verdict": "refuted",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A092925",
       "site_url": "https://lefttosolve.com/p/oeis-a092925",
       "pr_number": 34688,
@@ -100,7 +133,7 @@
       "title": "A recurrence for the diagonal sums of a Krawtchouk triangle",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A099038",
       "site_url": "https://lefttosolve.com/p/oeis-a099038",
       "pr_number": 30620,
@@ -133,7 +166,7 @@
       "title": "An order-six recurrence for a binomial sum",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A105871",
       "site_url": "https://lefttosolve.com/p/oeis-a105871",
       "pr_number": 29817,
@@ -166,7 +199,7 @@
       "title": "Two recurrences for even Motzkin paths",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A107587",
       "site_url": "https://lefttosolve.com/p/oeis-a107587",
       "pr_number": 31271,
@@ -199,7 +232,7 @@
       "title": "Fibonacci numbers and a period-six trigonometric product",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A152191",
       "site_url": "https://lefttosolve.com/p/oeis-a152191",
       "pr_number": 30965,
@@ -233,7 +266,7 @@
       "title": "Denominators of Euler polynomials at one tenth",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A156276",
       "site_url": "https://lefttosolve.com/p/oeis-a156276",
       "pr_number": 31514,
@@ -263,11 +296,44 @@
       "scope_note": "The denominator recurrence holds for n >= 2. The note also proves the exact denominator formula; the excluded initial index is explained explicitly."
     },
     {
+      "id": "oeis-a171775",
+      "title": "A counterexample to Alekseyev's palindrome formula at n = 18",
+      "verdict": "refuted",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-17",
+      "source_url": "https://oeis.org/A171775",
+      "site_url": "https://lefttosolve.com/p/oeis-a171775",
+      "pr_number": 41387,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/41387",
+      "proof_declaration": "OMA.disproof",
+      "statement_declaration": "OMA.S_oeis_a171775.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a171775.lean",
+        "statement": "upstream/statements/oeis-a171775.lean",
+        "metadata": "metadata/oeis-a171775.json",
+        "pdf": "papers/oeis-a171775/main.pdf",
+        "tex": "papers/oeis-a171775/main.tex",
+        "readme": "papers/oeis-a171775/README.md",
+        "citation": "papers/oeis-a171775/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "gaudinfrederic",
+        "prior_work": "James G. Merickel defined the sequence, Max Alekseyev conjectured a(n) = 2^((n-1)(n-2)) for n >= 7, and Jeff Sponaugle verified a(10) and a(11). The disproof refutes the conjecture at n = 18 without claiming minimality or determining a(18)."
+      },
+      "ai_assistance": {
+        "proof_agent": "chatgpt-work",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
       "id": "oeis-a201089",
       "title": "Four-term integer arrays with bounded first and second differences",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A201089",
       "site_url": "https://lefttosolve.com/p/oeis-a201089",
       "pr_number": 39527,
@@ -296,11 +362,46 @@
       }
     },
     {
+      "id": "oeis-a203286",
+      "title": "Balanced zero-sum nondecreasing arrays in [-3, 3]",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-17",
+      "upstream_snapshot": "1093d164cef841ef329d9853b9926b7f13045183",
+      "source_url": "https://oeis.org/A203286",
+      "site_url": "https://lefttosolve.com/p/oeis-a203286",
+      "pr_number": 42460,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/42460",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a203286.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a203286.lean",
+        "statement": "upstream/statements/oeis-a203286.lean",
+        "metadata": "metadata/oeis-a203286.json",
+        "pdf": "papers/oeis-a203286/main.pdf",
+        "tex": "papers/oeis-a203286/main.tex",
+        "readme": "papers/oeis-a203286/README.md",
+        "citation": "papers/oeis-a203286/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "goncalomsdias",
+        "prior_work": "R. H. Hardin introduced the sequence in 2011 and stated the empirical recurrence; Colin Barker conjectured the generating function and even/odd quartic closed forms in June 2018. The proof parametrizes the seven entry multiplicities to derive an exact binomial sum."
+      },
+      "ai_assistance": {
+        "proof_agent": "chatgpt-work",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      },
+      "scope_note": "Merged shortly after the collection's base upstream snapshot 25c70e1b; pinned explicitly to its merge commit 1093d164cef841ef329d9853b9926b7f13045183."
+    },
+    {
       "id": "oeis-a219197",
       "title": "A square root of a binomial diagonal with no coefficient equal to three modulo four",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A219197",
       "site_url": "https://lefttosolve.com/p/oeis-a219197",
       "pr_number": 33262,
@@ -333,7 +434,7 @@
       "title": "Binary four-row arrays with unimodal lines and nondecreasing columns",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A223840",
       "site_url": "https://lefttosolve.com/p/oeis-a223840",
       "pr_number": 40005,
@@ -362,11 +463,143 @@
       }
     },
     {
+      "id": "oeis-a224041",
+      "title": "Five-row binary arrays with unimodal antidiagonals and nondecreasing rows and diagonals",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-17",
+      "source_url": "https://oeis.org/A224041",
+      "site_url": "https://lefttosolve.com/p/oeis-a224041",
+      "pr_number": 41111,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/41111",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a224041.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a224041.lean",
+        "statement": "upstream/statements/oeis-a224041.lean",
+        "metadata": "metadata/oeis-a224041.json",
+        "pdf": "papers/oeis-a224041/main.pdf",
+        "tex": "papers/oeis-a224041/main.tex",
+        "readme": "papers/oeis-a224041/README.md",
+        "citation": "papers/oeis-a224041/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": null,
+        "prior_work": "R. H. Hardin introduced the sequence and stated the empirical quintic; Colin Barker conjectured the generating function and order-six recurrence in August 2018. The proof uses a 963-state transfer automaton and sixth-difference vanishing."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a224042",
+      "title": "Six-row binary arrays with unimodal antidiagonals and nondecreasing rows and diagonals",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-17",
+      "source_url": "https://oeis.org/A224042",
+      "site_url": "https://lefttosolve.com/p/oeis-a224042",
+      "pr_number": 41624,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/41624",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a224042.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a224042.lean",
+        "statement": "upstream/statements/oeis-a224042.lean",
+        "metadata": "metadata/oeis-a224042.json",
+        "pdf": "papers/oeis-a224042/main.pdf",
+        "tex": "papers/oeis-a224042/main.tex",
+        "readme": "papers/oeis-a224042/README.md",
+        "citation": "papers/oeis-a224042/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": null,
+        "prior_work": "R. H. Hardin introduced the sequence and stated the empirical degree-six polynomial; Colin Barker conjectured the generating function and order-seven recurrence in August 2018. The proof uses a 4861-state transfer automaton and seventh-difference vanishing."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a224160",
+      "title": "Four-row binary arrays with unimodal rows and diagonals and nondecreasing antidiagonals",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-17",
+      "source_url": "https://oeis.org/A224160",
+      "site_url": "https://lefttosolve.com/p/oeis-a224160",
+      "pr_number": 41180,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/41180",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a224160.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a224160.lean",
+        "statement": "upstream/statements/oeis-a224160.lean",
+        "metadata": "metadata/oeis-a224160.json",
+        "pdf": "papers/oeis-a224160/main.pdf",
+        "tex": "papers/oeis-a224160/main.tex",
+        "readme": "papers/oeis-a224160/README.md",
+        "citation": "papers/oeis-a224160/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "physbuzz",
+        "prior_work": "R. H. Hardin introduced the sequence; Colin Barker conjectured the generating function and order-nine recurrence in August 2018. The proof uses a 488-state transfer automaton and ninth-difference vanishing."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
+      "id": "oeis-a224258",
+      "title": "Four-column ternary arrays with unimodal lines and nondecreasing columns",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-17",
+      "source_url": "https://oeis.org/A224258",
+      "site_url": "https://lefttosolve.com/p/oeis-a224258",
+      "pr_number": 41952,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/41952",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a224258.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a224258.lean",
+        "statement": "upstream/statements/oeis-a224258.lean",
+        "metadata": "metadata/oeis-a224258.json",
+        "pdf": "papers/oeis-a224258/main.pdf",
+        "tex": "papers/oeis-a224258/main.tex",
+        "readme": "papers/oeis-a224258/README.md",
+        "citation": "papers/oeis-a224258/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "prathameshnium",
+        "prior_work": "R. H. Hardin introduced the sequence in April 2013 and stated the empirical degree-eight polynomial; Colin Barker conjectured the generating function and order-nine recurrence in August 2018. The proof uses a 3691-state transfer automaton and ninth-difference vanishing."
+      },
+      "ai_assistance": {
+        "proof_agent": "ChatGPT / Codex",
+        "proof_model": "GPT-6 Astra Pro",
+        "exposition": true
+      }
+    },
+    {
       "id": "oeis-a241193",
       "title": "A recurrence for an atomic-permutation factorial sum",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A241193",
       "site_url": "https://lefttosolve.com/p/oeis-a241193",
       "pr_number": 30433,
@@ -400,7 +633,7 @@
       "title": "Ternary words with a zero signed sum of squared differences",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A250271",
       "site_url": "https://lefttosolve.com/p/oeis-a250271",
       "pr_number": 34993,
@@ -433,7 +666,7 @@
       "title": "Alternating permutations with displacement at most two",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A263660",
       "site_url": "https://lefttosolve.com/p/oeis-a263660",
       "pr_number": 34589,
@@ -466,7 +699,7 @@
       "title": "Axis recurrence and generating function for Rule 841",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A284245",
       "site_url": "https://lefttosolve.com/p/oeis-a284245",
       "pr_number": 38922,
@@ -499,7 +732,7 @@
       "title": "Axis recurrence and generating function for Rule 873",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A284350",
       "site_url": "https://lefttosolve.com/p/oeis-a284350",
       "pr_number": 36733,
@@ -532,7 +765,7 @@
       "title": "Axis recurrence and generating function for Rule 998",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A284545",
       "site_url": "https://lefttosolve.com/p/oeis-a284545",
       "pr_number": 36460,
@@ -565,7 +798,7 @@
       "title": "A counterexample to a primality criterion for numbers of the form p2^k+1",
       "verdict": "refuted",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A294074",
       "site_url": "https://lefttosolve.com/p/oeis-a294074",
       "pr_number": 32976,
@@ -594,11 +827,45 @@
       }
     },
     {
+      "id": "oeis-a325597",
+      "title": "Unbounded discrepancy and infinitely many zeros in A325597",
+      "verdict": "refuted",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-17",
+      "source_url": "https://oeis.org/A325597",
+      "site_url": "https://lefttosolve.com/p/oeis-a325597",
+      "pr_number": 41131,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/41131",
+      "proof_declaration": "OMA.disproof",
+      "statement_declaration": "OMA.S_oeis_a325597.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a325597.lean",
+        "statement": "upstream/statements/oeis-a325597.lean",
+        "metadata": "metadata/oeis-a325597.json",
+        "pdf": "papers/oeis-a325597/main.pdf",
+        "tex": "papers/oeis-a325597/main.tex",
+        "readme": "papers/oeis-a325597/README.md",
+        "citation": "papers/oeis-a325597/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": "eltociear",
+        "prior_work": "Clark Kimberling defined the greedy sequence and posed both conjectures for d(n) = 3a(n) - 4n; OEIS A325598 and A325599 provide complementary background. The proof refutes boundedness via an explicit return map on (1,2)-gap states and proves the infinitely-many-zeros conjecture in the same file."
+      },
+      "ai_assistance": {
+        "proof_agent": "chatgpt-work",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      },
+      "scope_note": "The registered conjunction is refuted by proving d(n) = 3a(n) - 4n is unbounded; the same accepted Lean file also proves the separate conjecture that d(n) = 0 for infinitely many n (A325597Complete.canonical_infinite_zeros)."
+    },
+    {
       "id": "oeis-a337758",
       "title": "Parity and residue two modulo four in Paul D. Hanna's series A337758",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A337758",
       "site_url": "https://lefttosolve.com/p/oeis-a337758",
       "pr_number": 36409,
@@ -631,7 +898,7 @@
       "title": "An infinite family of quartic representations",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A343913",
       "site_url": "https://lefttosolve.com/p/oeis-a343913",
       "pr_number": 26908,
@@ -660,11 +927,44 @@
       }
     },
     {
+      "id": "oeis-a344719",
+      "title": "Minimum exact two-neighbor grid paintings",
+      "verdict": "proved",
+      "statement_status": "confirmed",
+      "status_checked_on": "2026-12-17",
+      "source_url": "https://oeis.org/A344719",
+      "site_url": "https://lefttosolve.com/p/oeis-a344719",
+      "pr_number": 39831,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/39831",
+      "proof_declaration": "OMA.solution",
+      "statement_declaration": "OMA.S_oeis_a344719.main",
+      "paths": {
+        "proof": "upstream/proofs/oeis-a344719.lean",
+        "statement": "upstream/statements/oeis-a344719.lean",
+        "metadata": "metadata/oeis-a344719.json",
+        "pdf": "papers/oeis-a344719/main.pdf",
+        "tex": "papers/oeis-a344719/main.tex",
+        "readme": "papers/oeis-a344719/README.md",
+        "citation": "papers/oeis-a344719/citation.bib"
+      },
+      "credits": {
+        "exposition_author": "Jerry Jiaheng Chen",
+        "proof_submitter": "CubeJerry",
+        "statement_contributor": null,
+        "prior_work": "Dmitry Kamenetsky introduced the sequence; Shinji Oda (grid_2fair v0.3.0) supplied the periodic striped upper-bound construction and conjectures; Rao and Talon (DMTCS 2019) proved the ordinary 2-domination floor bound. This proof supplies the sharp exact-two lower bound via a boundary-frame potential and certified small-case searches."
+      },
+      "ai_assistance": {
+        "proof_agent": "Codex",
+        "proof_model": "gpt-6.2-astra",
+        "exposition": true
+      }
+    },
+    {
       "id": "oeis-a345680",
       "title": "Consecutive integers reaching zero under an alternating digit map",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A345680",
       "site_url": "https://lefttosolve.com/p/oeis-a345680",
       "pr_number": 32901,
@@ -697,7 +997,7 @@
       "title": "Lucas plateaus in the nested sequence A356992",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A356992",
       "site_url": "https://lefttosolve.com/p/oeis-a356992",
       "pr_number": 32099,
@@ -730,7 +1030,7 @@
       "title": "Fibonacci blocks and exact zero runs in A356995",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A356995",
       "site_url": "https://lefttosolve.com/p/oeis-a356995",
       "pr_number": 31971,
@@ -763,7 +1063,7 @@
       "title": "The six exceptions to distinct sums of 4^a+5^b",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A362743",
       "site_url": "https://lefttosolve.com/p/oeis-a362743",
       "pr_number": 31851,
@@ -797,7 +1097,7 @@
       "title": "A lattice-counting proof of the Bacher-number conjectures",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A368207",
       "site_url": "https://lefttosolve.com/p/oeis-a368207",
       "pr_number": 35120,
@@ -830,7 +1130,7 @@
       "title": "Permutation and alternating row sums of a Fibonacci triangle",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A385590",
       "site_url": "https://lefttosolve.com/p/oeis-a385590",
       "pr_number": 29161,
@@ -863,7 +1163,7 @@
       "title": "Unit gaps have density one in A389425",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A389425",
       "site_url": "https://lefttosolve.com/p/oeis-a389425",
       "pr_number": 26148,
@@ -896,7 +1196,7 @@
       "title": "Zero runs in the fixed point of 0 -> 011, 1 -> 0",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A395088",
       "site_url": "https://lefttosolve.com/p/oeis-a395088",
       "pr_number": 26146,
@@ -929,7 +1229,7 @@
       "title": "Two questions about radical-constrained partitions",
       "verdict": "refuted",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A395111",
       "site_url": "https://lefttosolve.com/p/oeis-a395111",
       "pr_number": 26144,
@@ -963,7 +1263,7 @@
       "title": "Finite fibres of the radical-divisor quotient",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A398343",
       "site_url": "https://lefttosolve.com/p/oeis-a398343",
       "pr_number": 29160,
@@ -996,7 +1296,7 @@
       "title": "Counting positive solutions of ab + bc + cd <= N",
       "verdict": "proved",
       "statement_status": "confirmed",
-      "status_checked_on": "2026-12-06",
+      "status_checked_on": "2026-12-17",
       "source_url": "https://oeis.org/A398920",
       "site_url": "https://lefttosolve.com/p/oeis-a398920",
       "pr_number": 27622,

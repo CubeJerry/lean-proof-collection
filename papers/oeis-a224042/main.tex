@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Six-row binary arrays with unimodal antidiagonals and nondecreasing rows and diagonals\\[0.4em]\large OEIS A224042}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{17 December 2026}
+\hypersetup{pdftitle={Six-row binary arrays with unimodal antidiagonals and nondecreasing rows and diagonals},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A224042}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove all three registered formulas for OEIS A224042, counting $6 \times n$ binary arrays with nondecreasing rows and down-right diagonals and unimodal antidiagonals: R.~H.~Hardin's empirical degree-six polynomial for $n > 4$ and Colin Barker's rational generating function and order-seven recurrence for $n > 11$. Reading columns right to left with a five-column history yields a closed $4{,}861$-state automaton whose seventh finite difference vanishes from suffix length $5$.
+\end{abstract}
+
+\section{Statement}
+Let $a(n)$ be the number of $6 \times n$ arrays $x$ with entries in $\{0, 1\}$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item every row is nondecreasing: $x(i, j) \le x(i, j + 1)$;
+\item every down-right diagonal is nondecreasing: $x(i, j) \le x(i + 1, j + 1)$;
+\item every antidiagonal ($i + j$ constant) is unimodal: no entry is strictly smaller than both an earlier and a later entry on the same antidiagonal.
+\end{enumerate}
+The sequence begins $64, 377, 848, 1422, 2149, 3107, 4395, 6124, 8439, 11527, 15626, 21035$ for $n = 1, \dots, 12$~\cite{oeis}.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}[label=(\roman*)]
+\item For every integer $n > 4$,
+\[
+  a(n) = \frac{1}{720} n^6 + \frac{1}{240} n^5 + \frac{35}{144} n^4 + \frac{127}{48} n^3 + \frac{1249}{45} n^2 + \frac{3727}{20} n + 6.
+\]
+\item In $\mathbb{Q}[[x]]$,
+\begin{align*}
+  \Bigl(\sum_{n \ge 1} a(n)\, x^n\Bigr)(1 - x)^7
+  &= x\bigl(64 - 71x - 447x^2 + 1163x^3 - 952x^4 + 97x^5 \\
+  &\qquad + 216x^6 - 72x^7 + 33x^8 - 45x^9 + 15x^{10}\bigr).
+\end{align*}
+\item For every integer $n > 11$,
+\begin{align*}
+  a(n) &= 7 a(n-1) - 21 a(n-2) + 35 a(n-3) - 35 a(n-4) \\
+       &\quad + 21 a(n-5) - 7 a(n-6) + a(n-7).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\section{Five-column transfer automaton and proof}
+Represent a $6 \times n$ binary array as a list $[c_1, \dots, c_n]$ of columns in $\{0, 1\}^6$ built from right to left by prepending column $c$ to a valid suffix $l$. Because the array has $6$ rows, every antidiagonal has length at most $6$. Prepending $c$ introduces adjacent row and down-right diagonal inequalities with the first column of $l$, and at most $\binom{6}{3} = 20$ possible triples of rows for a new antidiagonal valley extending at most five columns into $l$. Thus validity depends solely on the prefix $w$ of the first $\min(5, |l|)$ columns of $l$. Taking $w$ as the state, with empty initial state $s_0 = []$, gives a bijection between valid $6 \times n$ arrays and length-$n$ walks from $s_0$.
+
+Exploring transitions from $s_0$ closes to a finite table of $4{,}861$ states $S = \{0, \dots, 4860\}$ ($s_0$ at index $0$) and $7{,}967$ directed transitions. Exhaustive verification over all $64$ binary columns at every state proves exact successor-list equality (preserving multiplicities). For $0 \le k \le 12$ and $i \in S$, the backward walk counts $v_k(i)$ satisfy $v_0(i) = 1$ and $v_{k+1}(i) = \sum_{j \in \mathrm{succ}(i)} v_k(j)$ (compressing across $31$ distinct $13$-entry count profiles on $S$), with $a(n) = v_n(0)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Direct verification across all $4{,}861$ states confirms the $13$ backward count vectors $v_0, \dots, v_{12}$ and checks that the seventh finite difference vanishes at length $5$:
+\[
+  v_{12}(i) + 21 v_{10}(i) + 35 v_8(i) + 7 v_6(i) = 7 v_{11}(i) + 35 v_9(i) + 21 v_7(i) + v_5(i)
+\]
+for every $i \in S$. By linearity of the transition operator $(Tf)(i) = \sum_{j \in \mathrm{succ}(i)} f(j)$, induction on $m \ge 5$ yields $\Delta^7 v_m = 0$ on $S$. Evaluating at $i = 0$ proves the order-seven recurrence~(iii) for all $n \ge 12$.
+
+Hence for $n \ge 5$, $a(n)$ agrees with the unique degree-six polynomial matching the seven verified values $a(5), \dots, a(11) = 2149, 3107, 4395, 6124, 8439, 11527, 15626$, proving~(i) by seven-step induction. Finally, in $\bigl(\sum_{n \ge 1} a(n) x^n\bigr)(1 - x)^7$, the coefficient of $x^n$ vanishes for all $n \ge 12$ by~(iii), and evaluating $0 \le n \le 11$ from $a(1), \dots, a(11)$ yields the numerator polynomial in~(ii).
+\end{proof}
+
+The complete $4{,}861$-state table, transition lists, and compressed count profiles are embedded and kernel-checked in the \href{https://github.com/CubeJerry/lean-proof-collection/blob/main/upstream/proofs/oeis-a224042.lean}{archived Lean proof}~\cite{formal}.
+
+\section{Formal proof and attribution}
+R.~H.~Hardin defined OEIS A224042 and stated the empirical degree-six polynomial; Colin Barker conjectured the generating function and recurrence in August~2018~\cite{oeis}. The registered Lean statement was merged in PR~35321. Jerry Jiaheng Chen submitted the formal proof \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a224042.main} in pull request~41624~\cite{formal} with Codex (GPT-6.2 Astra), adapting his A224041 counting infrastructure, and prepared this exposition with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+R. H. Hardin, C. Barker, and the OEIS contributors, \emph{Entry A224042}, The On-Line Encyclopedia of Integer Sequences, 2013--2018. \url{https://oeis.org/A224042}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A224042}, Left to Solve, pull request~41624, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/41624}.
+\end{thebibliography}
+\end{document}

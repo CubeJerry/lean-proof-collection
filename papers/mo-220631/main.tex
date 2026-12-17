@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{The Legendre minimizer and Borel's triangle\\[0.4em]\large MathOverflow 220631}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{17 December 2026}
+\hypersetup{pdftitle={The Legendre minimizer and Borel's triangle},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: MO220631}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the polynomial identity asked on MathOverflow~220631: the normalized parity sum of Legendre polynomials solving the $L^2$-minimization problem on $[-1, 1]$ has coefficients given by the alternating diagonals of Borel's triangle (OEIS A234950) scaled by $2^{-n}$. Expanding Rodrigues' formula directly reduces the identity to two elementary binomial relations and a two-step telescoping induction.
+\end{abstract}
+
+\section{Statement}
+For $n \ge 0$, let $P_n(x) \in \mathbb{Q}[x]$ be the $n$-th Legendre polynomial given by Rodrigues' formula,
+\[
+  P_n(x) = \frac{1}{2^n n!} \frac{d^n}{dx^n}\bigl((x^2 - 1)^n\bigr).
+\]
+In the linked minimization problem~\cite{mo220440}, the polynomial $q_n$ of degree $n$ with $q_n(1) = 1$ minimizing $\int_{-1}^{1} q_n(x)^2\, dx$ among even/odd-parity combinations takes the normalized Legendre expansion (using inverse squared norms $(2k+1)/2$, as reflected in the examples of~\cite{mo220631}):
+\[
+  q_n(x) = \frac{2}{(n + 1)(n + 2)} \sum_{i = 0}^{\lfloor n/2 \rfloor} \bigl(2(n - 2i) + 1\bigr)\, P_{n - 2i}(x).
+\]
+Define Borel's triangle (OEIS A234950) for $0 \le k \le n$ by
+\[
+  B(n, k) = \frac{1}{n + 1}\binom{2n + 2}{n - k}\binom{n + k}{k}.
+\]
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 0$,
+\[
+  q_n(x) = \sum_{i = 0}^{\lfloor n/2 \rfloor} \frac{(-1)^i B(n - i, i)}{2^n}\, x^{n - 2i}.
+\]
+\end{theorem}
+
+\section{Rodrigues expansion and binomial identities}
+Expanding $(x^2 - 1)^n = \sum_{i=0}^{n} (-1)^i \binom{n}{i} x^{2(n-i)}$ and differentiating $n$ times term by term kills every summand with $2(n - i) < n$, leaving
+\[
+  P_n(x) = \sum_{i = 0}^{\lfloor n/2 \rfloor} L(n, i)\, x^{n - 2i}, \qquad
+  L(n, i) = \frac{(-1)^i}{2^n}\binom{n}{i}\binom{2(n - i)}{n}.
+\]
+
+Define the weighted sum and auxiliary polynomial
+\[
+  W_n(x) = \sum_{i = 0}^{\lfloor n/2 \rfloor} \bigl(2(n - 2i) + 1\bigr)\, P_{n - 2i}(x), \qquad
+  F_n(x) = \sum_{i = 0}^{\lfloor n/2 \rfloor} \bigl(2(n - i) + 1\bigr)\, L(n, i)\, x^{n - 2i}.
+\]
+
+\begin{lemma}\label{lem:binom}
+For all integers $n, j \ge 0$ with $2j \le n$:
+\begin{enumerate}[label=(\roman*)]
+\item $\bigl(2(n - j) + 1\bigr)\, L(n, j) = -2(j + 1)\, L(n + 2, j + 1)$;
+\item $\dfrac{(n + 1)(n + 2)}{2}\, B(n - j, j) = \bigl(2(n - j) + 1\bigr)\binom{n}{j}\binom{2(n - j)}{n}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Repeatedly applying the absorption identity $(a + 1)\binom{a}{m} = (m + 1)\binom{a + 1}{m + 1}$ twice yields
+\begin{equation}\label{eq:two-step}
+  (n + 1)(n + 2)\binom{a + 2}{n + 2} = (a + 1)(a + 2)\binom{a}{n}.
+\end{equation}
+For~(ii), set $a = 2(n - j)$ in~\eqref{eq:two-step} and use symmetry $\binom{2(n-j)+2}{n-2j} = \binom{2(n-j)+2}{n+2}$:
+\begin{align*}
+  \frac{(n + 1)(n + 2)}{2}\, B(n - j, j)
+  &= \frac{(n + 1)(n + 2)}{2(n - j + 1)}\binom{2(n - j) + 2}{n + 2}\binom{n}{j} \\
+  &= \frac{\bigl(2(n - j) + 1\bigr)\bigl(2(n - j) + 2\bigr)}{2(n - j + 1)}\binom{2(n - j)}{n}\binom{n}{j} \\
+  &= \bigl(2(n - j) + 1\bigr)\binom{n}{j}\binom{2(n - j)}{n}.
+\end{align*}
+
+For~(i), applying $(n + 2)\binom{n+1}{j} = (j + 1)\binom{n+2}{j+1}$ and $(n + 1)\binom{n}{j} = (n - j + 1)\binom{n+1}{j}$ gives
+\[
+  (j + 1)(n - j + 1)\binom{n + 2}{j + 1} = (n + 1)(n + 2)\binom{n}{j}.
+\]
+Multiplying by $\binom{2(n-j)+2}{n+2}$, substituting~\eqref{eq:two-step} with $a = 2(n - j)$ (where $a + 2 = 2(n - j + 1)$), and cancelling $n - j + 1 > 0$ yields
+\[
+  (j + 1)\binom{n + 2}{j + 1}\binom{2(n - j) + 2}{n + 2}
+  = 2\bigl(2(n - j) + 1\bigr)\binom{n}{j}\binom{2(n - j)}{n}.
+\]
+Multiplying both sides by $(-1)^j / 2^{n+1}$ gives~(i), since $2((n + 2) - (j + 1)) = 2(n - j) + 2$ and $(-1)^{j+1} = -(-1)^j$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+We first show $W_n(x) = F_n(x)$ for all $n \ge 0$ by two-step induction. At $n = 0$, $W_0 = P_0 = 1 = F_0$. At $n = 1$, $W_1 = 3 P_1 = 3x = F_1$.
+
+For the induction step, the definition of $W_n$ gives $W_{n+2}(x) = W_n(x) + (2n + 5) P_{n+2}(x)$. It therefore suffices to check $F_{n+2}(x) = F_n(x) + (2n + 5) P_{n+2}(x)$. Comparing coefficients of $x^{n + 2 - 2i}$ for $0 \le i \le \lfloor(n+2)/2\rfloor$:
+\begin{itemize}
+\item For $i = 0$, the coefficient in $F_{n+2}$ is $(2n + 5) L(n + 2, 0)$, which matches $(2n + 5) P_{n+2}$ while $x^{n+2}$ does not occur in $F_n$.
+\item For $i = j + 1$ with $0 \le j \le \lfloor n/2 \rfloor$, we have $x^{n + 2 - 2(j + 1)} = x^{n - 2j}$. Using $\bigl(2(n + 1 - j) + 1\bigr) + 2(j + 1) = 2n + 5$ and Lemma~\ref{lem:binom}(i),
+\begin{align*}
+  \bigl(2(n + 1 - j) + 1\bigr)\, L(n + 2, j + 1)
+  &= (2n + 5)\, L(n + 2, j + 1) - 2(j + 1)\, L(n + 2, j + 1) \\
+  &= (2n + 5)\, L(n + 2, j + 1) + \bigl(2(n - j) + 1\bigr)\, L(n, j),
+\end{align*}
+which is precisely the coefficient of $x^{n - 2j}$ in $(2n + 5) P_{n+2}(x) + F_n(x)$.
+\end{itemize}
+Thus $W_n = F_n$ for all $n \ge 0$.
+
+Finally, multiplying Lemma~\ref{lem:binom}(ii) by $(-1)^i / 2^n$ shows that for every $0 \le i \le \lfloor n/2 \rfloor$,
+\[
+  \bigl(2(n - i) + 1\bigr)\, L(n, i) = \frac{(n + 1)(n + 2)}{2}\cdot \frac{(-1)^i B(n - i, i)}{2^n}.
+\]
+Summing against $x^{n - 2i}$ gives $W_n(x) = F_n(x) = \frac{(n + 1)(n + 2)}{2}\sum_{i=0}^{\lfloor n/2 \rfloor} \frac{(-1)^i B(n-i,i)}{2^n} x^{n-2i}$. Multiplying by $\frac{2}{(n+1)(n+2)}$ proves Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Formal proof and attribution}
+Ilya Bogdanov posed the identity on MathOverflow~220631~\cite{mo220631}, following Robert Israel's computations in the linked thread~\cite{mo220440} and Douglas Zare's identification of Borel's triangle (OEIS A234950); Dan Romik commented that it could be reduced to a hypergeometric identity. The registered Lean statement credits \texttt{MMexicann} (PR~36559). Jerry Jiaheng Chen submitted the formal proof \texttt{OMA.solution} for \texttt{OMA.S\_mo\_220631.main} in pull request~41420~\cite{formal} with Codex (GPT-6.2 Astra) and prepared this exposition with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{mo220631}
+I. Bogdanov, \emph{A strange polynomial equality}, MathOverflow question~220631, October 2015. \url{https://mathoverflow.net/questions/220631}.
+\bibitem{mo220440}
+\emph{Non-negative polynomials on $[0, 1]$ with small integral}, MathOverflow question~220440, October 2015. \url{https://mathoverflow.net/questions/220440}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of MathOverflow 220631}, Left to Solve, pull request~41420, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/41420}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Unbounded discrepancy and infinitely many zeros in A325597\\[0.4em]\large OEIS A325597}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{17 December 2026}
+\hypersetup{pdftitle={Unbounded discrepancy and infinitely many zeros in A325597},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal disproof and exposition: A325597}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We settle both conjectures of Clark Kimberling for OEIS A325597, where $a(1) = 1$, $a(2) = 2$, and each subsequent term is the least integer larger than the previous term not of the form $2a(m) + a(m - 1)$. Writing $d(n) = 3a(n) - 4n$, we refute the boundedness conjecture by constructing an explicit return map on gap-$(1, 2)$ patterns that increments $d$ by $1$ at each iteration (thereby refuting the registered conjunction), and we prove the second conjecture that $d(n) = 0$ for infinitely many $n$.
+\end{abstract}
+
+\section{Statement}
+Define the sequence $(a(n))_{n \ge 1}$ greedily by $a(1) = 1$, $a(2) = 2$, and for $n \ge 3$,
+\[
+  a(n) = \min\bigl\{x > a(n - 1) : x \ne 2a(m) + a(m - 1) \text{ for all } 2 \le m < n\bigr\}.
+\]
+It begins $1, 2, 3, 4, 6, 7, 9, 10, 12, \dots$~\cite{oeis}. Set $d(n) = 3a(n) - 4n \in \mathbb{Z}$. Kimberling conjectured in OEIS A325597 that:
+\begin{enumerate}[label=(\alph*)]
+\item $d(n)$ is bounded;
+\item $d(n) = 0$ for infinitely many $n \ge 1$.
+\end{enumerate}
+
+\begin{theorem}\label{thm:main}
+Conjecture~(a) is false and Conjecture~(b) is true:
+\begin{enumerate}[label=(\roman*)]
+\item For every $C \in \mathbb{Z}$, there exists $n \ge 1$ with $|d(n)| > C$.
+\item The set $\{n \ge 1 : d(n) = 0\}$ is infinite.
+\end{enumerate}
+In particular, the registered conjunction of~(a) and~(b) is refuted.
+\end{theorem}
+
+\section{Complementary partition and rank identity}
+Re-index from zero by setting $A_i = a(i + 1)$ and $B_i = 2 A_{i + 1} + A_i$ for $i \ge 0$, so $D_i = d(i + 1) = 3 A_i - 4(i + 1)$. By definition $A_0 = 1$, $A_1 = 2$, and direct evaluation gives $A_2 = 3$, $A_3 = 4$, $A_4 = 6$ (since $B_0 = 5$ is excluded).
+
+\begin{lemma}\label{lem:rank}
+The sequences $(A_i)_{i \ge 0}$ and $(B_i)_{i \ge 0}$ are strictly increasing, disjoint, and partition $\mathbb{Z}_{\ge 1}$. Moreover, whenever $B_i < x < B_{i + 1}$,
+\[
+  A_{x - i - 2} = x.
+\]
+\end{lemma}
+
+\begin{proof}
+Strict monotonicity of $A$ is immediate from the greedy rule, whence $A_i \ge i + 1$ for all $i \ge 0$, and $B_i = 2 A_{i+1} + A_i$ is also strictly increasing. To see $A_i \ne B_j$: if $i \le j + 1$, then $A_i \le A_{j+1} < 2 A_{j+1} + A_j = B_j$; if $i \ge j + 2$, then $B_j$ is excluded when choosing $A_i$.
+
+To show every integer $x \ge 1$ lies in the union of the two ranges, suppose $x$ is neither an $A_i$ nor a $B_j$. Then $x \ge 2$ (as $A_0 = 1$). Let $n \ge 2$ be the least index with $x < A_n$ (which exists because $A_x \ge x + 1 > x$). Then $A_{n-1} < x$ and $x \ne B_j$ for all $j < n - 1$, so by minimality $A_n \le x$, contradiction.
+
+Finally, suppose $B_i < x < B_{i+1}$. By strict monotonicity of $B$, $x$ is not in the range of $B$, so $x = A_j$ for a unique $j \ge 0$. The sets $\{A_0, \dots, A_j\}$ and $\{B_0, \dots, B_i\}$ are disjoint and their union is $\{1, 2, \dots, x\}$ (since $A_k \le x \iff k \le j$ and $B_k \le x \iff k \le i$). Comparing cardinalities gives $(j + 1) + (i + 1) = x$, so $j = x - i - 2$.
+\end{proof}
+
+\section{Return map and proof of Theorem~\ref{thm:main}}
+Say that an index $i \ge 0$ is a \emph{$(1, 2)$-gap state} if $A_{i+1} = A_i + 1$ and $A_{i+2} = A_i + 3$.
+
+\begin{lemma}\label{lem:return}
+Let $i \ge 0$ be a $(1, 2)$-gap state, and write $a = A_i$. Set $j = 3a + 2 - i$ and $i' = i + 6a + 11$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $j > i$, $A_j = 3a + 4$, and $D_j = -D_i - 4$;
+\item $i'$ is a $(1, 2)$-gap state with $A_{i'} = 9a + 15$ and $D_{i'} = D_i + 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $A_i = a$, $A_{i+1} = a + 1$, and $A_{i+2} = a + 3$, we have
+\[
+  B_i = 2(a + 1) + a = 3a + 2, \qquad B_{i+1} = 2(a + 3) + (a + 1) = 3a + 7.
+\]
+Because $a = A_i \ge i + 1$, we have $j = 3a + 2 - i > i$. Applying Lemma~\ref{lem:rank} to $x \in \{3a + 4, 3a + 5, 3a + 6\} \subset (B_i, B_{i+1})$ gives
+\[
+  A_j = 3a + 4, \qquad A_{j+1} = 3a + 5, \qquad A_{j+2} = 3a + 6.
+\]
+Hence
+\[
+  D_j = 3(3a + 4) - 4(3a + 3 - i) = -3a + 4i = -(3a - 4(i + 1)) - 4 = -D_i - 4,
+\]
+proving~(i).
+
+Next, the excluded values at $j$ and $j + 1$ are
+\[
+  B_j = 2(3a + 5) + (3a + 4) = 9a + 14, \qquad B_{j+1} = 2(3a + 6) + (3a + 5) = 9a + 17.
+\]
+Because $A$ is strictly increasing, $B_{j+2} - B_{j+1} = 2(A_{j+3} - A_{j+2}) + (A_{j+2} - A_{j+1}) \ge 3$, so $B_{j+2} \ge 9a + 20$. Applying Lemma~\ref{lem:rank} to $x \in \{9a + 15, 9a + 16\} \subset (B_j, B_{j+1})$ and to $x = 9a + 18 \in (B_{j+1}, B_{j+2})$, noting that $(9a + 15) - j - 2 = i + 6a + 11 = i'$ and $(9a + 18) - (j + 1) - 2 = i' + 2$, gives
+\[
+  A_{i'} = 9a + 15, \qquad A_{i'+1} = 9a + 16, \qquad A_{i'+2} = 9a + 18.
+\]
+Thus $i'$ is again a $(1, 2)$-gap state, and
+\[
+  D_{i'} = 3(9a + 15) - 4(i + 6a + 12) = 3a - 4i - 3 = D_i + 1. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Starting from $i_0 = 2$ (where $A_2 = 3$, $A_3 = 4$, $A_4 = 6$, and $D_2 = -3$), iterating Lemma~\ref{lem:return}(ii) produces for every $m \ge 0$ a $(1, 2)$-gap state $i_m \ge m$ with $D_{i_m} = m - 3$. The first five original-index pairs $(n, a(n)) = (i_m + 1, A_{i_m})$ are $(3, 3)$, $(32, 42)$, $(295, 393)$, $(2664, 3552)$, and $(23987, 31983)$. Taking $m = |C| + 4$ yields $d(i_m + 1) = D_{i_m} = |C| + 1 > C$, refuting boundedness and proving~(i).
+
+For~(ii), strict monotonicity of $A$ implies $A_{k+1} \ge A_k + 1$, hence
+\[
+  D_{k+1} - D_k = 3(A_{k+1} - A_k) - 4 \ge -1 \qquad \text{for all } k \ge 0.
+\]
+Given any $N \ge 0$, take $m = N + 3$. Then $i = i_m \ge N + 3$ is a $(1, 2)$-gap state with $D_i = N \ge 0$, and Lemma~\ref{lem:return}(i) gives an index $j > i$ with $D_j = -N - 4 < 0$. Let $k_0 > i$ be the smallest index greater than $i$ with $D_{k_0} < 0$. Then $D_{k_0 - 1} \ge 0$ and $D_{k_0 - 1} - 1 \le D_{k_0} \le -1$, forcing $D_{k_0 - 1} = 0$. Since $k_0 - 1 \ge i > N$, $d(k_0) = D_{k_0 - 1} = 0$ occurs at arbitrarily large indices, proving~(ii).
+\end{proof}
+
+\section{Formal proof and attribution}
+Clark Kimberling posed both conjectures in OEIS A325597~\cite{oeis}; the complementary-sequence description in A325598 and gap sequence in A325599 are acknowledged background. The registered Lean statement credits \texttt{eltociear} (PR~35848). Jerry Jiaheng Chen submitted the formal disproof \texttt{OMA.disproof} for \texttt{OMA.S\_oeis\_a325597.main} in pull request~41131~\cite{formal} with ChatGPT/Codex (GPT-6.2 Astra); the same accepted Lean file also proves the second conjecture as \texttt{A325597Complete.canonical\_infinite\_zeros}. This exposition was prepared with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+C. Kimberling and the OEIS contributors, \emph{Entry A325597}, The On-Line Encyclopedia of Integer Sequences, 2019. \url{https://oeis.org/A325597}.
+\bibitem{formal}
+J.J.Chen, \emph{Disproof of OEIS A325597 (and proof of infinitely many zeros)}, Left to Solve, pull request~41131, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/41131}.
+\end{thebibliography}
+\end{document}

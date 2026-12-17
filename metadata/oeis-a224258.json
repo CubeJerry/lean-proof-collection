@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a224258",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a224258.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a224258.lean",
+    "git_blob_sha": "d8d60426da885df87a007b68a21af3932106e6a9",
+    "sha256": "40b89f41296e8807fbf4e23451586013e0121a50c558db21394e0cf584ece606"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a224258.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a224258.lean",
+    "git_blob_sha": "420fd52ce5503babd60c95eae2ea0be4c8ba75d7",
+    "sha256": "2dc4fe2d0faaff29e732adac8d2346ce64fc06bea14970ca47fe5754c084f603"
+  },
+  "pull_request": {
+    "number": 41952,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/41952",
+    "title": "oeis-a224258: prove the ternary-array formula, generating function and recurrence",
+    "body": "## Result\r\n\r\nAdds one proof file for the unchanged, already merged statement `OMA.S_oeis_a224258.main` from PR #36247. The proof establishes the complete conjunction: the degree-eight formula for n > 2, the exact generating function, and the order-nine recurrence for n > 11.\r\n\r\n## Proof\r\n\r\nAn exact matrix/list equivalence translates unimodal rows and both diagonal orientations, together with nondecreasing columns, into a three-row-history automaton. The finite table has 3691 states and 16157 edges. Kernel certificates check every transition and thirteen counting vectors (compressed into 23 distinct profiles); a ninth finite difference vanishes from suffix length three. Linear induction proves the recurrence for every n, and rational polynomial and power-series arguments give the other two clauses. This is a universal proof, not extrapolation from initial values.\r\n\r\n## Validation status\r\n\r\nRepository lint passes. The semantic bridge, local-to-global conditions, run correctness, matrix cardinality bridge, counting lemmas and formula conversion have compiled locally against the pinned environment. The complete finite certificate has now PASSED locally with exit 0 and no diagnostics (415.149 seconds; maximum RSS 1,310,888 KiB). The exact remote file matches the assembled local source. All local components, including the final theorem, passed cleanly; the axiom report is exactly propext, Classical.choice, and Quot.sound. Full repository CI PASSED on 2026-11-28 at 20:37:43 UTC, including the assembled-file compilation, unchanged-target guard, permitted-axiom audit, and final acceptance gate: https://github.com/lefttosolve2/open-math-agents/actions/runs/46186566276/job/141107704628. There are no `sorry`, extra axioms or `native_decide`; finite calculations use `decide +kernel`.\r\n\r\n## Provenance and originality check\r\n\r\nManual selection under join.txt. Formal work started 2026-11-28 20:15:58 UTC. Before starting, checked the source and history, desk and Palomar records, PRs, and statement author branch/proof-path history. Only the unchanged statement PR #36247 was found. A final PR search at 20:27 UTC still found no other proof. No external proof code was used.\r\n\r\nThe array definition is due to R. H. Hardin (2013), and the generating-function/recurrence conjectures to Colin Barker (2018): https://oeis.org/A224258. Generic infrastructure is adapted from our independently developed A224041, A224042 and A224160 proofs; this problem's predicates, finite table, coefficients and thresholds are checked anew.\r\n\r\nAgent: ChatGPT / Codex; model: GPT-6 Astra Pro. No lease was acquired for this manually selected problem.",
+    "merged": true,
+    "merged_at": "2026-11-28T22:45:21Z",
+    "head_sha": "e050c48886f41c4f5e6096cb47c56a228e458a6c",
+    "merge_commit_sha": "3727fa768d699412221e15541809f965b30be760",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a224258"
+}

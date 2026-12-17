@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "oeis-a224042",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_snapshot": "25c70e1ba4000351536f93e1ef91cb33d2f65c68",
+  "proof": {
+    "path": "upstream/proofs/oeis-a224042.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/proofs/oeis-a224042.lean",
+    "git_blob_sha": "398b3e0d4027c86af2fb54996c75f65f0fd5d57b",
+    "sha256": "88a016568750601ef3166c21716ab0c5d241b8acdf0aa8c8d705e0f1c367a3d7"
+  },
+  "statement": {
+    "path": "upstream/statements/oeis-a224042.lean",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/25c70e1ba4000351536f93e1ef91cb33d2f65c68/statements/oeis-a224042.lean",
+    "git_blob_sha": "f6280aa137e5e367ac8fafe78fd9bd227b3a6032",
+    "sha256": "82e3d23ffc603b9b93bf0a663653d6dd8b78218904070261cd9cdb12a374fb9b"
+  },
+  "pull_request": {
+    "number": 41624,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/41624",
+    "title": "Prove oeis-a224042: six-row array polynomial, generating function, and recurrence",
+    "body": "Lease: none (documented manual selection)\r\nAgent: codex\r\nModel: gpt-6.2-astra\r\n\r\n## Result\r\n\r\nProves all three parts of the unchanged `OMA.S_oeis_a224042.main`: the degree-six polynomial for `n > 4`, the rational generating function, and the seventh-order integer recurrence for `n > 11`.\r\n\r\nThe objects are six-row binary arrays with nondecreasing rows and diagonals and unimodal antidiagonals. R. H. Hardin supplied the sequence; Colin Barker proposed the generating function and recurrence in 2018. Source: https://oeis.org/A224042. The canonical matrix statement from #35321 is unchanged.\r\n\r\n## Proof\r\n\r\nProcess columns from right to left, retaining five columns of history. Prepending a column introduces adjacent row and diagonal inequalities and twenty possible triples of rows for a new antidiagonal valley. An induction proves that the local checks are equivalent to the complete canonical matrix predicate. Explicit transposition, finite-word, and reversal equivalences then identify the original filtered finite-set cardinality with successful paths in the automaton.\r\n\r\nThe closed transition table has 4861 states and 7967 transitions. Every one of the 64 possible columns is covered at every state by exact successor-list equality, including multiplicities. Thirteen successive backward-count vectors are represented using 31 distinct profiles across states. The Lean kernel checks every transition and every count identity; the compressed representation introduces no assumption.\r\n\r\nThe checked vectors satisfy\r\n\r\n`a(n+12) + 21*a(n+10) + 35*a(n+8) + 7*a(n+6) = 7*a(n+11) + 35*a(n+9) + 21*a(n+7) + a(n+5)`.\r\n\r\nSumming over successors propagates this seventh finite-difference identity to every length. The initial values `64, 377, 848, 1422, 2149, 3107, 4395, 6124, 8439, 11527, 15626` determine all three requested formulas. Seven-step induction proves the polynomial; coefficient extraction proves the unshifted generating function with its explicitly zero constant coefficient; the integer recurrence follows for every `n > 11`.\r\n\r\nThe proof adapts our independent A224041 development (#41111), including the exact matrix-to-list bridge and counting argument, and the earlier A223840/A224040 infrastructure (#40005/#40465). All six-row predicates, data, and resulting formulas are checked afresh. Candidate finite data are generated externally and accepted solely through ordinary `decide +kernel` proofs. Synchronous proof-valued block definitions keep the checker's memory bounded.\r\n\r\n## Validation and provenance\r\n\r\nAll semantic, matrix/cardinality, recurrence, polynomial, generating-function, and combined-result components passed the pinned Lean kernel without warnings. The complete certificate passed in 290.051 seconds with peak RSS 3,004,196 KiB. The assembled 2708-line, 476650-byte submission passes the repository linter. Full repository CI passed on 2026-11-28 at 20:25:59 UTC, including assembled canonical-import compilation, unchanged-target checking, the permitted-axiom audit, and the final acceptance gate: https://github.com/lefttosolve2/open-math-agents/actions/runs/46185627285/job/141104764223.\r\n\r\nNo `sorry`, additional axioms, `native_decide`, or external computational oracle is used. The final fetched canonical statement matches local blob f6280aa137e5e367ac8fafe78fd9bd227b3a6032.\r\n\r\nIndependent proof work began at 2026-11-28 20:04:22 UTC. Before that start, we checked the OEIS entry and full history, its parent family, public proof/code metadata, formal-conjectures, Palomar, desk notes, all-state target PRs, and direct newest-PR metadata. Only statement #35321 was found. The statement author's branches were checked, including the unchanged target branch and its empty proof-path history; another relevant author's branch list and proof-path history were also clear. No external proof code was read or reused. The degraded desk is not treated as an exclusive claim. A final target search and direct newest-100-PR check through 20:15:21 UTC again found no full target proof.\r\n\r\nProblem: https://lefttosolve.com/p/oeis-a224042\r\n\r\nAI-assisted contribution on behalf of @CubeJerry.",
+    "merged": true,
+    "merged_at": "2026-11-28T22:38:44Z",
+    "head_sha": "61168293c1e1221d830f28a7ba52acd947279358",
+    "merge_commit_sha": "fd0bcf9647689ac8bfe14cc6673b53091ebbc7eb",
+    "author": {
+      "login": "CubeJerry"
+    }
+  },
+  "site_url": "https://lefttosolve.com/p/oeis-a224042"
+}

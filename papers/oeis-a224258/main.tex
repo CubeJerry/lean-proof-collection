@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../proofcollection}
+\title{Four-column ternary arrays with unimodal lines and nondecreasing columns\\[0.4em]\large OEIS A224258}
+\author{Jerry Jiaheng Chen\\\small Exposition and formal-proof collection}
+\date{17 December 2026}
+\hypersetup{pdftitle={Four-column ternary arrays with unimodal lines and nondecreasing columns},pdfauthor={Jerry Jiaheng Chen},pdfsubject={Formal proof and exposition: A224258}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove all three registered formulas for OEIS A224258, counting $n \times 4$ arrays over $\{0, 1, 2\}$ with nondecreasing columns and unimodal rows, diagonals, and antidiagonals: R.~H.~Hardin's empirical degree-eight polynomial for $n > 2$ and Colin Barker's rational generating function and order-nine recurrence for $n > 11$. A three-row-history transfer automaton closes to $3{,}691$ states whose ninth finite difference vanishes from length $3$.
+\end{abstract}
+
+\section{Statement}
+Let $a(n)$ be the number of $n \times 4$ arrays $x$ with entries in $\{0, 1, 2\}$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item every column is nondecreasing downwards: $x(i_1, j) \le x(i_2, j)$ for $i_1 \le i_2$;
+\item every row is unimodal: no entry is strictly smaller than both an earlier and a later entry in the same row;
+\item every diagonal ($j - i$ constant) and every antidiagonal ($i + j$ constant) is unimodal.
+\end{enumerate}
+The sequence begins 46, 548, 3096, 12467, 41012, 116692, 296646, 688533, 1482310, 2995516, 5735542, 10482777 for $n = 1, \dots, 12$~\cite{oeis}.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}[label=(\roman*)]
+\item For every integer $n > 2$,
+\begin{align*}
+  a(n) &= \frac{41}{4032} n^8 + \frac{9}{112} n^7 + \frac{349}{480} n^6 + \frac{69}{20} n^5 + \frac{1325}{192} n^4 \\
+       &\quad + \frac{1571}{48} n^3 + \frac{87503}{5040} n^2 - \frac{21949}{420} n + 43.
+\end{align*}
+\item In $\mathbb{Q}[[x]]$,
+\begin{align*}
+  \Bigl(\sum_{n \ge 1} a(n)\, x^n\Bigr)(1 - x)^9
+  &= x\bigl(46 + 134x - 180x^2 + 467x^3 + 29x^4 - 416x^5 \\
+  &\qquad + 534x^6 - 255x^7 + 61x^8 - 12x^9 + 2x^{10}\bigr).
+\end{align*}
+\item For every integer $n > 11$,
+\begin{align*}
+  a(n) &= 9 a(n-1) - 36 a(n-2) + 84 a(n-3) - 126 a(n-4) \\
+       &\quad + 126 a(n-5) - 84 a(n-6) + 36 a(n-7) - 9 a(n-8) + a(n-9).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\section{Three-row transfer automaton and proof}
+Represent an $n \times 4$ ternary array as a list $[r_1, \dots, r_n]$ of rows in $\{0, 1, 2\}^4$ built bottom-up by prepending $r$ to a valid lower suffix $l$. Because each row has length $4$, every diagonal and antidiagonal has length at most $4$. Prepending $r$ to $l$ checks row unimodality on $r$, column monotonicity via $r$ and the top row of $l$, and any newly formed diagonal or antidiagonal valley within the top three rows of $l$. Hence validity depends solely on the prefix $w$ of the top $\min(3, |l|)$ rows of $l$; taking $w$ as the state with $s_0 = []$ identifies valid $n \times 4$ ternary arrays with length-$n$ walks from $s_0$.
+
+Exploring transitions from $s_0$ closes to $3{,}691$ states $S = \{0, \dots, 3690\}$ ($s_0$ at index $0$) and $16{,}157$ directed transitions; exhaustive checks over all $81$ ternary rows confirm exact successor-list equality. The backward walk counts $v_k(i)$ ($0 \le k \le 12$) satisfy $v_0(i) = 1$, $v_{k+1}(i) = \sum_{j \in \mathrm{succ}(i)} v_k(j)$ (compressing across $23$ distinct $13$-entry count profiles on $S$), and $a(n) = v_n(0)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Direct verification across all $3{,}691$ states confirms $v_0, \dots, v_{12}$ and checks that the ninth finite difference vanishes at length $3$:
+\begin{align*}
+  &v_{12}(i) + 36 v_{10}(i) + 126 v_8(i) + 84 v_6(i) + 9 v_4(i) \\
+  &\quad = 9 v_{11}(i) + 84 v_9(i) + 126 v_7(i) + 36 v_5(i) + v_3(i)
+\end{align*}
+for every $i \in S$. By linearity of $(Tf)(i) = \sum_{j \in \mathrm{succ}(i)} f(j)$, induction on $m \ge 3$ gives $\Delta^9 v_m = 0$ on $S$. Evaluating at $i = 0$ proves~(iii) for $n \ge 12$. Hence for $n \ge 3$, $a(n)$ agrees with the unique degree-eight polynomial matching $a(3), \dots, a(11)$, proving~(i) by nine-step induction. Finally, in $\bigl(\sum_{n \ge 1} a(n) x^n\bigr)(1 - x)^9$, the $x^n$-coefficient vanishes for $n \ge 12$ by~(iii), and evaluating $0 \le n \le 11$ from $a(1), \dots, a(11)$ yields~(ii).
+\end{proof}
+
+The $3{,}691$-state table, transition lists, and count profiles are embedded and kernel-checked in the \href{https://github.com/CubeJerry/lean-proof-collection/blob/main/upstream/proofs/oeis-a224258.lean}{archived Lean proof}~\cite{formal}.
+
+\section{Formal proof and attribution}
+R.~H.~Hardin defined OEIS A224258 in April~2013 and stated the empirical degree-eight polynomial; Colin Barker conjectured the generating function and recurrence in August~2018~\cite{oeis}. The registered Lean statement credits \texttt{prathameshnium} (PR~36247). Jerry Jiaheng Chen submitted \texttt{OMA.solution} for \texttt{OMA.S\_oeis\_a224258.main} in pull request~41952~\cite{formal} with ChatGPT/Codex (GPT-6 Astra Pro), adapting his A224041/A224042/A224160 counting infrastructure, and prepared this exposition with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+R. H. Hardin, C. Barker, and the OEIS contributors, \emph{Entry A224258}, The On-Line Encyclopedia of Integer Sequences, 2013--2018. \url{https://oeis.org/A224258}.
+\bibitem{formal}
+J.J.Chen, \emph{Proof of OEIS A224258}, Left to Solve, pull request~41952, 28 November 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/41952}.
+\end{thebibliography}
+\end{document}
